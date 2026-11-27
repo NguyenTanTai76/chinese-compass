@@ -34,11 +34,11 @@ export default function PictureTalkPage() {
   const [showFiller, setShowFiller] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(DRILL_432_SECONDS.four);
   const [metrics, setMetrics] = useState<PictureTalkMetrics | null>(null);
-  const [silenceTimer, setSilenceTimer] = useState<NodeJS.Timeout | null>(null);
   const [fillerHistory, setFillerHistory] = useState<string[]>([]);
   const [transcript, setTranscript] = useState("");
   const [charCount, setCharCount] = useState(0);
   const [viSegmentCount, setViSegmentCount] = useState(0);
+  const previousRecorderState = useRef<ReturnType<typeof useSpeechMetrics>["state"]>("idle");
 
   const item = PICTURE_TALK.find((i) => i.level === phaseIndex) ?? PICTURE_TALK[0];
   const filler = FILLER_CUES[fillerIndex % FILLER_CUES.length];
@@ -60,6 +60,7 @@ export default function PictureTalkPage() {
       setStep("result");
     },
   });
+  const quiet = speech.audioLevel <= 0.08;
 
   const startRecording = useCallback(async () => {
     stopSpeaking();
@@ -72,30 +73,14 @@ export default function PictureTalkPage() {
     setSecondsLeft(DRILL_432_SECONDS[drillPhase]);
     await speech.startRecording();
     
-    // Start silence detection (3s)
-    const timer = setTimeout(() => {
-      if (step === "listening") {
-        setShowFiller(true);
-        setFillerHistory((prev) => [...prev, filler.zh]);
-      }
-    }, 3000);
-    setSilenceTimer(timer);
-  }, [speech, drillPhase, step, filler.zh]);
+  }, [speech, drillPhase]);
 
   const stopRecording = useCallback(() => {
-    if (silenceTimer) {
-      clearTimeout(silenceTimer);
-      setSilenceTimer(null);
-    }
     speech.stopRecording();
-  }, [speech, silenceTimer]);
+  }, [speech]);
 
   const nextPhase = useCallback(() => {
     stopSpeaking();
-    if (silenceTimer) {
-      clearTimeout(silenceTimer);
-      setSilenceTimer(null);
-    }
     setStep("idle");
     setMetrics(null);
     setShowFiller(false);
@@ -110,14 +95,10 @@ export default function PictureTalkPage() {
       const idx = levels.indexOf(phaseIndex);
       setPhaseIndex(levels[(idx + 1) % levels.length]);
     }
-  }, [drillPhase, phaseIndex, silenceTimer]);
+  }, [drillPhase, phaseIndex]);
 
   const retry = useCallback(() => {
     stopSpeaking();
-    if (silenceTimer) {
-      clearTimeout(silenceTimer);
-      setSilenceTimer(null);
-    }
     setStep("idle");
     setMetrics(null);
     setShowFiller(false);
@@ -126,14 +107,25 @@ export default function PictureTalkPage() {
     setCharCount(0);
     setViSegmentCount(0);
     setSecondsLeft(DRILL_432_SECONDS[drillPhase]);
-  }, [drillPhase, silenceTimer]);
+  }, [drillPhase]);
 
   const toggleFiller = useCallback(() => setShowFiller((s) => !s), []);
   const nextFiller = useCallback(() => setFillerIndex((i) => i + 1), []);
 
   useEffect(() => {
-    if (speech.error) toast.error(speech.error);
+    if (speech.error) {
+      toast.error(speech.error);
+      setStep("idle");
+    }
   }, [speech.error]);
+
+  useEffect(() => {
+    const previous = previousRecorderState.current;
+    previousRecorderState.current = speech.state;
+    if (previous !== "idle" && speech.state === "idle") {
+      setStep(current => current === "listening" ? "idle" : current);
+    }
+  }, [speech.state]);
 
   useEffect(() => {
     let t: NodeJS.Timeout;
@@ -145,19 +137,15 @@ export default function PictureTalkPage() {
     return () => clearTimeout(t);
   }, [step, secondsLeft, stopRecording]);
 
-  // Reset silence timer when user speaks
+  // Start a fresh hint delay each time the recorder enters a quiet window.
   useEffect(() => {
-    if (step === "listening" && speech.state === "speaking" && silenceTimer) {
-      clearTimeout(silenceTimer);
-      const newTimer = setTimeout(() => {
-        if (step === "listening") {
-          setShowFiller(true);
-          setFillerHistory((prev) => [...prev, FILLER_CUES[fillerIndex % FILLER_CUES.length].zh]);
-        }
-      }, 3000);
-      setSilenceTimer(newTimer);
-    }
-  }, [speech.state, step, silenceTimer, fillerIndex]);
+    if (step !== "listening" || speech.state !== "listening" || !quiet) return;
+    const timer = setTimeout(() => {
+      setShowFiller(true);
+      setFillerHistory((previous) => [...previous, filler.zh]);
+    }, 3000);
+    return () => clearTimeout(timer);
+  }, [speech.state, step, filler.zh, quiet]);
 
   if (!item) return null;
 
@@ -166,21 +154,18 @@ export default function PictureTalkPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <header className="space-y-1">
-        <h1 className="text-2xl font-bold text-primary">Mô tả tranh (Picture Talk)</h1>
-        <p className="text-sm text-muted-foreground">
-          4 tầng: mô tả → kể chuyện → ý kiến → dạy lại. Bài 4/3/2, im quá 3s
-          tự động hiện gợi ý từ đệm tiếng Trung. Theo dõi: 字/phút, filler, vi_segments.
-        </p>
+      <header className="rounded-[2rem] bg-[#103d2e] px-6 py-7 text-white sm:px-9">
+        <h1 className="text-3xl font-bold tracking-tight">Mô tả tranh</h1>
+        <p className="mt-2 max-w-lg text-sm text-[#d8eee4]">Quan sát ảnh, nói thành tiếng rồi kể lại trong 4, 3 và 2 phút. Khi bạn ngập ngừng, bài tập sẽ hiện một cụm từ gợi ý.</p>
       </header>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Tabs value={phaseIndex} onValueChange={value => {
           if (value === "mô tả" || value === "kể chuyện" || value === "ý kiến" || value === "dạy lại") setPhaseIndex(value);
         }}>
-          <TabsList className="grid w-full grid-cols-4">
+          <TabsList className="grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-4">
             {["mô tả", "kể chuyện", "ý kiến", "dạy lại"].map((level) => (
-              <TabsTrigger key={level} value={level as PictureLevel} onClick={() => {
+              <TabsTrigger key={level} value={level as PictureLevel} disabled={step === "listening"} onClick={() => {
                 setDrillPhase("four");
                 setSecondsLeft(DRILL_432_SECONDS.four);
                 setStep("idle");
@@ -213,7 +198,7 @@ export default function PictureTalkPage() {
             <img
               src={item.imageUrl}
               alt={item.altVi}
-              className="w-full max-w-md rounded-xl border border-border bg-muted"
+              className="max-h-[28rem] w-full rounded-xl border border-border bg-muted object-contain"
             />
             <p className="mt-2 text-xs text-muted-foreground text-center">
               {item.altVi}

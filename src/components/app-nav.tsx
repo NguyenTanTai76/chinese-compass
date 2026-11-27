@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Search, X, LogOut } from "lucide-react";
+import { BookOpen, Compass, House, Menu, Mic, Search, X, LogOut, UserRound } from "lucide-react";
 
 import { GlobalSearch } from "@/components/global-search";
 import { cn } from "@/lib/utils";
@@ -13,6 +13,8 @@ import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const NAV = [
+  { href: "/today", label: "Hôm nay" },
+  { href: "/speaking-gym", label: "Phòng luyện nói" },
   { href: "/dashboard", label: "Trang chính" },
   { href: "/plan", label: "Lịch học" },
   { href: "/intro", label: "Nhập môn" },
@@ -35,6 +37,14 @@ const NAV = [
   { href: "/assessment", label: "Mốc đánh giá" },
   { href: "/leaderboard", label: "Cộng đồng" },
   { href: "/roadmap", label: "Lộ trình HSK" },
+];
+
+const MOBILE = [
+  { href: "/today", label: "Hôm nay", icon: House },
+  { href: "/speaking-gym", label: "Nói", icon: Mic },
+  { href: "/vocab", label: "Từ", icon: BookOpen },
+  { href: "/dictionary", label: "Tra", icon: Search },
+  { href: "/settings", label: "Tôi", icon: UserRound },
 ];
 
 export function AppNav() {
@@ -68,9 +78,9 @@ export function AppNav() {
 
   return (
     <>
-      <div className="mb-4 flex items-center justify-between gap-2 md:hidden">
-        <Link href="/dashboard" className="text-lg font-bold text-primary">
-          🧭 Chinese Compass
+      <div className="flex items-center justify-between gap-2 border-b border-border bg-card px-4 py-3 md:hidden">
+        <Link href="/today" className="flex items-center gap-2 text-base font-bold text-primary">
+          <span className="grid size-9 place-items-center rounded-xl bg-primary text-white"><Compass size={18} aria-hidden /></span> Chinese Compass
         </Link>
         <div className="flex items-center gap-1">
           <button
@@ -93,7 +103,7 @@ export function AppNav() {
       </div>
 
       {open && (
-        <nav className="mb-4 grid grid-cols-2 gap-2 rounded-xl border border-border bg-card p-3 md:hidden">
+        <nav aria-label="Tất cả mục học" className="mx-4 mt-3 grid grid-cols-2 gap-2 rounded-xl border border-border bg-card p-3 md:hidden">
           {NAV.map((item) => (
             <Link
               key={item.href}
@@ -117,9 +127,9 @@ export function AppNav() {
         </nav>
       )}
 
-      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-border bg-muted/40 p-4 md:flex">
-        <Link href="/dashboard" className="mb-6 text-xl font-bold text-primary">
-          🧭 Chinese Compass
+      <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-border bg-card p-4 md:flex">
+        <Link href="/today" className="mb-6 flex items-center gap-3 text-base font-bold text-primary">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary text-white"><Compass size={21} aria-hidden /></span> Chinese Compass
         </Link>
 
         <button
@@ -134,15 +144,16 @@ export function AppNav() {
           </kbd>
         </button>
 
-        <nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto">
+        <nav aria-label="Điều hướng học tập" className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
+              aria-current={pathname === item.href ? "page" : undefined}
               className={cn(
                 "rounded-lg px-3 py-2 text-sm transition",
                 pathname === item.href
-                  ? "bg-primary text-white"
+                  ? "bg-muted font-semibold text-primary"
                   : "hover:bg-primary/10 hover:text-primary",
               )}
             >
@@ -176,6 +187,16 @@ export function AppNav() {
           </div>
         )}
       </aside>
+
+      <nav aria-label="Điều hướng nhanh" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-border bg-card px-1 pt-1 pb-[env(safe-area-inset-bottom)] md:hidden">
+        {MOBILE.map(({ href, label, icon: Icon }) => {
+          const active = pathname === href || pathname.startsWith(href + "/");
+          return <Link key={href} href={href} onClick={close} aria-current={active ? "page" : undefined}
+            className={cn("flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-xs font-medium", active ? "bg-muted text-primary" : "text-muted-foreground")}>
+            <Icon size={19} aria-hidden /> {label}
+          </Link>;
+        })}
+      </nav>
 
       <GlobalSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>

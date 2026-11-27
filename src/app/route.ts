@@ -34,26 +34,26 @@ export function GET() {
   <link rel="apple-touch-icon" href="/icon-192.png">
   <style>
     * { box-sizing: border-box }
-    body { margin: 0; background: #faf8ef; color: #173f36; font: 1rem/1.55 system-ui, sans-serif }
+    body { margin: 0; background: #f7fbf8; color: #142f25; font: 1rem/1.55 system-ui, sans-serif }
     a { color: inherit }
     a:focus-visible { outline: 2px solid #173f36; outline-offset: 4px }
     header, main, footer { width: min(100% - 2.5rem, 68rem); margin-inline: auto }
     header, footer { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding-block: 1.25rem }
     header { justify-content: space-between }
     .brand { display: inline-flex; gap: .5rem; align-items: center; text-decoration: none; font-weight: 650 }
-    .brand span { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; color: #faf8ef; background: #173f36 }
-    .skip { position: absolute; top: .5rem; left: .5rem; transform: translateY(-200%); background: #faf8ef; padding: .75rem }
+    .brand span { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .7rem; color: #fff; background: #176345 }
+    .skip { position: absolute; top: .5rem; left: .5rem; transform: translateY(-200%); background: #fff; padding: .75rem }
     .skip:focus { transform: none }
     .sign-in, .start { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 1rem; border-radius: 999px; text-decoration: none; font-weight: 650 }
     .sign-in { border: 1px solid #577e70; font-size: .875rem }
-    .start { padding-inline: 1.5rem; min-height: 3rem; background: #173f36; color: #fffef6 }
+    .start { padding-inline: 1.5rem; min-height: 3rem; background: #176345; color: #fff }
     .hero { display: grid; gap: 2.5rem; padding-block: clamp(2.5rem, 7vw, 5rem); align-items: center }
     h1, h2, p { margin: 0 }
     h1 { font-size: clamp(2.25rem, 6vw, 3.75rem); line-height: 1.08; letter-spacing: -.035em }
     h2 { font-size: 1.2rem; line-height: 1.3 }
     p { color: #375c51; margin-block-start: .5rem }
     .hero p { font-size: 1.125rem; margin-block: 1.25rem }
-    .lesson { padding: clamp(1.25rem, 4vw, 1.75rem); border: 1px solid #bfd0c4; border-radius: 2rem; background: #e6eee4 }
+    .lesson { padding: clamp(1.25rem, 4vw, 1.75rem); border: 1px solid #d3e3da; border-radius: 2rem; background: #fff; box-shadow: 0 14px 32px #103d2e10 }
     ol { list-style: none; padding: 0; margin: .75rem 0 0 }
     li { display: flex; justify-content: space-between; gap: .5rem; padding-block: .75rem }
     li + li, .topics, footer { border-top: 1px solid #bfd0c4 }

@@ -4,7 +4,7 @@ import { READING_PASSAGES } from "@/lib/content/reading";
 import { PHRASES } from "@/lib/content/phrases";
 import { VOCAB } from "@/lib/content/vocab";
 import { DICTATION_ITEMS } from "@/lib/content/dictation";
-import { PERIODIC_EXAM_ID, SECOND_PERIODIC_EXAM_ID, type StudyContentKind, type StudyPlan, type StudyPlanTask } from "@/lib/study-plan";
+import { PERIODIC_EXAM_ID, SECOND_PERIODIC_EXAM_ID, taskHref, type StudyContentKind, type StudyPlan, type StudyPlanTask } from "@/lib/study-plan";
 import type { StudyState } from "@/lib/progress-model";
 import type { OnboardingInput, Skill, TaskType, Consistency, LearningStyle, Goal, Level } from "./types";
 
@@ -76,7 +76,7 @@ export function taskMinutes(remaining: number, index: number, count: number): nu
 
 export function weightedSkills(input: OnboardingInput): Skill[] {
   const base = GOAL_WEIGHTS[input.goal];
-  const boost = STYLE_BOOST[input.learningStyle];
+  const boost = STYLE_BOOST[input.learningStyle] ?? STYLE_BOOST.balanced;
   const scored = Object.entries(base).map(([skill, w]) => ({
     skill: skill as Skill,
     weight: Math.max(1, w + boost[skill as Skill]),
@@ -88,6 +88,7 @@ export function weightedSkills(input: OnboardingInput): Skill[] {
 }
 
 export function daysPerWeek(consistency: Consistency, preferredDays: number[]): number {
+  if (!consistency) return preferredDays.length || 7;
   if (consistency === "daily") return 7;
   if (consistency === "regular") return Math.max(4, preferredDays.length);
   return Math.max(2, Math.min(3, preferredDays.length));
@@ -123,9 +124,11 @@ export function generatePersonalizedWeekPlan(
   const completed = existing?.tasks.filter(task => task.completedAt !== undefined) ?? [];
   const used = new Set(completed.map(task => `${task.content.kind}:${task.content.id}`));
   const available = poolsFor(input.level, hsk);
-  const skills = weightedSkills(input);
+  const ranked = weightedSkills(input);
+  const conversation = ranked.filter(skill => skill === "listening" || skill === "speaking");
+  const skills: Skill[] = input.minutesPerDay <= 10 && conversation.length === 2 ? conversation : ranked.length ? ranked : ["vocab"];
   const weekDays = daysPerWeek(input.consistency, input.preferredDays);
-  const scheduledDays = WEEKDAY_LABELS.map((_, i) => i).filter(i => input.preferredDays.includes((i + 1) % 7)).slice(0, weekDays);
+  const scheduledDays = WEEKDAY_LABELS.map((_, i) => (i + 1) % 7).filter(day => input.preferredDays.includes(day)).slice(0, weekDays);
   const examGoal = input.goal === "exam" || input.goal === "hsk";
   const lastExam = results.find(result => result.examKind === "periodic");
   const nextExamDate = lastExam ? addDays(studyDate(new Date(lastExam.at)), 14) : undefined;
@@ -141,22 +144,18 @@ export function generatePersonalizedWeekPlan(
     const date = addDays(start, dayOffset);
     const kept = completed.filter(task => task.date === date);
     const usedToday = kept.reduce((sum, t) => sum + t.minutes, 0);
-    let budget = input.minutesPerDay - usedToday;
+    const budget = input.minutesPerDay - usedToday;
     if (budget < 10) continue;
 
-    const count = Math.min(3, Math.max(1, Math.floor(budget / 10)));
     const isReviewDay = dayOffset % 3 === 2;
-    const isTestDay = examGoal && dayOffset === 6 && budget >= 20;
+    const isTestDay = examGoal && weekday === scheduledDays.at(-1) && budget >= 20 && (!nextExamDate || date >= nextExamDate);
+    const examMinutes = isTestDay ? 10 : 0;
+    const lessonBudget = budget - examMinutes;
+    const count = Math.min(3, Math.max(1, Math.floor(lessonBudget / 10)));
 
     for (let i = 0; i < count; i++) {
-      if (budget <= 0) break;
-
-      let skill = skills[skillCursor % skills.length];
+      const skill = examGoal && skillCursor % 3 !== 2 ? skills[0] : skills[skillCursor % skills.length];
       skillCursor++;
-
-      if (isReviewDay && i === count - 1) {
-        skill = "vocab";
-      }
 
       const options = [...available[skill], ...available.vocab].filter(
         candidate => !used.has(`${candidate.content.kind}:${candidate.content.id}`),
@@ -166,10 +165,9 @@ export function generatePersonalizedWeekPlan(
 
       used.add(`${item.content.kind}:${item.content.id}`);
 
-      const minutes = taskMinutes(budget, i, count);
-      budget -= minutes;
+      const minutes = taskMinutes(lessonBudget, i, count);
       const difficulty = Math.min(5, Math.max(1, hsk));
-      const type: TaskType = isTestDay && i === count - 1 ? "test" : isReviewDay && i === count - 1 ? "review" : "learn";
+      const type: TaskType = isReviewDay && i === count - 1 ? "review" : "learn";
 
       tasks.push({
         ...item,
@@ -182,8 +180,8 @@ export function generatePersonalizedWeekPlan(
       });
     }
 
-    if (isTestDay && budget >= 10) {
-      const minutes = Math.min(budget, 20);
+    if (isTestDay) {
+      const minutes = examMinutes;
       tasks.push({
         content: { kind: "test", id: nextExamId },
         title: `Kiểm tra định kỳ HSK ${hsk} · ${nextExamId}`,
@@ -300,7 +298,7 @@ export function getDayPlan(userId: string, state: StudyState | undefined, profil
   let tasks: Array<{ skill: string; title: string; description: string; estimatedMinutes: number; xpReward: number; completed: boolean; href: string }> = [];
 
   if (plan && input) {
-    const todayTasks = plan.tasks.filter(t => t.date === today && !t.completedAt);
+    const todayTasks = plan.tasks.filter(t => t.date === today);
     
     if (todayTasks.length > 0) {
       tasks = todayTasks.map(task => ({
@@ -309,8 +307,8 @@ export function getDayPlan(userId: string, state: StudyState | undefined, profil
         description: `Luyện tập ${task.minutes} phút - ${task.type === "review" ? "Ôn tập" : task.type === "test" ? "Kiểm tra" : "Học mới"}`,
         estimatedMinutes: task.minutes,
         xpReward: task.xpReward,
-        completed: false,
-        href: task.href,
+        completed: task.completedAt !== undefined,
+        href: taskHref(task),
       }));
     } else {
       const allTasks = plan.tasks.filter(t => !t.completedAt && t.date >= today);
@@ -323,7 +321,7 @@ export function getDayPlan(userId: string, state: StudyState | undefined, profil
           estimatedMinutes: nextTask.minutes,
           xpReward: nextTask.xpReward,
           completed: false,
-          href: nextTask.href,
+          href: taskHref(nextTask),
         }];
       }
     }

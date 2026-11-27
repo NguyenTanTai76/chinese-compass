@@ -1,232 +1,134 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { Mail, Lock, Eye, EyeOff, Loader2 } from "lucide-react";
-
+import { useSearchParams } from "next/navigation";
+import { ArrowRight, BookOpen, Compass, Eye, EyeOff, Mic } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { useAuth } from "@/lib/auth/context";
 import { safeReturnPath } from "@/lib/auth/redirect";
-import { toast } from "sonner";
 
-export function SignInForm() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const callbackUrl = safeReturnPath(searchParams?.get("callbackUrl") ?? null);
-  const { signIn, signUp, signInWithOAuth, loading: authLoading } = useAuth();
+function authMessage(error: unknown) {
+  const code = (error as { code?: string } | null)?.code;
+  if (code === "invalid_credentials") return "Email hoặc mật khẩu chưa đúng.";
+  if (code === "email_not_confirmed") return "Hãy mở email xác nhận tài khoản trước khi đăng nhập.";
+  if (code === "over_email_send_rate_limit" || code === "over_request_rate_limit") return "Bạn đã thử nhiều lần. Vui lòng đợi một lúc rồi thử lại.";
+  if (code === "email_address_not_authorized") return "Dịch vụ email của dự án hiện chưa thể gửi thư đến địa chỉ này.";
+  if (code === "weak_password") return "Mật khẩu chưa đáp ứng yêu cầu bảo mật.";
+  if (code === "user_already_exists") return "Email này đã có tài khoản. Hãy đăng nhập hoặc đặt lại mật khẩu.";
+  return "Chưa thể hoàn tất. Kiểm tra kết nối và thử lại.";
+}
 
-  const [isSignUp, setIsSignUp] = useState(false);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
+export function SignInForm({ googleEnabled }: { googleEnabled: boolean }) {
+  const params = useSearchParams();
+  const destination = safeReturnPath(params.get("callbackUrl"));
+  const { signIn, signUp, signInWithOAuth, loading } = useAuth();
+  const [signup, setSignup] = useState(params.get("mode") === "signup");
+  const [visible, setVisible] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(params.get("error") === "confirmation"
+    ? "Liên kết xác nhận đã hết hạn hoặc không thuộc trình duyệt đã yêu cầu." : "");
+  const [notice, setNotice] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitting(true);
-
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    const email = String(fields.get("email") ?? "").trim();
+    const password = String(fields.get("password") ?? "");
+    setError("");
+    setNotice("");
+    if (signup && password !== fields.get("confirmPassword")) {
+      setError("Hai mật khẩu chưa khớp.");
+      return;
+    }
+    setBusy(true);
     try {
-      if (isSignUp) {
-        if (password !== confirmPassword) {
-          toast.error("Mật khẩu xác nhận không khớp");
+      if (signup) {
+        const result = await signUp(email, password, destination);
+        if (result.error) throw result.error;
+        if (!result.signedIn) {
+          setNotice("Hãy kiểm tra hộp thư để xác nhận tài khoản rồi quay lại đăng nhập.");
           return;
-        }
-        const { error, signedIn } = await signUp(email, password);
-        if (error) {
-          toast.error(error.message);
-          return;
-        }
-        if (signedIn) {
-          router.replace(callbackUrl);
-          router.refresh();
-        } else {
-          toast.success("Đăng ký thành công! Vui lòng kiểm tra email để xác thực.");
         }
       } else {
-        const { error } = await signIn(email, password);
-        if (error) {
-          toast.error(error.message);
-          return;
-        }
-        toast.success("Đăng nhập thành công!");
-        router.replace(callbackUrl);
-        router.refresh();
+        const result = await signIn(email, password);
+        if (result.error) throw result.error;
       }
+      window.location.replace(destination);
+    } catch (reason) {
+      setError(authMessage(reason));
     } finally {
-      setSubmitting(false);
+      setBusy(false);
     }
-  };
+  }
 
-  const handleGoogleSignIn = async () => {
-    setSubmitting(true);
+  async function google() {
+    setBusy(true);
+    setError("");
     try {
-      const { error } = await signInWithOAuth("google");
-      if (error) toast.error(error.message);
-    } finally {
-      setSubmitting(false);
+      const { error } = await signInWithOAuth("google", destination);
+      if (error) throw error;
+    } catch {
+      setError("Chưa thể mở đăng nhập Google. Bạn có thể tiếp tục bằng email.");
+      setBusy(false);
     }
-  };
+  }
 
-  return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-12">
-      <Card className="w-full max-w-md">
-        <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold text-primary">
-            Chinese Compass
-          </CardTitle>
-          <CardDescription>
-            {isSignUp ? "Tạo tài khoản mới để bắt đầu học" : "Đăng nhập để tiếp tục học"}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          {searchParams?.get("error") === "confirmation" && (
-            <p role="alert" className="mb-4 text-sm text-destructive">
-              Không thể xác nhận email. Hãy mở liên kết mới nhất trong trình duyệt đã đăng ký.
-            </p>
-          )}
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="email">Email</Label>
-              <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="you@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="pl-10"
-                  required
-                  autoComplete="email"
-                  disabled={submitting || authLoading}
-                />
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <Label htmlFor="password">Mật khẩu</Label>
-              <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Mật khẩu"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="pl-10 pr-10"
-                  required
-                  autoComplete={isSignUp ? "new-password" : "current-password"}
-                  disabled={submitting || authLoading}
-                />
-                <button
-                  type="button"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                  onClick={() => setShowPassword(!showPassword)}
-                >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
-              </div>
-            </div>
-
-            {isSignUp && (
-              <div className="space-y-1.5">
-                <Label htmlFor="confirmPassword">Xác nhận mật khẩu</Label>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    id="confirmPassword"
-                    type={showPassword ? "text" : "password"}
-                    placeholder="Nhập lại mật khẩu"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="pl-10"
-                    required
-                    autoComplete="new-password"
-                    disabled={submitting || authLoading}
-                  />
-                </div>
-              </div>
-            )}
-
-            <Button type="submit" className="w-full" disabled={submitting || authLoading}>
-              {submitting || authLoading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  {isSignUp ? "Đang đăng ký..." : "Đang đăng nhập..."}
-                </>
-              ) : isSignUp ? (
-                "Đăng ký"
-              ) : (
-                "Đăng nhập"
-              )}
-            </Button>
-            
-            {!isSignUp && (
-              <Link 
-                href="/auth/forgot-password" 
-                className="text-center text-sm text-primary hover:underline block"
-              >
-                Quên mật khẩu?
-              </Link>
-            )}
-          </form>
-
-          {!isSignUp && (
-            <div className="mt-4 space-y-3">
-              <Separator>Hoặc tiếp tục với</Separator>
-              <Button
-                variant="outline"
-                className="w-full flex items-center justify-center gap-2"
-                onClick={handleGoogleSignIn}
-                disabled={submitting || authLoading}
-              >
-                <svg className="h-4 w-4" viewBox="0 0 24 24">
-                  <path
-                    fill="currentColor"
-                    d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                  />
-                  <path
-                    fill="currentColor"
-                    d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                  />
-                  <path
-                    fill="currentColor"
-                    d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-                  />
-                  <path
-                    fill="currentColor"
-                    d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                  />
-                </svg>
-                <span>Google</span>
-              </Button>
-            </div>
-          )}
-        </CardContent>
-        <CardFooter className="flex flex-col space-y-3">
-          <Separator>Hoặc</Separator>
-          <Button
-            variant="outline"
-            className="w-full"
-            onClick={() => setIsSignUp(!isSignUp)}
-            disabled={submitting || authLoading}
-          >
-            {isSignUp ? "Đã có tài khoản? Đăng nhập" : "Chưa có tài khoản? Đăng ký"}
-          </Button>
-          <p className="text-center text-xs text-muted-foreground">
-            Bằng cách tiếp tục, bạn đồng ý với{' '}
-            <Link href="/terms" className="underline">Điều khoản</Link>{' '}
-            và{' '}
-            <Link href="/privacy" className="underline">Chính sách bảo mật</Link>
-          </p>
-        </CardFooter>
-      </Card>
-    </div>
-  );
+  return <main className="mx-auto grid min-h-dvh max-w-7xl content-start items-center gap-5 px-5 py-5 md:grid-cols-2 md:content-center md:gap-8 md:px-10 md:py-7">
+    <section className="rounded-2xl bg-[#103d2e] p-4 text-white md:min-h-[36rem] md:rounded-[2rem] md:p-12">
+      <Link href="/" className="inline-flex items-center gap-3 font-semibold">
+        <span className="grid size-10 place-items-center rounded-xl bg-white/15"><Compass size={21} aria-hidden /></span>
+        Chinese Compass
+      </Link>
+      <div className="mt-24 hidden md:block">
+        <p lang="zh" className="hanzi text-4xl text-[#a9dcc7] sm:text-6xl">每天一点进步</p>
+        <h2 className="mt-4 max-w-sm text-3xl font-semibold tracking-tight sm:text-4xl">Tiến bộ mỗi ngày, nói tự tin hơn.</h2>
+        <ul className="mt-8 hidden space-y-4 text-sm text-[#d8eee4] md:block">
+          <li className="flex items-center gap-3"><Mic size={18} aria-hidden /> Luyện nói theo lộ trình của bạn</li>
+          <li className="flex items-center gap-3"><BookOpen size={18} aria-hidden /> Tiếp tục đúng bài đang học</li>
+        </ul>
+      </div>
+    </section>
+    <section className="mx-auto w-full max-w-md rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-9">
+      <h1 className="text-3xl font-bold tracking-tight">{signup ? "Tạo tài khoản" : "Đăng nhập"}</h1>
+      <p className="mt-2 text-sm text-muted-foreground">{signup ? "Dùng email của bạn để bắt đầu học." : "Tiếp tục lộ trình học tiếng Trung của bạn."}</p>
+      <form onSubmit={submit} className="mt-7 space-y-4">
+        {error && <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">{error}</p>}
+        {notice && <p role="status" className="rounded-xl bg-muted p-3 text-sm text-foreground">{notice}</p>}
+        <div className="space-y-2">
+          <Label htmlFor="email">Email</Label>
+          <Input id="email" name="email" type="email" autoComplete="email" required disabled={busy} className="h-12" />
+        </div>
+        <div className="space-y-2">
+          <div className="flex flex-wrap justify-between gap-2">
+            <Label htmlFor="password">Mật khẩu</Label>
+            {!signup && <Link href="/auth/forgot-password" className="text-sm font-medium text-primary hover:underline">Quên mật khẩu?</Link>}
+          </div>
+          <div className="relative">
+            <Input id="password" name="password" type={visible ? "text" : "password"} autoComplete={signup ? "new-password" : "current-password"} minLength={signup ? 8 : undefined} required disabled={busy} className="h-12 pr-12" />
+            <button type="button" aria-label={visible ? "Ẩn mật khẩu" : "Hiện mật khẩu"} onClick={() => setVisible(!visible)} className="absolute inset-y-0 right-0 grid w-12 place-items-center text-muted-foreground">
+              {visible ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
+        </div>
+        {signup && <div className="space-y-2">
+          <Label htmlFor="confirmPassword">Xác nhận mật khẩu</Label>
+          <Input id="confirmPassword" name="confirmPassword" type={visible ? "text" : "password"} autoComplete="new-password" required disabled={busy} className="h-12" />
+        </div>}
+        <Button type="submit" size="lg" disabled={busy || loading} className="w-full">
+          {busy ? "Đang xử lý…" : signup ? "Đăng ký" : "Đăng nhập"} <ArrowRight size={17} aria-hidden />
+        </Button>
+      </form>
+      {!signup && googleEnabled && <Button size="lg" variant="outline" className="mt-3 w-full" onClick={() => void google()} disabled={busy || loading}>Tiếp tục với Google</Button>}
+      <div className="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-border pt-5 text-sm">
+        <span className="text-muted-foreground">{signup ? "Đã có tài khoản?" : "Chưa có tài khoản?"}</span>
+        <button type="button" className="min-h-8 font-semibold text-primary hover:underline" disabled={busy || loading} onClick={() => { setSignup(!signup); setError(""); setNotice(""); }}>
+          {signup ? "Đăng nhập" : "Đăng ký"}
+        </button>
+      </div>
+      <Link href="/privacy" className="mt-4 inline-block text-xs text-muted-foreground underline underline-offset-2">Chính sách quyền riêng tư</Link>
+    </section>
+  </main>;
 }

@@ -77,7 +77,24 @@ export async function POST(request: Request) {
       duration_seconds: video ? duration : null, start_seconds: video ? start : null, end_seconds: video ? end : null,
       status: "pending", verified_at: null, checked_at: null, embeddable: false, published: false };
     const { error } = await db.rpc("save_resource_draft", { resource_id_arg: id, draft: values, target_type_arg: target_type, target_key_arg: target_key });
-    if (error) throw error;
+    if (error?.code === "PGRST202") {
+      // Older databases have the tables before the transactional draft RPC.
+      // Keep the resource unpublished until the target link has been saved.
+      const query = db.from("external_resources");
+      const { data: saved, error: writeError } = await (id
+        ? query.update(values).eq("id", id)
+        : query.insert(values)).select("id").single();
+      if (writeError || !saved) throw writeError ?? new Error("Missing draft");
+      const { error: linkError } = await db.from("resource_links").upsert({
+        resource_id: saved.id, target_type, target_key,
+      }, { onConflict: "resource_id,target_type,target_key", ignoreDuplicates: true });
+      if (linkError) {
+        if (!id) await db.from("external_resources").delete().eq("id", saved.id).eq("published", false);
+        throw linkError;
+      }
+    } else if (error) {
+      throw error;
+    }
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: "Không lưu được tài nguyên. Kiểm tra URL trùng hoặc kết nối cơ sở dữ liệu." }, { status: 503 });

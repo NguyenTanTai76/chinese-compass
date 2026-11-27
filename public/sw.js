@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chinese-compass-v2';
+const CACHE_NAME = 'chinese-compass-v3';
 const STATIC_ASSETS = [
   '/offline.html',
   '/manifest.webmanifest',
@@ -91,6 +91,12 @@ self.addEventListener('fetch', (event) => {
   }
   if (event.request.mode === 'navigate' && P6_ROUTES.has(url.pathname)) {
     event.respondWith(p6Navigation(event.request, url.pathname));
+    return;
+  }
+  if (event.request.mode === 'navigate') {
+    event.respondWith(fetch(event.request).catch(async () =>
+      await caches.match('/offline.html') || new Response('Offline', { status: 503 })
+    ));
     return;
   }
   if (event.request.method === 'GET' && !url.pathname.startsWith('/_next/')) {

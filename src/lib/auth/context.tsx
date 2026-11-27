@@ -10,8 +10,8 @@ type AuthContextType = {
   session: Session | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
-  signUp: (email: string, password: string) => Promise<{ error: Error | null; signedIn: boolean }>;
-  signInWithOAuth: (provider: "google") => Promise<{ error: Error | null }>;
+  signUp: (email: string, password: string, next?: string) => Promise<{ error: Error | null; signedIn: boolean }>;
+  signInWithOAuth: (provider: "google", next?: string) => Promise<{ error: Error | null }>;
   signOut: () => Promise<void>;
 };
 
@@ -40,8 +40,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return { error };
   };
 
-  const signUp = async (email: string, password: string) => {
-    const emailRedirectTo = new URL("/auth/callback", window.location.origin).toString();
+  const callback = (next?: string) => {
+    const url = new URL("/auth/callback", window.location.origin);
+    if (next) url.searchParams.set("next", next);
+    return url.toString();
+  };
+
+  const signUp = async (email: string, password: string, next?: string) => {
+    const emailRedirectTo = callback(next);
     const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo } });
     return { error, signedIn: !!data.session };
   };
@@ -52,8 +58,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     window.location.replace("/auth/sign-in");
   };
 
-  const signInWithOAuth = async (provider: "google") => {
-    const redirectTo = new URL("/auth/callback", window.location.origin).toString();
+  const signInWithOAuth = async (provider: "google", next?: string) => {
+    const redirectTo = callback(next);
     const { error } = await supabase.auth.signInWithOAuth({
       provider,
       options: { redirectTo },

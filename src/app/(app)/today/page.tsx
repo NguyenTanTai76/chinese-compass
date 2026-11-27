@@ -10,6 +10,7 @@ import { Progress } from "@/components/ui/progress";
 import { useStudyState } from "@/lib/progress";
 import { useAuth } from "@/lib/auth/context";
 import { getDayPlan } from "@/lib/plan/generator";
+import { loadOnboarding, useWeekPlan } from "@/lib/plan/storage";
 import type { Skill } from "@/lib/plan/types";
 
 const SKILL_CONFIG: Record<Skill, { icon: React.ComponentType<{ className?: string }>; label: string; href: string; color: string }> = {
@@ -34,41 +35,15 @@ function formatMinutes(mins: number) {
 export default function TodayPage() {
   const router = useRouter();
   const { user } = useAuth();
+  const { plan: savedPlan } = useWeekPlan();
   const { state, syncNow, syncing, pendingCount, syncFailed } = useStudyState();
   const [plan, setPlan] = useState<ReturnType<typeof getDayPlan> | null>(null);
-  const [activeSkill, setActiveSkill] = useState<Skill | null>(null);
-  const [completedSkills, setCompletedSkills] = useState<Set<Skill>>(new Set());
-  const [xpEarnedToday, setXpEarnedToday] = useState(0);
-  const [streak, setStreak] = useState(state?.streak ?? 0);
-
   useEffect(() => {
     if (user) {
-      const dayPlan = getDayPlan(user.id, state);
-      setPlan(dayPlan);
-      const done = new Set(dayPlan.tasks.filter(t => t.completed).map(t => t.skill as Skill));
-      setCompletedSkills(done);
-      setXpEarnedToday(dayPlan.totalXpEarned);
+      const profile = loadOnboarding(user.id);
+      setPlan(getDayPlan(user.id, state, profile || savedPlan ? { ...profile, plan: savedPlan } : undefined));
     }
-  }, [user, state]);
-
-  const handleStartSkill = (skill: Skill) => {
-    setActiveSkill(skill);
-    const config = SKILL_CONFIG[skill];
-    router.push(config.href);
-  };
-
-  const handleMarkComplete = (skill: Skill) => {
-    const newCompleted = new Set(completedSkills);
-    newCompleted.add(skill);
-    setCompletedSkills(newCompleted);
-    
-    const task = plan?.tasks.find(t => t.skill === skill);
-    if (task) {
-      setXpEarnedToday(prev => prev + task.xpReward);
-      const newPlan = plan ? { ...plan, tasks: plan.tasks.map(t => t.skill === skill ? { ...t, completed: true } : t), totalXpEarned: plan.totalXpEarned + task.xpReward } : plan;
-      setPlan(newPlan);
-    }
-  };
+  }, [user, state, savedPlan]);
 
   if (!user) {
     return (
@@ -99,18 +74,26 @@ export default function TodayPage() {
   const totalCount = plan.tasks.length;
   const progressPercent = totalCount > 0 ? (completedCount / totalCount) * 100 : 0;
   const isAllDone = completedCount === totalCount && totalCount > 0;
+  const nextTask = plan.tasks.find(task => !task.completed);
+  const xpEarnedToday = plan.totalXpEarned;
+  const streak = state.streak;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background to-muted/30 px-4 py-8">
-      <div className="mx-auto max-w-3xl space-y-6">
-        <header className="space-y-2">
-          <h1 className="text-3xl font-bold text-primary">Hôm nay</h1>
-          <p className="text-muted-foreground">
-            {new Date().toLocaleDateString("vi-VN", { weekday: "long", day: "numeric", month: "long" })}
+    <div className="mx-auto max-w-5xl">
+      <div className="space-y-6">
+        <header className="relative overflow-hidden rounded-[2rem] bg-[#103d2e] px-6 py-8 text-white sm:px-10 sm:py-11">
+          <span aria-hidden className="pointer-events-none absolute -right-2 -bottom-14 hidden select-none hanzi text-[13rem] text-white/10 sm:block">学</span>
+          <p className="relative text-sm text-[#b8dccd]">
+            {new Date().toLocaleDateString("vi-VN", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Ho_Chi_Minh" })}
           </p>
+          <h1 className="relative mt-2 text-4xl font-bold tracking-tight">Hôm nay</h1>
+          {nextTask && <div className="relative mt-5">
+            <p className="mb-4 text-[#d8eee4]">{nextTask.title} · {formatMinutes(nextTask.estimatedMinutes)}</p>
+            <Link href={nextTask.href} className="inline-flex min-h-12 items-center rounded-xl bg-white px-5 font-semibold text-[#103d2e]">Bắt đầu</Link>
+          </div>}
         </header>
 
-        <Card className="bg-primary/5 border-primary/20">
+        <Card>
           <CardContent className="pt-6">
             <div className="grid grid-cols-3 gap-4 text-center">
               <div>
@@ -142,11 +125,11 @@ export default function TodayPage() {
           </h2>
           <div className="grid gap-3 sm:grid-cols-2">
             {plan.tasks.map((task) => {
-              const config = SKILL_CONFIG[task.skill as Skill];
-              const isCompleted = completedSkills.has(task.skill as Skill);
+              const config = SKILL_CONFIG[task.skill as Skill] ?? SKILL_CONFIG.grammar;
+              const isCompleted = task.completed;
               return (
                 <Card
-                  key={task.skill}
+                  key={task.href}
                   className={cn(
                     "relative overflow-hidden transition-all",
                     isCompleted ? "bg-green-50 border-green-200" : "hover:shadow-md"
@@ -158,7 +141,7 @@ export default function TodayPage() {
                         <config.icon className={cn("h-6 w-6", config.color)} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h3 className="font-semibold truncate">{config.label}</h3>
+                        <h3 className="font-semibold">{task.title}</h3>
                         <p className="text-sm text-muted-foreground">{task.description}</p>
                         <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
                           <span className="flex items-center gap-1">
@@ -182,9 +165,9 @@ export default function TodayPage() {
                           size="sm"
                           variant="outline"
                           className={cn("h-auto py-2 px-3", config.color.replace("text-", "border-").replace("600", ""))}
-                          onClick={() => handleStartSkill(task.skill as Skill)}
+                          onClick={() => router.push(task.href)}
                         >
-                          Bắt đầu
+                          Mở bài
                         </Button>
                       )}
                     </div>
