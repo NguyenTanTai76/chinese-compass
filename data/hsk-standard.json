@@ -3,6 +3,13 @@
   "standard": "HSK 3.0 (《国际中文教育中文水平等级标准》 GF0025-2021)",
   "source_url": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/202111/t20211118_580755.html",
   "verified_at": "2026-11-27",
+  "exam_rollout": {
+    "official_global_exam_date": "2026-12-13",
+    "syllabus_effective_month": "2026-07",
+    "verified_at": "2026-11-28",
+    "announcement_url": "https://old.chinesetest.cn/gonewcontent.do?flag=kdnew&id=51336883",
+    "syllabus_url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H_DG_1110.pdf"
+  },
   "p9_reference": {
     "vocabulary": "p9/wordlist.txt",
     "characters": "p9/charlist.txt",

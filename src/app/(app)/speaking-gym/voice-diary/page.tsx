@@ -626,7 +626,7 @@ function VoiceDiary({ userId }: { userId: string }) {
             </p>
             <ul className="text-muted-foreground space-y-1 list-disc pl-5 text-xs">
               <li>Local: localStorage (offline-first, không giới hạn)</li>
-              <li>Cloud: Supabase Storage bucket "voice-diary" (cần sync)</li>
+              <li>Cloud: Supabase Storage bucket &quot;voice-diary&quot; (cần sync)</li>
               <li>Mỗi bản ghi: topicId/id.webm</li>
               <li>Synced = true khi upload thành công</li>
             </ul>

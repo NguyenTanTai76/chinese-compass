@@ -249,7 +249,7 @@
       "checks": 348,
       "auditable": 339,
       "pinyinFlags": 4,
-      "duplicateIds": 19,
+      "duplicateIds": 0,
       "content": {
         "reading": {
           "count": 26,
@@ -377,7 +377,7 @@
       "checks": 69,
       "auditable": 68,
       "pinyinFlags": 2,
-      "duplicateIds": 19,
+      "duplicateIds": 0,
       "content": {
         "reading": {
           "count": 16,
@@ -1769,22 +1769,6 @@
       "fingerprint": "0e7cc73d0ac7899e799a"
     },
     {
-      "id": "g668",
-      "kind": "grammar",
-      "level": 3,
-      "title": "复句",
-      "lines": [
-        "因为下雨，我们不去了。"
-      ],
-      "total": 6,
-      "outside": 0,
-      "rate": 0,
-      "terms": [],
-      "pinyinFlag": false,
-      "duplicate": true,
-      "fingerprint": "0ed1c5dd08c61e1eeb41"
-    },
-    {
       "id": "hsk3-l06",
       "kind": "mock",
       "level": 3,
@@ -1949,20 +1933,42 @@
       "fingerprint": "16d67739cc5e55ad7f30"
     },
     {
-      "id": "g652",
+      "id": "g1096",
       "kind": "grammar",
       "level": 3,
-      "title": "不但...而且...",
+      "title": "体",
       "lines": [
-        "他不但会说中文___会说英文。"
+        "给是给。"
       ],
-      "total": 8,
+      "total": 3,
       "outside": 0,
       "rate": 0,
       "terms": [],
       "pinyinFlag": false,
-      "duplicate": true,
-      "fingerprint": "178a04e59e0f82d7d8dd"
+      "duplicate": false,
+      "fingerprint": "189dd8dbee9be071fa24"
+    },
+    {
+      "id": "hsk3-l04",
+      "kind": "mock",
+      "level": 3,
+      "title": "Nghe: \"决策\" (jué cè). Nghĩa là gì?",
+      "lines": [
+        "决策"
+      ],
+      "total": 1,
+      "outside": 1,
+      "rate": 1,
+      "terms": [
+        {
+          "word": "决策",
+          "level": 6,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "18af30d08029cb6e5a0e"
     },
     {
       "id": "hsk4-r07",
@@ -2562,36 +2568,20 @@
       "fingerprint": "0c88ae47403b6397a70a"
     },
     {
-      "id": "g653",
+      "id": "g1679",
       "kind": "grammar",
       "level": 5,
-      "title": "程度补语",
+      "title": "趋向补语",
       "lines": [
-        "他说得很好。"
+        "请把书拿过来来。"
       ],
-      "total": 5,
+      "total": 6,
       "outside": 0,
       "rate": 0,
       "terms": [],
       "pinyinFlag": false,
-      "duplicate": true,
-      "fingerprint": "1278513f31663cdfdc37"
-    },
-    {
-      "id": "g657",
-      "kind": "grammar",
-      "level": 5,
-      "title": "虽然...但是...",
-      "lines": [
-        "虽然下雨，___我们还是出发。"
-      ],
-      "total": 5,
-      "outside": 0,
-      "rate": 0,
-      "terms": [],
-      "pinyinFlag": false,
-      "duplicate": true,
-      "fingerprint": "15dce8a98278354faf53"
+      "duplicate": false,
+      "fingerprint": "0d27e5f38c89c02ebc6e"
     },
     {
       "id": "hsk5-language-reading",
@@ -2688,6 +2678,22 @@
       "pinyinFlag": false,
       "duplicate": false,
       "fingerprint": "1b90e94f340baeab28f1"
+    },
+    {
+      "id": "g1682",
+      "kind": "grammar",
+      "level": 5,
+      "title": "结果补语",
+      "lines": [
+        "他看看懂了。"
+      ],
+      "total": 5,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "1fcd2e5828d912818c85"
     },
     {
       "id": "hsk6-society-reading",

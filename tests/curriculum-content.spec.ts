@@ -4,6 +4,11 @@ import { buildPeriodicTest } from "../src/lib/content/periodic-tests";
 import { LEVELS, MAX_SPEAKING_ERRORS, SCENARIOS, TURN_RESPONSE_SCHEMA } from "../src/lib/content/speaking";
 import { GRADED_READING } from "../src/lib/content/graded-reading";
 import { WRITING_PROMPTS } from "../src/lib/content/writing-prompts";
+import { GRAMMAR_QUESTIONS } from "../src/lib/content/grammar-questions";
+
+test("grammar questions retain distinct IDs across levels", () => {
+  expect(new Set(GRAMMAR_QUESTIONS.map(question => question.id)).size).toBe(GRAMMAR_QUESTIONS.length);
+});
 
 test("intro sequence has unique IDs, audio, a valid answer and a completion criterion", () => {
   expect(INTRO_LESSONS.map(lesson => lesson.title)).toEqual([

@@ -488,7 +488,7 @@ export default function PinyinPage() {
                     </div>
                   </div>
                   <p className="text-xs text-muted-foreground mt-2 text-center">
-                    Bấm ghi âm ở tab "Học Pinyin" để thấy đường cong pitch real-time
+                    Bấm ghi âm ở tab &quot;Học Pinyin&quot; để thấy đường cong pitch real-time
                   </p>
                 </CardContent>
               </Card>

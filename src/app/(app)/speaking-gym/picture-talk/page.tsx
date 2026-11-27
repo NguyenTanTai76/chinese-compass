@@ -336,7 +336,7 @@ export default function PictureTalkPage() {
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <p className="font-semibold text-foreground mb-2 flex items-center gap-1">
-              <TrendingUp className="h-4 w-4" /> Quy tắc "Không dừng"
+              <TrendingUp className="h-4 w-4" /> Quy tắc &quot;Không dừng&quot;
             </p>
             <ul className="text-muted-foreground space-y-1 list-disc pl-5 text-xs">
               <li>Im lặng &gt; 3 giây → tự động hiện gợi ý từ đệm tiếng Trung</li>

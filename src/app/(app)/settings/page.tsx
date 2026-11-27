@@ -170,7 +170,7 @@ export default function SettingsPage() {
   if (authLoading || !userId) return <p role="status">Đang tải cài đặt…</p>;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 p-4 md:p-8">
+    <div className="mx-auto max-w-2xl space-y-6 md:p-8">
       <div className="flex items-center gap-2"><User className="h-5 w-5 text-primary" /><h1 className="text-xl font-bold">Cài đặt &amp; tài khoản</h1></div>
 
       <section className="rounded-xl border border-border bg-card p-5">
@@ -186,30 +186,30 @@ export default function SettingsPage() {
       <section className="rounded-xl border border-border bg-card p-5">
         <h2 className="text-sm font-semibold flex items-center gap-2"><Sparkles className="h-4 w-4" />Hồ sơ học tập</h2>
         <p className="text-sm text-muted-foreground">Thông tin này dùng để tạo lịch học và gợi ý bài tập. Chỉ lưu trên thiết bị và tài khoản của bạn.</p>
-        <div className="grid gap-3 sm:grid-cols-3 mt-4">
-          <div className="rounded-xl border p-3">
+        <div className="mt-4 grid min-w-0 gap-3 lg:grid-cols-3">
+          <div className="min-w-0 rounded-xl border p-3">
             <p className="text-xs text-muted-foreground">Mục tiêu</p>
             <select className="mt-1 w-full rounded border border-border bg-background p-2" value={goal} onChange={e => setGoal(e.target.value as Goal)}>
               {GOALS.map(g => <option key={g.value} value={g.value}>{g.label}</option>)}
             </select>
           </div>
-          <div className="rounded-xl border p-3">
+          <div className="min-w-0 rounded-xl border p-3">
             <p className="text-xs text-muted-foreground">Phút mỗi ngày</p>
-            <div className="flex gap-1 mt-1">{MINUTES.map(m => (
+            <div className="mt-1 flex flex-wrap gap-1">{MINUTES.map(m => (
               <Button key={m} variant={minutes === m ? "primary" : "outline"} size="sm" onClick={() => setMinutes(m)}>{m} phút</Button>
             ))}</div>
           </div>
-          <div className="rounded-xl border p-3">
+          <div className="min-w-0 rounded-xl border p-3">
             <p className="text-xs text-muted-foreground">Ngày học</p>
             <div className="grid grid-cols-4 gap-1 mt-1">{DAYS.map(d => (
-              <Button key={d.value} variant={days.includes(d.value) ? "primary" : "outline"} size="sm" onClick={() => toggleDay(d.value)}>{d.label}</Button>
+              <Button key={d.value} variant={days.includes(d.value) ? "primary" : "outline"} size="sm" className="min-h-11 px-1" onClick={() => toggleDay(d.value)}>{d.label}</Button>
             ))}</div>
           </div>
         </div>
         <div className="mt-3">
           <p className="text-xs text-muted-foreground">Kỹ năng ưu tiên</p>
-          <div className="grid grid-cols-3 gap-1 mt-1">{SKILLS.map(s => (
-            <label key={s.value} className="flex items-center gap-2 rounded border p-2 text-sm cursor-pointer">
+          <div className="mt-1 grid grid-cols-2 gap-1 sm:grid-cols-3">{SKILLS.map(s => (
+            <label key={s.value} className="flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded border p-2 text-sm">
               <input type="checkbox" checked={skills.includes(s.value as Skill)} onChange={() => toggleSkill(s.value as Skill)} className="accent-primary" /> {s.label}
             </label>
           ))}</div>
@@ -249,7 +249,7 @@ export default function SettingsPage() {
                 className="font-mono text-sm"
               />
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Button variant="outline" onClick={() => { setConfirmDelete(false); setConfirmText(""); }} size="sm" disabled={deleting}>Hủy</Button>
               <Button variant="danger" onClick={handleDelete} disabled={deleting || confirmText !== "DELETE_MY_ACCOUNT"} size="sm">{deleting ? "Đang xử lý…" : "Xác nhận xóa vĩnh viễn"}</Button>
             </div>
@@ -301,10 +301,11 @@ export default function SettingsPage() {
           Chọn chuẩn thi để app hiển thị lộ trình, từ vựng, ngữ pháp và đề thi phù hợp.
         </p>
         <div className="mt-4">
-          <div className="flex gap-3 mb-2">
+          <div className="mb-2 flex flex-wrap gap-2">
             <Button
               variant={examStandard === "hsk3" ? "primary" : "outline"}
               size="sm"
+              className="h-auto min-h-11 whitespace-normal"
               onClick={() => { setExamStandard("hsk3"); saveExamStandard(userId ?? "", "hsk3"); }}
             >
               HSK 3.0 (Mặc định) — 9 cấp, 3 giai đoạn
@@ -312,6 +313,7 @@ export default function SettingsPage() {
             <Button
               variant={examStandard === "hsk2" ? "primary" : "outline"}
               size="sm"
+              className="h-auto min-h-11 whitespace-normal"
               onClick={() => { setExamStandard("hsk2"); saveExamStandard(userId ?? "", "hsk2"); }}
             >
               HSK 2.0 — 6 cấp

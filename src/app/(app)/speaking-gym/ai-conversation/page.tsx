@@ -553,7 +553,7 @@ export default function AIConversationPage() {
       {activeMode === "mission" && currentMissionObj && turnCount >= currentMissionObj.maxTurns && (
         <div className="rounded-xl border-2 border-emerald-300 bg-emerald-50 p-4 text-center">
           <p className="font-semibold text-emerald-700">🎉 Hoàn thành mission!</p>
-          <p className="text-sm text-emerald-600 mt-1">Bạn đã đạt đủ số lượt hội thoại. Bấm \"Mới\" để chơi lại.</p>
+          <p className="text-sm text-emerald-600 mt-1">Bạn đã đạt đủ số lượt hội thoại. Bấm \&quot;Mới\&quot; để chơi lại.</p>
         </div>
       )}
 
@@ -632,7 +632,7 @@ export default function AIConversationPage() {
           <li>Free Talk: AI trả lời ≤ 25 chữ, luôn kết thúc bằng câu hỏi mở; bạn nói ≥ 70% thời gian.</li>
           <li>Coach: Sau mỗi lượt, AI cho 3 ý phản hồi (phát âm, ngữ pháp, từ vựng).</li>
           <li>Missions: Nhập vai tình huống thực tế (gọi món, thuê nhà, phỏng vấn...). Pheo cứu sinh 3 lần/phiên.</li>
-          <li>Micro chỉ bật khi bạn bấm; không đỏ/không điểm trong lúc nói; "Sai cũng được — cứ nói theo ý bạn".</li>
+          <li>Micro chỉ bật khi bạn bấm; không đỏ/không điểm trong lúc nói; &quot;Sai cũng được — cứ nói theo ý bạn&quot;.</li>
         </ul>
       </div>
     </div>

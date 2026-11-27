@@ -33,4 +33,12 @@ test("email login preserves Today and mobile navigation contains the five shortc
     await expect(page.getByRole("heading", { name: "Mô tả tranh", exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   }
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/settings");
+  const theme = page.getByLabel("Giao diện", { exact: true });
+  await theme.selectOption("dark");
+  await expect(page.locator("html")).toHaveClass(/\bdark\b/);
+  await page.reload();
+  await expect(theme).toHaveValue("dark");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

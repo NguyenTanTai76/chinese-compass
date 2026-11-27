@@ -684,10 +684,10 @@ export default function ExamMockSpeakingPage() {
       <div className="rounded-xl border border-border bg-card p-4 text-sm">
         <p className="font-semibold text-foreground mb-2">Lưu ý quan trọng</p>
         <ul className="text-muted-foreground space-y-1 list-disc pl-5">
-          <li>HSKK Sơ cấp: 27', 3 phần (Lặp 15 câu, Trả lời 10 câu). HSKK Trung cấp: 21', 3 phần (Lặp 10, Mô tả hình 2, Trả lời 2). HSKK Cao cấp: 24', 3 phần (Lặp đoạn dài 3, Đọc to 1, Tự do 2).</li>
+          <li>HSKK Sơ cấp: 27&#39;, 3 phần (Lặp 15 câu, Trả lời 10 câu). HSKK Trung cấp: 21&#39;, 3 phần (Lặp 10, Mô tả hình 2, Trả lời 2). HSKK Cao cấp: 24&#39;, 3 phần (Lặp đoạn dài 3, Đọc to 1, Tự do 2).</li>
           <li>HSK Speaking (HSK 3.0): machine-scored, 3 cấp độ (1-2, 3-4, 5-6), format đọc to/mô tả hình/phát biểu.</li>
           <li>Chấm tự động mô phỏng: phát âm, trôi chảy, từ vựng, ngữ pháp, hoàn thành nhiệm vụ. Điểm thực tế có thể khác.</li>
-          <li>Mỗi câu: có thời gian chuẩn bị → nói. Hết giờ tự chuyển câu tiếp. Có thể bấm "Chuyển câu tiếp" sớm.</li>
+          <li>Mỗi câu: có thời gian chuẩn bị → nói. Hết giờ tự chuyển câu tiếp. Có thể bấm &quot;Chuyển câu tiếp&quot; sớm.</li>
           <li>Ghi chú trong khung văn bản (không chấm). Bấm micro để nói; nói tự nhiên, không cần một hơi.</li>
         </ul>
       </div>

@@ -200,7 +200,7 @@ export default function SpeakingGymPage() {
         </h3>
         <ul className="text-sm text-muted-foreground space-y-1 list-disc pl-5">
           <li>Micro chỉ được bật khi bạn nhấn nút ghi — không tự động chia sẻ ghi âm.</li>
-          <li>Không đỏ, không điểm trong lúc nói; phản hồi ≤ 3 ý, gợi ý "Sai cũng được — cứ nói theo ý bạn".</li>
+          <li>Không đỏ, không điểm trong lúc nói; phản hồi ≤ 3 ý, gợi ý &quot;Sai cũng được — cứ nói theo ý bạn&quot;.</li>
           <li>Pheo cứu sinh (nghĩa Việt) chỉ hiện khi bạn tự chọn, và được ghi lại để theo dõi.</li>
           <li>Nếu AI hoặc STT sập, Reflex / Shadowing / Picture Talk vẫn chạy offline.</li>
         </ul>

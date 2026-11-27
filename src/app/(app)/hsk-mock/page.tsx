@@ -12,6 +12,7 @@ import {
 } from "@/lib/content/assessment";
 import { logSession, useStudyState } from "@/lib/progress";
 import { useLessonAudio } from "@/lib/use-lesson-audio";
+import { exam_rollout as hskRollout } from "../../../../data/hsk-standard.json";
 
 type Attempt = { paper: Paper; deadline: number; milestone: number | null };
 const tracks = ["HSK 3.0", "HSK 2.0", "HSK Speaking", "HSKK", "TOCFL"] as const;
@@ -66,6 +67,10 @@ function ExamRoom({ milestone }: { milestone: string | null }) {
           <Link className="ml-3 text-sm underline" href="/hsk-mock">Về chọn đề luyện</Link>
         </> : <>
           <p className="text-sm text-muted-foreground">Đề tự biên soạn để luyện kỹ năng. Thời lượng và điểm trong app dùng cho luyện tập.</p>
+          {(track === "HSK 3.0" || track === "HSK 2.0" || track === "HSK Speaking") && <p className="rounded-lg bg-muted p-3 text-sm">
+            CTI công bố kỳ thi HSK 3.0 chính thức toàn cầu ngày {hskRollout.official_global_exam_date.split("-").reverse().join("/")}. Hãy kiểm tra phiên bản đề, hình thức thi và yêu cầu phần nói của điểm thi trước khi đăng ký.{" "}
+            <a href={hskRollout.announcement_url} className="font-medium text-primary underline" target="_blank" rel="noopener noreferrer">Thông báo CTI</a>
+          </p>}
           <div className="flex flex-wrap gap-2 text-sm">
             <label>Loại đề{" "}<select value={track} className="rounded border bg-background p-2" onChange={event => {
               const next = tracks.find(value => value === event.target.value);

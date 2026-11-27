@@ -809,7 +809,7 @@ export default function PhoneWeChatVoicePage() {
                   <AlertCircle className="h-5 w-5 text-red-500" />
                   <span className="font-semibold text-red-700">⚠ SỰ CỐ KẾT NỐI: Tiếng bị giật, lag, nghe không rõ!</span>
                 </div>
-                <p className="text-sm text-red-600">Hãy nói: "喂？听不清，请再说一遍？" hoặc "信号不好，我用微信语音/稍后回拨。"</p>
+                <p className="text-sm text-red-600">Hãy nói: &quot;喂？听不清，请再说一遍？&quot; hoặc &quot;信号不好，我用微信语音/稍后回拨。&quot;</p>
                 <Button variant="secondary" onClick={handleConnectionIssue} className="mt-2">
                   <CheckCircle className="h-4 w-4 mr-1" /> Đã xử lý (xin nói lại / chuyển WeChat / gọi lại sau)
                 </Button>
