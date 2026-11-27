@@ -25,6 +25,9 @@ Chinese Compass đã có hầu hết các nhóm tính năng, nhưng tiêu chí n
 
 ### Kiểm tra bổ sung
 
+- P1/P2/P4. Chromium QA đã kiểm tra form đăng ký trong khung 360×640 và 1366×650, nút Google tới trang xác thực, thông báo hủy, nút Bắt đầu trên Today và bố cục Phòng luyện nói. Có bài kiểm thử lỗi mất mạng trước khi mở Google. Axe không báo vi phạm trên form đăng ký hoặc Phòng luyện nói ở các khung đã kiểm tra.
+- P2. Tài khoản QA tạo lịch 7 ngày, mở bài, tải lại và thấy cùng bài tiếp theo trong ngữ cảnh trình duyệt mới. Kiểm thử chỉ dùng tài khoản QA.
+- P11. Đo Lighthouse mobile trên bản production local cho kết quả Performance 80, Accessibility 100, Best Practices 100 và SEO 100. Chỉ tiêu Performance 95 chưa đạt trong lượt đo này.
 - P1/P4. Voice Diary lưu nội dung ghi âm trong IndexedDB theo ID tài khoản. Bucket production đã chuyển sang riêng tư. QA chủ tài khoản tải lên, đọc và xóa được. Tài khoản khác và khách bị chặn.
 - P2. XP ngày, thống kê chuỗi ngày, lịch học và thử thách tuần dùng chung ngày học qua mốc 03:00 giờ Việt Nam. Có test cho hai thời điểm ngay trước và ngay sau mốc.
 - P7. Độ phủ xác minh đo từ production là 13/554 từ. Lượt chạy cron kiểm tra link và lưu bản nháp từ tài khoản quản trị QA đã qua.

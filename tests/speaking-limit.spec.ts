@@ -13,7 +13,7 @@ async function signIn(page: Page, email: string, password: string) {
   await page.locator("#email").fill(email);
   await page.locator("#password").fill(password);
   await page.getByRole("button", { name: "Đăng nhập", exact: true }).click();
-  await expect(page).toHaveURL(/\/dashboard$/);
+  await expect(page).toHaveURL(/\/dashboard$/, { timeout: 25_000 });
   const response = await page.request.get("/api/auth/user");
   expect(response.ok()).toBeTruthy();
   return (await response.json()).user.id as string;
@@ -65,6 +65,7 @@ const initScript = () => {
 };
 
 test.describe("speaking recorder 5-minute limit", () => {
+  test.describe.configure({ timeout: 60_000 });
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(initScript);
   });

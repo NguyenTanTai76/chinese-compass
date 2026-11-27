@@ -70,6 +70,20 @@ test("Google cancellation returns to the form and preserves the protected destin
   await expect(page.getByRole("button", { name: "Đăng nhập với Google" })).toBeVisible();
 });
 
+test("Google reports an offline browser without leaving the sign-in form", async ({ page, context }) => {
+  await page.goto("/auth/sign-in");
+  const button = page.getByRole("button", { name: "Đăng nhập với Google" });
+  await expect(button).toBeEnabled();
+  await context.setOffline(true);
+  try {
+    await button.click();
+    await expect(page.getByText("Bạn đang ngoại tuyến. Kết nối mạng rồi thử đăng nhập Google.")).toBeVisible();
+    await expect(page).toHaveURL(/\/auth\/sign-in$/);
+  } finally {
+    await context.setOffline(false);
+  }
+});
+
 test("registration actions fit on a phone and a laptop without scrolling", async ({ page }) => {
   for (const viewport of [{ width: 360, height: 640 }, { width: 1366, height: 650 }]) {
     await page.setViewportSize(viewport);

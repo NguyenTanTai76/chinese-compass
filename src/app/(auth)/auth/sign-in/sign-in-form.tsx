@@ -79,6 +79,10 @@ export function SignInForm({ googleEnabled }: { googleEnabled: boolean }) {
   }
 
   async function google() {
+    if (!navigator.onLine) {
+      toast.error("Bạn đang ngoại tuyến. Kết nối mạng rồi thử đăng nhập Google.");
+      return;
+    }
     if (!googleEnabled) {
       toast.error("Đăng nhập Google hiện chưa khả dụng. Bạn có thể tiếp tục bằng email.");
       return;
