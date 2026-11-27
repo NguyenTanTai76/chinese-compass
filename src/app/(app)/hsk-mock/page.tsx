@@ -21,11 +21,13 @@ type Track = typeof tracks[number];
 export default function MockPage() {
   const search = useSearchParams();
   const milestone = search.get("milestone");
-  return <ExamRoom key={milestone ?? ""} milestone={milestone} />;
+  const requestedTrack = search.get("track");
+  const initialTrack = requestedTrack === "speaking" ? "HSK Speaking" : requestedTrack === "hskk" ? "HSKK" : "HSK 3.0";
+  return <ExamRoom key={`${milestone ?? ""}:${initialTrack}`} milestone={milestone} initialTrack={initialTrack} />;
 }
 
-function ExamRoom({ milestone }: { milestone: string | null }) {
-  const [track, setTrack] = useState<Track>("HSK 3.0");
+function ExamRoom({ milestone, initialTrack }: { milestone: string | null; initialTrack: Track }) {
+  const [track, setTrack] = useState<Track>(initialTrack);
   const [selected, setSelected] = useState("");
   const [attempt, setAttempt] = useState<Attempt>();
   const [oral, setOral] = useState<OralTask>();

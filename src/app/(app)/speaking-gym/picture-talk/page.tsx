@@ -216,8 +216,8 @@ export default function PictureTalkPage() {
         <div className="mt-6 flex flex-col items-center gap-3">
           <button
             type="button"
-            onClick={startRecording}
-            disabled={speech.state === "processing" || isRecording}
+            onClick={isRecording ? stopRecording : startRecording}
+            disabled={speech.state === "processing"}
             className={cn(
               "relative flex h-20 w-20 items-center justify-center rounded-full text-white shadow-lg transition-all",
               isRecording

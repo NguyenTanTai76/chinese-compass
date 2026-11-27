@@ -75,45 +75,40 @@ export function useSpeechMetrics(options: UseSpeechMetricsOptions = {}): UseSpee
     typeof window !== "undefined" && "AudioContext" in window;
 
   const updateAudioLevel = useCallback(() => {
-    if (!analyserRef.current) return;
-    
-    const dataArray = new Uint8Array(analyserRef.current.frequencyBinCount);
-    analyserRef.current.getByteFrequencyData(dataArray);
-    
-    // Calculate RMS
-    let sum = 0;
-    for (let i = 0; i < dataArray.length; i++) {
-      sum += dataArray[i] * dataArray[i];
-    }
-    const rms = Math.sqrt(sum / dataArray.length);
-    const level = Math.min(1, rms / 128); // Normalize
-    
-    setAudioLevel(level);
-    
-    // VAD logic
-    if (state === "listening") {
-      const now = Date.now();
+    const sample = () => {
+      const recorder = mediaRecorderRef.current;
+      if (!analyserRef.current || !recorder || recorder.state !== "recording") return;
+
+      const dataArray = new Uint8Array(analyserRef.current.frequencyBinCount);
+      analyserRef.current.getByteFrequencyData(dataArray);
+
+      // Calculate RMS
+      let sum = 0;
+      for (let i = 0; i < dataArray.length; i++) {
+        sum += dataArray[i] * dataArray[i];
+      }
+      const rms = Math.sqrt(sum / dataArray.length);
+      const level = Math.min(1, rms / 128); // Normalize
+
+      setAudioLevel(level);
+
+      // VAD logic
       if (level > vadThreshold) {
-        if (!hasSpeechRef.current) {
-          hasSpeechRef.current = true;
-          speechStartRef.current = now;
-        }
-        if (!onsetDetectedRef.current && level > vadThreshold * 2) {
+        hasSpeechRef.current = true;
+        if (!onsetDetectedRef.current) {
           onsetDetectedRef.current = true;
-          onsetTimeRef.current = (now - speechStartRef.current) / 1000; // seconds from start
+          onsetTimeRef.current = (performance.now() - speechStartRef.current) / 1000;
         }
-        // Reset silence timer
-        if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
+        clearTimeout(silenceTimerRef.current);
         silenceTimerRef.current = setTimeout(() => {
-          if (hasSpeechRef.current && state === "listening") {
-            stopRecording();
-          }
+          if (mediaRecorderRef.current === recorder && recorder.state === "recording") recorder.stop();
         }, silenceDuration);
       }
-    }
-    
-    animationRef.current = requestAnimationFrame(updateAudioLevel);
-  }, [state, vadThreshold, silenceDuration]);
+
+      animationRef.current = requestAnimationFrame(sample);
+    };
+    sample();
+  }, [vadThreshold, silenceDuration]);
 
   const processAudio = useCallback(async (audioBlob: Blob) => {
     setState("processing");
@@ -227,9 +222,6 @@ export function useSpeechMetrics(options: UseSpeechMetricsOptions = {}): UseSpee
       sourceRef.current = audioContextRef.current.createMediaStreamSource(stream);
       sourceRef.current.connect(analyserRef.current);
       
-      // Start level visualization
-      animationRef.current = requestAnimationFrame(updateAudioLevel);
-      
       // Setup MediaRecorder
       const mimeType = ["audio/webm;codecs=opus", "audio/mp4"].find(type => MediaRecorder.isTypeSupported(type));
       const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
@@ -256,7 +248,9 @@ export function useSpeechMetrics(options: UseSpeechMetricsOptions = {}): UseSpee
         }
       };
       
-      recorder.start(100); // Collect every 100ms
+      speechStartRef.current = performance.now();
+      recorder.start(100);
+      animationRef.current = requestAnimationFrame(updateAudioLevel);
       
     } catch (err) {
       if (request !== recordingRequest.current) return;

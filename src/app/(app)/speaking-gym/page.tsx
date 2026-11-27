@@ -81,7 +81,7 @@ const MODES: GymMode[] = [
     flag: "speaking_gym_exam_mock",
     path: "/speaking-gym/exam-mock",
     title: "Luyện thi nói (HSKK / HSK Speaking)",
-    description: "Mô phỏng đúng cấu trúc HSKK sơ/trung/cao và HSK 3–6/7–9 Speaking, có đồng hồ + rubric chấm điểm.",
+    description: "Luyện HSKK và HSK Speaking có đồng hồ, nghe lại bản ghi và nhận góp ý theo tiêu chí của bài.",
     icon: Video,
     label: "Thi nói",
   },

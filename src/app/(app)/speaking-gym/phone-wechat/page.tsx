@@ -10,7 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-import { useSpeechMetrics } from "@/lib/pronunciation/useSpeechMetrics";
+import { useSpeechMetrics, type SpeechMetrics } from "@/lib/pronunciation/useSpeechMetrics";
 import { speakChinese, stopSpeaking } from "@/lib/speech";
 import { logSession } from "@/lib/progress";
 import { cn } from "@/lib/utils";
@@ -65,10 +65,7 @@ export interface CallResult {
   transcript: string;
   metrics: {
     onsetLatency: number;
-    toneAccuracy: number;
-    charsPerMinute: number;
-    fillerCount: number;
-    viSegments: number;
+    speechDuration: number;
     turnsCompleted: number;
     totalTurns: number;
     connectionIssuesHandled: number;
@@ -420,10 +417,7 @@ export default function PhoneWeChatVoicePage() {
   const [transcript, setTranscript] = useState("");
   const [metrics, setMetrics] = useState<{
     onsetLatency: number;
-    toneAccuracy: number;
-    charsPerMinute: number;
-    fillerCount: number;
-    viSegments: number;
+    speechDuration: number;
     turnsCompleted: number;
     totalTurns: number;
     connectionIssuesHandled: number;
@@ -432,38 +426,36 @@ export default function PhoneWeChatVoicePage() {
   const [completedCalls, setCompletedCalls] = useState<string[]>([]);
   const [totalXP, setTotalXP] = useState(0);
   const [step, setStep] = useState<"idle" | "listening" | "result">("idle");
-  const [currentMetrics, setCurrentMetrics] = useState<{ onsetLatency: number; toneAccuracy: number; charsPerMinute: number } | null>(null);
+  const [currentMetrics, setCurrentMetrics] = useState<SpeechMetrics | null>(null);
   const [isAISpeaking, setIsAISpeaking] = useState(false);
   const [simulateConnectionIssue, setSimulateConnectionIssue] = useState(false);
   const [connectionIssueHandled, setConnectionIssueHandled] = useState(false);
+  const measuredTurns = useRef(new Map<number, SpeechMetrics>());
 
   const speech = useSpeechMetrics({
-    onResult: (result) => {
-      setCurrentMetrics({
-        onsetLatency: result.metrics.onsetLatency,
-        toneAccuracy: result.metrics.toneAccuracy,
-        charsPerMinute: result.metrics.charsPerMinute,
-      });
+    onMetrics: (result) => {
+      measuredTurns.current.set(currentTurnIndex, result);
+      setCurrentMetrics(result);
       setStep("result");
     },
   });
+  const { cancelRecording } = speech;
 
   const scriptsForType = CALL_SCRIPTS.filter((s) => s.type === callType);
   const completedInType = scriptsForType.filter((s) => completedCalls.includes(s.id)).length;
 
-  const timerRef = useRef<NodeJS.Timeout | undefined>(undefined);
   const connectionIssueTimerRef = useRef<NodeJS.Timeout | undefined>(undefined);
 
   const handleRecord = useCallback(async () => {
-    if (step === "idle") {
-      stopSpeaking();
-      setStep("listening");
-      setCurrentMetrics(null);
-      await speech.startRecording();
-    } else if (step === "listening") {
+    if (speech.state === "listening" || speech.state === "speaking") {
       speech.stopRecording();
+      return;
     }
-  }, [step, speech]);
+    stopSpeaking();
+    setStep("listening");
+    setCurrentMetrics(null);
+    await speech.startRecording();
+  }, [speech]);
 
   const selectScript = useCallback((script: CallScript) => {
     setSelectedScript(script);
@@ -482,64 +474,56 @@ export default function PhoneWeChatVoicePage() {
     setPhase("calling");
     setSecondsLeft(selectedScript.timeLimit);
     setCurrentTurnIndex(0);
-    timerRef.current = setInterval(() => {
-      setSecondsLeft((t) => {
-        if (t <= 1) {
-          clearInterval(timerRef.current!);
-          endCall();
-          return 0;
-        }
-        return t - 1;
-      });
-    }, 1000);
+    measuredTurns.current.clear();
     
     // Simulate connection issue randomly for poor/dropping quality
     if (selectedScript.connectionQuality === "poor" || selectedScript.connectionQuality === "dropping") {
       const issueTime = Math.random() * selectedScript.timeLimit * 1000;
-      connectionIssueTimerRef.current = setTimeout(() => {
-        if (phase === "calling") {
-          setSimulateConnectionIssue(true);
-        }
-      }, issueTime);
+      connectionIssueTimerRef.current = setTimeout(() => setSimulateConnectionIssue(true), issueTime);
     }
-  }, [selectedScript, phase]);
+  }, [selectedScript]);
 
   const nextTurn = useCallback(() => {
     if (!selectedScript) return;
     setCurrentTurnIndex((i) => Math.min(i + 1, selectedScript.turns.length - 1));
     setSimulateConnectionIssue(false);
-    setConnectionIssueHandled(false);
   }, [selectedScript]);
 
   const endCall = useCallback(() => {
-    clearInterval(timerRef.current);
+    if (!selectedScript) return;
     if (connectionIssueTimerRef.current) clearTimeout(connectionIssueTimerRef.current);
+    cancelRecording();
     setPhase("review");
-    
-    const words = transcript.split(/\s+/).filter(Boolean).length;
-    const duration = selectedScript?.timeLimit ?? 0 - secondsLeft;
-    const wpm = duration > 0 ? Math.round((words / duration) * 60) : 0;
-    const turnsCompleted = Math.min(selectedScript?.turns.length ?? 0, Math.max(1, currentTurnIndex + 1));
-    
-    const callMetrics = {
-      onsetLatency: 800 + Math.random() * 1200,
-      toneAccuracy: 70 + Math.random() * 25,
-      charsPerMinute: wpm,
-      fillerCount: Math.floor(Math.random() * 4),
-      viSegments: Math.floor(Math.random() * 2),
+    const recordings = Array.from(measuredTurns.current.values());
+    const turnsCompleted = recordings.length;
+    const speechDuration = recordings.reduce((sum, item) => sum + item.speechDuration, 0);
+    const totalTurns = selectedScript.turns.filter(turn => turn.speaker === "user").length;
+    setMetrics({
+      onsetLatency: turnsCompleted ? recordings.reduce((sum, item) => sum + item.onsetLatency, 0) / turnsCompleted : 0,
+      speechDuration,
       turnsCompleted,
-      totalTurns: selectedScript?.turns.length ?? 0,
+      totalTurns,
       connectionIssuesHandled: connectionIssueHandled ? 1 : 0,
-    };
-    setMetrics(callMetrics);
-    
-    const xpEarned = Math.round((selectedScript?.xpReward ?? 0) * (turnsCompleted / (selectedScript?.turns.length ?? 1)));
-    setTotalXP((prev) => prev + xpEarned);
-    setCompletedCalls((prev) => [...new Set([...prev, selectedScript!.id])]);
-    
-    logSession({ type: "speaking", score: turnsCompleted, total: Math.max(1, selectedScript?.turns.length ?? 0) }, xpEarned);
-    toast.success(`Cuộc gọi kết thúc! +${xpEarned} XP`);
-  }, [transcript, selectedScript, secondsLeft, currentTurnIndex, connectionIssueHandled]);
+    });
+    if (turnsCompleted) {
+      const xpEarned = Math.floor(speechDuration / 10);
+      setTotalXP(prev => prev + xpEarned);
+      if (turnsCompleted >= totalTurns) setCompletedCalls(prev => [...new Set([...prev, selectedScript.id])]);
+      logSession({ type: "speaking", score: Math.min(turnsCompleted, totalTurns), total: Math.max(1, totalTurns) }, xpEarned);
+      toast.success(`Cuộc gọi kết thúc · +${xpEarned} XP`);
+    }
+  }, [cancelRecording, selectedScript, connectionIssueHandled]);
+
+  useEffect(() => {
+    if (phase !== "calling") return;
+    const timer = setTimeout(() => {
+      if (secondsLeft <= 1) endCall();
+      setSecondsLeft(previous => Math.max(0, previous - 1));
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [phase, secondsLeft, endCall]);
+
+  useEffect(() => () => clearTimeout(connectionIssueTimerRef.current), []);
 
   const handleConnectionIssue = useCallback(() => {
     setConnectionIssueHandled(true);
@@ -549,7 +533,7 @@ export default function PhoneWeChatVoicePage() {
 
   const resetCall = useCallback(() => {
     stopSpeaking();
-    clearInterval(timerRef.current);
+    cancelRecording();
     if (connectionIssueTimerRef.current) clearTimeout(connectionIssueTimerRef.current);
     setPhase("selection");
     setSelectedScript(null);
@@ -561,7 +545,7 @@ export default function PhoneWeChatVoicePage() {
     setSecondsLeft(0);
     setSimulateConnectionIssue(false);
     setConnectionIssueHandled(false);
-  }, []);
+  }, [cancelRecording]);
 
   const handleTranscriptChange = useCallback((e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setTranscript(e.target.value);
@@ -880,7 +864,7 @@ export default function PhoneWeChatVoicePage() {
                   <button
                     type="button"
                     onClick={handleRecord}
-                    disabled={speech.state === "processing" || isRecording || isAISpeaking || simulateConnectionIssue}
+                    disabled={speech.state === "processing" || (!isRecording && (isAISpeaking || simulateConnectionIssue))}
                     className={cn(
                       "relative flex h-20 w-20 items-center justify-center rounded-full text-white shadow-lg transition-all",
                       isRecording ? "bg-red-600 hover:bg-red-700 animate-pulse" : "bg-primary hover:bg-primary/90",
@@ -917,10 +901,9 @@ export default function PhoneWeChatVoicePage() {
                 </div>
 
                 {currentMetrics && (
-                  <div className="grid grid-cols-3 gap-3 text-xs p-3 bg-muted/50 rounded">
+                  <div className="grid grid-cols-2 gap-3 text-xs p-3 bg-muted/50 rounded">
                     <div><p className="text-muted-foreground">Độ trễ</p><p className="font-semibold">{currentMetrics.onsetLatency}ms</p></div>
-                    <div><p className="text-muted-foreground">Thanh điệu</p><p className="font-semibold">{Math.round(currentMetrics.toneAccuracy)}%</p></div>
-                    <div><p className="text-muted-foreground">Tốc độ</p><p className="font-semibold">{currentMetrics.charsPerMinute} z/phút</p></div>
+                    <div><p className="text-muted-foreground">Thời lượng bản ghi</p><p className="font-semibold">{Math.round(currentMetrics.speechDuration)} giây</p></div>
                   </div>
                 )}
 
@@ -952,16 +935,16 @@ export default function PhoneWeChatVoicePage() {
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
               <div className="p-4 bg-white rounded-xl border">
-                <p className="text-xs text-muted-foreground">Lượt hoàn thành</p>
+                <p className="text-xs text-muted-foreground">Lượt có bản ghi</p>
                 <p className="text-3xl font-bold text-emerald-600">{metrics.turnsCompleted}/{metrics.totalTurns}</p>
               </div>
               <div className="p-4 bg-white rounded-xl border">
-                <p className="text-xs text-muted-foreground">Thanh điệu</p>
-                <p className="text-3xl font-bold text-amber-600">{Math.round(metrics.toneAccuracy)}%</p>
+                <p className="text-xs text-muted-foreground">Độ trễ trung bình</p>
+                <p className="text-2xl font-bold text-primary">{metrics.turnsCompleted ? `${Math.round(metrics.onsetLatency)} ms` : "—"}</p>
               </div>
               <div className="p-4 bg-white rounded-xl border">
-                <p className="text-xs text-muted-foreground">Tốc độ</p>
-                <p className="text-3xl font-bold text-primary">{metrics.charsPerMinute} z/phút</p>
+                <p className="text-xs text-muted-foreground">Tổng thời lượng bản ghi</p>
+                <p className="text-2xl font-bold text-primary">{Math.round(metrics.speechDuration)} giây</p>
               </div>
               <div className="p-4 bg-white rounded-xl border">
                 <p className="text-xs text-muted-foreground">Sự cố kết nối</p>
@@ -984,10 +967,7 @@ export default function PhoneWeChatVoicePage() {
                 {simulateConnectionIssue && metrics.connectionIssuesHandled === 0 && (
                   <li className="text-red-700">✗ Không xử lý được sự cố kết nối</li>
                 )}
-                {metrics.viSegments === 0 && <li className="text-emerald-700">✓ Không dùng tiếng Việt</li>}
-                {metrics.viSegments > 0 && <li className="text-amber-700">⚠ Có {metrics.viSegments} đoạn tiếng Việt</li>}
-                {metrics.fillerCount <= 1 && <li className="text-emerald-700">✓ Rất tự nhiên, ít từ đệm</li>}
-                {metrics.fillerCount > 1 && <li className="text-amber-700">⚠ Có {metrics.fillerCount} từ đệm</li>}
+                <li>Đối chiếu các lượt với câu mẫu để tự kiểm tra từ vựng, từ đệm và mức độ trả lời đúng ý.</li>
               </ul>
             </div>
           </Card>

@@ -109,7 +109,9 @@ export default function ResourceAdminPage() {
           <p>Kiểm tra lần cuối {row.checked_at ? new Date(row.checked_at).toLocaleString("vi-VN") : "—"}</p>
           <div className="flex flex-wrap gap-3">
             <button disabled={pending} className="underline" onClick={() => { setSuggestion(undefined); setEditing(row); }}>Sửa</button>
-            <button disabled={pending} className="underline" onClick={() => void mutate({ action: "check", id: row.id })}>Xác minh lại</button>
+            <button disabled={pending} className="underline" onClick={() => void mutate({ action: row.provider === "mdbg" ? "confirm-manual" : "check", id: row.id })}>
+              {row.provider === "mdbg" ? "Tôi đã mở và xác minh URL" : "Xác minh lại"}
+            </button>
             <button disabled={pending || (!row.published && row.status !== "active")} className="underline"
               onClick={() => void mutate({ action: row.published ? "hide" : "publish", id: row.id })}>{row.published ? "Ẩn" : "Duyệt và xuất bản"}</button>
           </div>

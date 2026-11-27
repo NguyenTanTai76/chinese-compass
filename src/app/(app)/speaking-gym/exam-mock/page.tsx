@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Mic, Square, Volume2, RotateCcw, Clock, FileText, MessageSquare, Target, Star, Award, Flag, CheckCircle, AlertTriangle, SkipBack, SkipForward, Play, Pause } from "lucide-react";
 import { toast } from "sonner";
 
@@ -253,13 +254,27 @@ function formatTime(seconds: number): string {
 }
 
 export default function ExamMockSpeakingPage() {
+  if (process.env.NEXT_PUBLIC_LEGACY_ORAL_PREVIEW !== "true") {
+    return <section className="mx-auto max-w-xl space-y-4 rounded-2xl border border-border bg-card p-6">
+      <h1 className="text-2xl font-bold">Luyện thi nói</h1>
+      <p className="text-sm text-muted-foreground">Chọn bài HSK Speaking hoặc HSKK để ghi âm, nghe lại và nhận góp ý theo tiêu chí của từng bài.</p>
+      <div className="flex flex-wrap gap-3">
+        <Link href="/hsk-mock?track=speaking" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 font-semibold text-primary-foreground">HSK Speaking</Link>
+        <Link href="/hsk-mock?track=hskk" className="inline-flex min-h-11 items-center rounded-xl border border-border px-4 font-semibold">HSKK</Link>
+      </div>
+    </section>;
+  }
+  return <LegacySpeakingPreview />;
+}
+
+function LegacySpeakingPreview() {
   const [examType, setExamType] = useState<ExamType>("hskk-beginner");
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [phase, setPhase] = useState<"intro" | "prep" | "speaking" | "review" | "result">("intro");
   const [prepTime, setPrepTime] = useState(0);
   const [speakTime, setSpeakTime] = useState(0);
   const [transcript, setTranscript] = useState("");
-  const [answers, setAnswers] = useState<Array<{ questionId: string; transcript: string; metrics: any }>>([]);
+  const [answers, setAnswers] = useState<Array<{ questionId: string; transcript: string; metrics: { onsetLatency: number; toneAccuracy: number; charsPerMinute: number } | null }>>([]);
   const [overallMetrics, setOverallMetrics] = useState<{
     pronunciation: number;
     fluency: number;

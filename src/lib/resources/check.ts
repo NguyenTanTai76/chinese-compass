@@ -7,6 +7,8 @@ export async function checkResource(resource: Resource, fetcher: typeof fetch = 
   let status: Resource["status"] = "unconfirmed";
   let embeddable = false;
   if (!parsed) return { status: "unavailable" as const, checked_at, embeddable };
+  // MDBG explicitly prohibits scripted access. Existing verification is kept by the caller.
+  if (resource.provider === "mdbg") return { status: "unconfirmed" as const, checked_at, embeddable };
   parsed.hash = "";
   let endpoint = parsed.href;
   if (resource.provider === "youtube") {
@@ -31,8 +33,6 @@ export async function checkResource(resource: Resource, fetcher: typeof fetch = 
       const html = await response.text();
       if (/no (matching )?(results|entries|words) (found|for)|no pronunciations found/i.test(html)) {
         status = "unavailable";
-      } else if (resource.provider === "mdbg") {
-        status = /<table[^>]*class="wordresults"/i.test(html) ? "active" : "unconfirmed";
       } else if (!/captcha|verify (that )?you are human|access denied/i.test(html.slice(0, 5000))) {
         status = "active";
       }

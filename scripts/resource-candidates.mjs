@@ -1,20 +1,8 @@
 ﻿import { readFileSync } from "node:fs";
-import { registerHooks } from "node:module";
-import { setTimeout } from "node:timers/promises";
 import { gunzipSync } from "node:zlib";
-
-registerHooks({
-  resolve(specifier, context, next) {
-    if (specifier === "./model" && context.parentURL?.endsWith("/resources/check.ts")) {
-      return next("./model.ts", context);
-    }
-    return next(specifier, context);
-  },
-});
-const [{ VOCAB }, { buildResourceLinks }, { checkResource }] = await Promise.all([
+const [{ VOCAB }, { buildResourceLinks }] = await Promise.all([
   import("../src/lib/content/vocab.ts"),
   import("../src/lib/resources/model.ts"),
-  import("../src/lib/resources/check.ts"),
 ]);
 
 const seed = JSON.parse(readFileSync(new URL("../src/lib/resources/seed.json", import.meta.url), "utf8"));
@@ -45,18 +33,16 @@ for (const word of words.values()) {
   });
 }
 
-const amount = Number(process.argv[2] ?? 0);
-const offset = Number(process.argv[3] ?? 0);
+const [amountArg, offsetArg] = process.argv.slice(2);
+const amount = Number(amountArg ?? 0);
+const offset = Number(offsetArg ?? 0);
 if (!Number.isInteger(amount) || amount < 0 || !Number.isInteger(offset) || offset < 0) {
   throw new Error("Usage: node --experimental-strip-types scripts/resource-candidates.mjs [amount] [offset]");
 }
 if (!amount) {
   console.log(JSON.stringify({ total: words.size, verified_seed: known.size, candidates: candidates.length }));
 } else {
-  const batch = candidates.slice(offset, offset + amount);
-  for (const [index, row] of batch.entries()) {
-    if (index) await setTimeout(5000);
-    const checked = await checkResource(row);
-    console.log(JSON.stringify({ ...row, ...checked }));
+  for (const row of candidates.slice(offset, offset + amount)) {
+    console.log(JSON.stringify(row));
   }
 }

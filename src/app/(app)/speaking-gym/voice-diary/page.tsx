@@ -71,11 +71,19 @@ function VoiceDiary({ userId }: { userId: string }) {
   const [mediaRecorder, setMediaRecorder] = useState<MediaRecorder | null>(null);
   const [seconds, setSeconds] = useState(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const recordingRevision = useRef(0);
   const playbackRef = useRef<HTMLAudioElement | null>(null);
   const supabaseRef = useRef<ReturnType<typeof createSupabaseBrowserClient> | null>(null);
 
   useEffect(() => {
     supabaseRef.current = createSupabaseBrowserClient();
+    return () => {
+      recordingRevision.current++;
+      if (playbackRef.current) {
+        playbackRef.current.pause();
+        URL.revokeObjectURL(playbackRef.current.src);
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -232,6 +240,7 @@ function VoiceDiary({ userId }: { userId: string }) {
 
   const startRecording = useCallback(async () => {
     if (!userId || !topic) return;
+    const revision = ++recordingRevision.current;
     stopSpeaking();
     setStep("listening");
     setSeconds(0);
@@ -242,6 +251,10 @@ function VoiceDiary({ userId }: { userId: string }) {
         audio: { echoCancellation: true, noiseSuppression: true },
       });
       stream = activeStream;
+      if (revision !== recordingRevision.current) {
+        activeStream.getTracks().forEach(track => track.stop());
+        return;
+      }
       const mimeType = ["audio/webm;codecs=opus", "audio/mp4"].find(type => MediaRecorder.isTypeSupported(type));
       const recorder = new MediaRecorder(activeStream, mimeType ? { mimeType } : undefined);
       setMediaRecorder(recorder);
@@ -253,6 +266,7 @@ function VoiceDiary({ userId }: { userId: string }) {
       recorder.onstop = async () => {
         activeStream.getTracks().forEach((t) => t.stop());
         if (timerRef.current) clearInterval(timerRef.current);
+        if (revision !== recordingRevision.current) return;
         const blob = new Blob(chunks, { type: recorder.mimeType || chunks[0]?.type });
         if (blob.size === 0) {
           setStep("idle");
@@ -285,6 +299,7 @@ function VoiceDiary({ userId }: { userId: string }) {
       timerRef.current = setInterval(() => setSeconds((s) => s + 1), 1000);
     } catch {
       stream?.getTracks().forEach(track => track.stop());
+      if (revision !== recordingRevision.current) return;
       toast.error("Không truy cập được micro.");
       setStep("idle");
     }

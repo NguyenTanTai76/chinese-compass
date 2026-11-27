@@ -27,7 +27,7 @@ test("video frames require a verified supported source and include clip offsets"
 });
 
 test("bad URLs, missing results and throttled responses cannot verify a resource", async () => {
-  const row = seedResources.find(item => item.provider === "mdbg")! as Resource;
+  const row = seedResources.find(item => item.provider === "youglish")! as Resource;
   const response = (status: number, html = "") => async (_input: RequestInfo | URL, init?: RequestInit) => {
     assert.equal(init?.redirect, "manual");
     return new Response(html, { status });
@@ -35,7 +35,19 @@ test("bad URLs, missing results and throttled responses cannot verify a resource
   assert.equal((await checkResource(row, response(404))).status, "unavailable");
   assert.equal((await checkResource(row, response(429))).status, "unconfirmed");
   assert.equal((await checkResource(row, response(200, "No results found"))).status, "unavailable");
-  const ok = await checkResource(row, response(200, '<table class="wordresults">'));
+  const ok = await checkResource(row, response(200, "<main>Pronunciation examples</main>"));
   assert.equal(ok.status, "active");
   assert.ok(ok.verified_at);
+});
+
+test("MDBG verification never makes a scripted request", async () => {
+  const row = seedResources.find(item => item.provider === "mdbg")!;
+  let requests = 0;
+  const checked = await checkResource(row, async () => {
+    requests++;
+    return new Response("Unexpected network request");
+  });
+  assert.equal(requests, 0);
+  assert.equal(checked.status, "unconfirmed");
+  assert.equal("verified_at" in checked, false);
 });

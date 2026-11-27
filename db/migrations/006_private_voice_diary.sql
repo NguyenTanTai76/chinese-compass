@@ -1,6 +1,7 @@
 begin;
 
 drop policy if exists voice_diary_public_read on storage.objects;
+drop policy if exists "voice_diary_public_read 1ft5ze0_0" on storage.objects;
 drop policy if exists voice_diary_owner_only on storage.objects;
 
 create policy voice_diary_owner_only on storage.objects

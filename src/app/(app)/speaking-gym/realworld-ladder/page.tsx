@@ -9,7 +9,7 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useSpeechMetrics } from "@/lib/pronunciation/useSpeechMetrics";
+import { useSpeechMetrics, type SpeechMetrics } from "@/lib/pronunciation/useSpeechMetrics";
 import { speakChinese, stopSpeaking } from "@/lib/speech";
 import { logSession } from "@/lib/progress";
 import { cn } from "@/lib/utils";
@@ -528,54 +528,48 @@ export default function RealWorldLadderPage() {
   const [phase, setPhase] = useState<"briefing" | "speaking" | "review">("briefing");
   const [secondsLeft, setSecondsLeft] = useState(0);
   const [transcript, setTranscript] = useState("");
-  const [metrics, setMetrics] = useState<{
-    onsetLatency: number;
-    toneAccuracy: number;
-    charsPerMinute: number;
-    fillerCount: number;
-    viSegments: number;
-    objectivesMet: number;
-    totalObjectives: number;
-  } | null>(null);
+  const [metrics, setMetrics] = useState<SpeechMetrics | null>(null);
+  const [checkedObjectives, setCheckedObjectives] = useState<number[]>([]);
+  const [reviewSaved, setReviewSaved] = useState(false);
+  const savedReview = useRef(false);
   const [showVi, setShowVi] = useState(false);
   const [completedMissions, setCompletedMissions] = useState<string[]>([]);
   const [totalXP, setTotalXP] = useState(0);
   const [step, setStep] = useState<"idle" | "listening" | "result">("idle");
-  const [currentMetrics, setCurrentMetrics] = useState<{ onsetLatency: number; toneAccuracy: number; charsPerMinute: number } | null>(null);
+  const [currentMetrics, setCurrentMetrics] = useState<SpeechMetrics | null>(null);
   const [isAISpeaking, setIsAISpeaking] = useState(false);
 
   const speech = useSpeechMetrics({
-    onResult: (result) => {
-      setCurrentMetrics({
-        onsetLatency: result.metrics.onsetLatency,
-        toneAccuracy: result.metrics.toneAccuracy,
-        charsPerMinute: result.metrics.charsPerMinute,
-      });
+    onMetrics: (result) => {
+      setCurrentMetrics(result);
       setStep("result");
     },
   });
+  const { cancelRecording } = speech;
 
   const missionsForTier = REAL_WORLD_MISSIONS.filter((m) => m.tier === selectedTier);
   const completedInTier = missionsForTier.filter((m) => completedMissions.includes(m.id)).length;
 
-  const timerRef = useRef<NodeJS.Timeout | undefined>(undefined);
-
   const handleRecord = useCallback(async () => {
-    if (step === "idle") {
-      stopSpeaking();
-      setStep("listening");
-      setCurrentMetrics(null);
-      await speech.startRecording();
-    } else if (step === "listening") {
+    if (speech.state === "listening" || speech.state === "speaking") {
       speech.stopRecording();
+      return;
     }
-  }, [step, speech]);
+    stopSpeaking();
+    setStep("listening");
+    setCurrentMetrics(null);
+    await speech.startRecording();
+  }, [speech]);
 
   const startMission = useCallback((mission: RealWorldMission) => {
     setSelectedMission(mission);
     setPhase("briefing");
     setTranscript("");
     setMetrics(null);
+    setCurrentMetrics(null);
+    setCheckedObjectives([]);
+    setReviewSaved(false);
+    savedReview.current = false;
     setShowVi(false);
     setStep("idle");
   }, []);
@@ -585,49 +579,38 @@ export default function RealWorldLadderPage() {
     setPhase("speaking");
     setSecondsLeft(selectedMission.timeLimit);
     setTranscript("");
-    timerRef.current = setInterval(() => {
-      setSecondsLeft((t) => {
-        if (t <= 1) {
-          clearInterval(timerRef.current!);
-          finishMission();
-          return 0;
-        }
-        return t - 1;
-      });
-    }, 1000);
   }, [selectedMission]);
 
   const finishMission = useCallback(() => {
+    cancelRecording();
+    setMetrics(currentMetrics);
     setPhase("review");
-    const words = transcript.split(/\s+/).filter(Boolean).length;
-    const duration = selectedMission?.timeLimit ?? 0 - secondsLeft;
-    const wpm = duration > 0 ? Math.round((words / duration) * 60) : 0;
-    
-    // Simulate objectives met
-    const objectivesMet = Math.min(selectedMission?.objectives.length ?? 0, Math.max(1, Math.floor(words / 20)));
-    
-    const missionMetrics = {
-      onsetLatency: 800 + Math.random() * 1200,
-      toneAccuracy: 70 + Math.random() * 25,
-      charsPerMinute: wpm,
-      fillerCount: Math.floor(Math.random() * 4),
-      viSegments: Math.floor(Math.random() * 2),
-      objectivesMet,
-      totalObjectives: selectedMission?.objectives.length ?? 0,
-    };
-    setMetrics(missionMetrics);
-    
-    const xpEarned = Math.round((selectedMission?.xpReward ?? 0) * (objectivesMet / (selectedMission?.objectives.length ?? 1)));
-    setTotalXP((prev) => prev + xpEarned);
-    setCompletedMissions((prev) => [...new Set([...prev, selectedMission!.id])]);
-    
-    logSession({ type: "speaking", score: objectivesMet, total: Math.max(1, selectedMission?.objectives.length ?? 0) }, xpEarned);
-    toast.success(`Hoàn thành! +${xpEarned} XP`);
-  }, [transcript, selectedMission, secondsLeft]);
+  }, [cancelRecording, currentMetrics]);
+
+  useEffect(() => {
+    if (phase !== "speaking") return;
+    const timer = setTimeout(() => {
+      if (secondsLeft <= 1) finishMission();
+      setSecondsLeft(previous => Math.max(0, previous - 1));
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [phase, secondsLeft, finishMission]);
+
+  function saveReview() {
+    if (!selectedMission || savedReview.current || (!metrics && !transcript.trim())) return;
+    savedReview.current = true;
+    const total = Math.max(1, selectedMission.objectives.length);
+    const xp = Math.floor((metrics?.speechDuration ?? 0) / 10);
+    logSession({ type: "speaking", score: checkedObjectives.length, total }, xp);
+    setTotalXP(previous => previous + xp);
+    if (checkedObjectives.length === total) setCompletedMissions(previous => [...new Set([...previous, selectedMission.id])]);
+    setReviewSaved(true);
+    toast.success("Đã lưu phần tự đánh giá.");
+  }
 
   const resetMission = useCallback(() => {
     stopSpeaking();
-    clearInterval(timerRef.current);
+    cancelRecording();
     setPhase("briefing");
     setSelectedMission(null);
     setTranscript("");
@@ -635,7 +618,7 @@ export default function RealWorldLadderPage() {
     setStep("idle");
     setCurrentMetrics(null);
     setSecondsLeft(0);
-  }, []);
+  }, [cancelRecording]);
 
   const handleTranscriptChange = useCallback((e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setTranscript(e.target.value);
@@ -834,7 +817,7 @@ export default function RealWorldLadderPage() {
                   <button
                     type="button"
                     onClick={handleRecord}
-                    disabled={speech.state === "processing" || isRecording || isAISpeaking}
+                    disabled={speech.state === "processing" || (!isRecording && isAISpeaking)}
                     className={cn(
                       "relative flex h-20 w-20 items-center justify-center rounded-full text-white shadow-lg transition-all",
                       isRecording ? "bg-red-600 hover:bg-red-700 animate-pulse" : "bg-red-500 hover:bg-red-600",
@@ -866,10 +849,9 @@ export default function RealWorldLadderPage() {
                 </div>
 
                 {currentMetrics && (
-                  <div className="grid grid-cols-3 gap-3 text-xs p-3 bg-white/50 rounded">
+                  <div className="grid grid-cols-2 gap-3 rounded bg-muted p-3 text-xs">
                     <div><p className="text-muted-foreground">Độ trễ</p><p className="font-semibold">{currentMetrics.onsetLatency}ms</p></div>
-                    <div><p className="text-muted-foreground">Thanh điệu</p><p className="font-semibold">{Math.round(currentMetrics.toneAccuracy)}%</p></div>
-                    <div><p className="text-muted-foreground">Tốc độ</p><p className="font-semibold">{currentMetrics.charsPerMinute} z/phút</p></div>
+                    <div><p className="text-muted-foreground">Thời lượng bản ghi</p><p className="font-semibold">{Math.round(currentMetrics.speechDuration)} giây</p></div>
                   </div>
                 )}
 
@@ -882,62 +864,33 @@ export default function RealWorldLadderPage() {
             </Card>
           )}
 
-          {phase === "review" && metrics && (
-            <div className="space-y-6">
-              <Card className="rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-6 shadow-sm">
-                <div className="text-center mb-6">
-                  <Award className="h-16 w-16 text-emerald-500 mx-auto mb-2" />
-                  <h2 className="text-2xl font-bold text-emerald-800">Nhiệm vụ hoàn thành!</h2>
-                  <p className="text-emerald-600 mt-1">{selectedMission.title} • {selectedMission.tier}</p>
-                </div>
-
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                  <div className="p-4 bg-white rounded-xl border">
-                    <p className="text-xs text-muted-foreground">Mục tiêu đạt</p>
-                    <p className="text-3xl font-bold text-emerald-600">{metrics.objectivesMet}/{metrics.totalObjectives}</p>
-                  </div>
-                  <div className="p-4 bg-white rounded-xl border">
-                    <p className="text-xs text-muted-foreground">Thanh điệu</p>
-                    <p className="text-3xl font-bold text-amber-600">{Math.round(metrics.toneAccuracy)}%</p>
-                  </div>
-                  <div className="p-4 bg-white rounded-xl border">
-                    <p className="text-xs text-muted-foreground">Tốc độ</p>
-                    <p className="text-3xl font-bold text-primary">{metrics.charsPerMinute} z/phút</p>
-                  </div>
-                  <div className="p-4 bg-white rounded-xl border">
-                    <p className="text-xs text-muted-foreground">Filler / vi_seg</p>
-                    <p className="text-3xl font-bold text-red-600">{metrics.fillerCount} / {metrics.viSegments}</p>
-                  </div>
-                </div>
-
-                <div className="p-4 bg-white/50 rounded-xl border">
-                  <p className="font-medium text-emerald-800 mb-2">Đánh giá</p>
-                  <ul className="list-disc pl-5 text-sm space-y-1">
-                    {metrics.objectivesMet === metrics.totalObjectives && (
-                      <li className="text-emerald-700">✓ Đạt tất cả mục tiêu giao tiếp</li>
-                    )}
-                    {metrics.objectivesMet < metrics.totalObjectives && (
-                      <li className="text-amber-700">⚠ Chưa đạt đủ mục tiêu ({metrics.objectivesMet}/{metrics.totalObjectives})</li>
-                    )}
-                    {metrics.toneAccuracy >= 85 && <li className="text-emerald-700">✓ Thanh điệu xuất sắc</li>}
-                    {metrics.toneAccuracy < 85 && metrics.toneAccuracy >= 70 && <li className="text-amber-700">⚠ Thanh điệu khá, cần luyện thêm</li>}
-                    {metrics.toneAccuracy < 70 && <li className="text-red-700">✗ Thanh điệu cần cải thiện nhiều</li>}
-                    {metrics.viSegments === 0 && <li className="text-emerald-700">✓ Không dùng tiếng Việt</li>}
-                    {metrics.viSegments > 0 && <li className="text-amber-700">⚠ Có {metrics.viSegments} đoạn tiếng Việt</li>}
-                    {metrics.fillerCount <= 1 && <li className="text-emerald-700">✓ Rất tự nhiên, ít từ đệm</li>}
-                    {metrics.fillerCount > 1 && <li className="text-amber-700">⚠ Có {metrics.fillerCount} từ đệm</li>}
-                  </ul>
-                </div>
+          {phase === "review" && (
+            <div className="space-y-4">
+              <Card className="space-y-4 rounded-2xl border border-border bg-card p-5">
+                <h2 className="text-xl font-bold">Tự đối chiếu mục tiêu</h2>
+                <p className="text-sm text-muted-foreground">{selectedMission.title}</p>
+                {metrics ? <dl className="grid grid-cols-2 gap-3 text-sm">
+                  <div className="rounded-lg bg-muted p-3"><dt>Độ trễ bắt đầu</dt><dd>{metrics.onsetLatency} ms</dd></div>
+                  <div className="rounded-lg bg-muted p-3"><dt>Thời lượng bản ghi</dt><dd>{Math.round(metrics.speechDuration)} giây</dd></div>
+                </dl> : <p className="text-sm">Chưa có đoạn ghi âm được phân tích.</p>}
+                <fieldset className="space-y-2">
+                  <legend className="mb-2 font-semibold">Đánh dấu những việc bạn đã thực hiện trong bài</legend>
+                  {selectedMission.objectives.map((objective, index) => (
+                    <label key={objective} className="flex min-h-11 items-center gap-3 rounded-lg border border-border p-2 text-sm">
+                      <input type="checkbox" checked={checkedObjectives.includes(index)} disabled={reviewSaved}
+                        onChange={event => {
+                          const checked = event.target.checked;
+                          setCheckedObjectives(previous => checked ? [...previous, index] : previous.filter(value => value !== index));
+                        }} />
+                      {objective}
+                    </label>
+                  ))}
+                </fieldset>
+                <Button onClick={saveReview} disabled={reviewSaved || (!metrics && !transcript.trim())}>
+                  {reviewSaved ? "Đã lưu tự đánh giá" : "Lưu tự đánh giá"}
+                </Button>
               </Card>
-
-              <div className="flex justify-center gap-2">
-                <Button onClick={resetMission} size="lg">
-                  <RotateCcw className="h-4 w-4 mr-1" /> Luyện lại
-                </Button>
-                <Button variant="outline" onClick={resetMission} size="lg">
-                  Chọn nhiệm vụ khác
-                </Button>
-              </div>
+              <Button variant="outline" onClick={resetMission}>Chọn nhiệm vụ khác</Button>
             </div>
           )}
         </>

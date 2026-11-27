@@ -14,9 +14,9 @@ Khi thêm nguồn vào CMS, kiểm tra nội dung, quyền sử dụng, ngôn ng
 
 Áp dụng `db/migrations/003_resource_hub.sql` vào project Supabase được cấu hình cho Chinese Compass. Gán `app_metadata.resource_admin=true` cho tài khoản quản trị qua Supabase Admin API. Mở `/admin/resources` để quản lý danh mục và đề xuất.
 
-Đặt `RESOURCE_CRON_SECRET` ở ứng dụng và GitHub Actions secrets. Thêm biến GitHub Actions `RESOURCE_HUB_APP_URL` bằng URL gốc của ứng dụng đã triển khai. Workflow kiểm tra theo lô; nguồn trả lỗi hoặc chặn xác minh tạm thời sẽ ẩn khỏi menu, vẫn xuất hiện trong CMS để kiểm tra lại. Mỗi lượt cron tự động kiểm tra tối đa một URL MDBG theo thời gian chờ do nhà cung cấp công bố. [Robots của MDBG](https://www.mdbg.net/robots.txt)
+Đặt `RESOURCE_CRON_SECRET` ở ứng dụng và GitHub Actions secrets. Thêm `RESOURCE_HUB_APP_URL` bằng URL gốc của ứng dụng đã triển khai. Workflow kiểm tra theo lô. Nguồn trả lỗi hoặc chặn xác minh tạm thời sẽ ẩn khỏi menu và vẫn xuất hiện trong CMS. MDBG cấm truy cập tự động. Quản trị viên mở từng liên kết trên trình duyệt, xác nhận trong CMS rồi duyệt xuất bản. [Điều khoản trên trang MDBG](https://www.mdbg.net/chinese/dictionary?page=about)
 
-Chạy `node --experimental-strip-types scripts/resource-candidates.mjs` để đếm ứng viên HSK 1–2 từ bản CC-CEDICT cục bộ. Thêm số lượng và vị trí bắt đầu, ví dụ `5 0`, để kiểm tra một lô URL thực. Script in JSON theo từng dòng và cách các yêu cầu MDBG ít nhất 5 giây. Kết quả kiểm tra mới vẫn cần duyệt nội dung trong CMS.
+Chạy `node --experimental-strip-types scripts/resource-candidates.mjs` để đếm ứng viên HSK 1–2 từ bản CC-CEDICT cục bộ. Thêm số lượng và vị trí, ví dụ `5 0`, để xuất một lô ứng viên JSON cho bước duyệt thủ công. Script đọc dữ liệu cục bộ. Ứng viên có trạng thái chờ xác minh.
 
 ## Audio học liệu P8
 

@@ -40,7 +40,23 @@ export async function POST(request: Request) {
     if (id && body.action === "check") {
       const { data, error } = await db.from("external_resources").select("*").eq("id", id).single();
       if (error) return NextResponse.json({ error: "Không tìm thấy tài nguyên." }, { status: 404 });
+      if (data.provider === "mdbg") {
+        return NextResponse.json({ error: "MDBG chỉ hỗ trợ kiểm tra thủ công trên trình duyệt." }, { status: 409 });
+      }
       return NextResponse.json(await recheckResource(db, data as Resource));
+    }
+    if (id && body.action === "confirm-manual") {
+      const { data: row, error } = await db.from("external_resources").select("url,provider").eq("id", id).maybeSingle();
+      if (error || row?.provider !== "mdbg" || !validateResourceUrl(row.url, row.provider)) {
+        return NextResponse.json({ error: "Nguồn này không hỗ trợ xác minh thủ công." }, { status: 409 });
+      }
+      const checked = new Date().toISOString();
+      const { data, error: updated } = await db.from("external_resources")
+        .update({ status: "active", checked_at: checked, verified_at: checked, embeddable: false })
+        .eq("id", id).eq("url", row.url).select("id").maybeSingle();
+      return data && !updated
+        ? NextResponse.json({ ok: true })
+        : NextResponse.json({ error: "Chưa lưu được kết quả xác minh." }, { status: 409 });
     }
     if (id && ["publish", "hide"].includes(body.action)) {
       let query = db.from("external_resources").update({ published: body.action === "publish" }).eq("id", id);
