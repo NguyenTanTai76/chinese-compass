@@ -18,7 +18,7 @@ async function googleAvailable() {
 export default async function SignInPage() {
   const googleEnabled = await googleAvailable();
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Đang tải...</div>}>
+    <Suspense fallback={<p role="status">Đang tải…</p>}>
       <SignInForm googleEnabled={googleEnabled} />
     </Suspense>
   );

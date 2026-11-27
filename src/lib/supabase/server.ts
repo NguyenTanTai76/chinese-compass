@@ -23,8 +23,17 @@ export async function createSupabaseServerClient(): Promise<SupabaseClient> {
 }
 
 export function ensureReviewProfile(supabase: SupabaseClient, user: User) {
+  const identity = user.identities?.find(identity => identity.provider === "google");
+  const metadata = identity?.identity_data;
+  const name: unknown = metadata?.full_name ?? metadata?.name;
+  const avatar: unknown = metadata?.avatar_url ?? metadata?.picture;
   return supabase.from("Profile").upsert(
-    { user_id: user.id, email: user.email ?? user.id },
+    {
+      user_id: user.id,
+      email: user.email ?? user.id,
+      name: typeof name === "string" ? name : null,
+      avatar_url: typeof avatar === "string" && avatar.startsWith("https://") ? avatar : null,
+    },
     { onConflict: "user_id", ignoreDuplicates: true },
   );
 }

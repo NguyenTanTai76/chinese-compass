@@ -9,6 +9,6 @@
 
 ## Auth và Voice Diary
 
-- Google Sign-In hiện tắt ở Supabase. Khi có OAuth client riêng cho ứng dụng, đi tới Authentication → Providers → Google của đúng project, khai báo Client ID và Client Secret, rồi dùng URL callback do Supabase hiển thị trong Google Cloud. Giữ đăng nhập email trong thời gian chờ. [Hướng dẫn Google OAuth của Supabase](https://supabase.com/docs/guides/auth/social-sign-in/auth-google)
+- Google Sign-In đã bật ở Supabase production. Cần xác nhận một lượt chọn tài khoản Google thật đi hết callback và vào dashboard. Lượt đó cần người sở hữu tài khoản xác thực trên trang Google. [Hướng dẫn Google OAuth của Supabase](https://supabase.com/docs/guides/auth/social-sign-in/auth-google)
 - Migration 006 đã áp dụng trên production và bucket `voice-diary` đã chuyển sang private. Kiểm thử xác nhận chủ bản ghi có thể tải lên, tạo URL ký và xóa tệp. Tài khoản khác và khách bị chặn.
 - Bản ghi chỉ có URL `blob:` từ bản cũ không thể phục hồi sau khi đã đóng trang. Metadata cloud cũ có đường dẫn bắt đầu bằng ID chủ sở hữu vẫn mở được bằng client mới.

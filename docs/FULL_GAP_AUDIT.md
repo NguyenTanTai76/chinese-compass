@@ -1,19 +1,19 @@
 # Chinese Compass — BÁO CÁO AUDIT TOÀN BỘ TÍNH NĂNG, HỌC LIỆU VÀ TRẢI NGHIỆM
 
-## Đối chiếu lại với master prompt ngày 27/11/2026
+## Đối chiếu lại với master prompt ngày 28/11/2026
 
 Đối chiếu mã sau bản phát hành `ff32387`, các cấu hình Supabase của dự án và báo cáo học liệu P9. Trạng thái dưới đây phân biệt phần đã có trong mã, phần chạy được với môi trường hiện tại và các tiêu chí còn thiếu. Báo cáo chi tiết từ ngày 20/11 được giữ phía dưới làm mốc lịch sử.
 
 | Giai đoạn | Bằng chứng hiện tại | Tiêu chí còn thiếu hoặc cần xác minh |
 |---|---|---|
 | P0 | Có bản đồ route/dữ liệu, danh mục chuẩn và đối chiếu mốc CTI 13/12/2026. Trang luyện thi hiển thị nguồn và lưu ý xem thông tin từng điểm thi. | Cần tiếp tục kiểm chứng yêu cầu theo từng trung tâm và kỳ đăng ký. |
-| P1 | Auth email, phục hồi mật khẩu, tìm kiếm chung, PWA, dữ liệu offline, FSRS và các migration đã có trong repo. | Supabase hiện tắt Google và thiếu OAuth Client ID/Secret. Chu kỳ email đăng ký/khôi phục thật phụ thuộc cấu hình SMTP và URL chuyển hướng của dự án. |
-| P2 | Có onboarding, placement, Today, lộ trình tuần và lưu kế hoạch theo tài khoản. Today đã nhận hồ sơ đã lưu và mở đúng bài. | Các ca lập lịch cũ và hành vi đồng bộ trên thiết bị mới cần đạt lại trước khi nghiệm thu. |
+| P1 | Supabase đã bật Google. Callback xử lý PKCE, thêm hồ sơ mới khi còn thiếu và chuyển đến dashboard hoặc route được bảo vệ. Có bài kiểm thử callback và QA form đăng nhập. | Cần xác thực với tài khoản Google thật sau khi chọn tài khoản. Chu kỳ email đăng ký/khôi phục thật vẫn phụ thuộc SMTP và URL chuyển hướng. |
+| P2 | Có onboarding, placement, Today, lộ trình tuần và lưu kế hoạch theo tài khoản. Today tính lịch từ dữ liệu hiện tại và chỉ đọc hồ sơ cục bộ khi đổi tài khoản, tránh vòng lặp cập nhật React. | Các ca lập lịch cũ và hành vi đồng bộ trên thiết bị mới cần đạt lại trước khi nghiệm thu. |
 | P3 | Có pinyin, mã chấm đường cao độ và phân tích micro. | Cần số liệu bài tập đủ theo từng thanh/âm, độ chính xác chấm và kiểm tra Safari/iPad. |
 | P4 | Có các route phản xạ, shadowing, mô tả tranh, hội thoại, nhật ký và tình huống. Bucket nhật ký đã qua kiểm tra upload, đọc và xoá bằng QA. | Một số màn hình vẫn phụ thuộc nguồn ảnh ngoài, chưa có xác minh toàn bộ bài nói khi mất mạng hoặc mic bị từ chối. |
 | P5 | Có AI Router, quota, cache, circuit breaker và màn hình trạng thái nhà cung cấp. STT production đã trả transcript trên audio bài học. | Chưa có bằng chứng cho mọi thao tác khi tắt hết các nhà cung cấp AI. |
 | P6 | Có từ điển offline, nhận dạng nét, trang viết và nhập/xuất Anki. | Cần xác minh đủ màn dùng chunk, âm thanh, pinyin, Việt/phồn và chức năng viết trên thiết bị thực. |
-| P7 | Có CMS, gợi ý tài nguyên, bộ lọc nguồn và GitHub Actions đã chạy được. Production có 19 nguồn, 27 liên kết. | Mốc 90% từ HSK1–2 chưa đạt. DB hiện thiếu RPC lưu nháp trong migration 003. API sử dụng hai thao tác DB dự phòng, giữ tài nguyên ở trạng thái chưa xuất bản khi lỗi liên kết. |
+| P7 | Có CMS, gợi ý tài nguyên, bộ lọc nguồn và GitHub Actions đã chạy được. RPC lưu nháp đã phục hồi bằng migration 007. | Độ phủ xác minh 13/554 từ còn dưới mốc 90% từ HSK1–2. |
 | P8 | Có Grammar Wiki, nghe chép có MP3 và đọc theo audio. | Chưa xác minh đầy đủ hoạt ảnh ngữ pháp, tốc độ, karaoke và tra từ trong mọi bài. |
 | P9 | Bảng từ vựng chuẩn có dữ liệu đối chiếu, pipeline và CMS duyệt mẫu. Đã tách 19 ID ngữ pháp từng dùng chung giữa cấp 3 và cấp 5, giữ mã cấp 3. | Báo cáo đang có 318/500, 656/772 và 915/973 mục bao phủ theo cấp 1, 2, 3. Tỷ lệ token ngoài cấp lần lượt khoảng 9,57%, 9,49% và 6,28%, đều trên mốc 5%. |
 | P10 | Có luyện thi và các mốc đánh giá, thang điểm, xuất chứng nhận và phản hồi AI. | Cần đối chiếu ngân hàng đề theo từng định dạng và kiểm thử PDF, rubric qua các mốc có dữ liệu thật. |
@@ -25,7 +25,7 @@ Chinese Compass đã có hầu hết các nhóm tính năng, nhưng tiêu chí n
 
 ### Kiểm tra bổ sung
 
-- P1/P4. Voice Diary lưu nội dung ghi âm trong IndexedDB theo ID tài khoản. Đã kiểm tra lại phát bản ghi sau khi tải lại trang và thử xóa cả tệp cloud lẫn tài khoản QA tạm. Đã chuẩn bị migration quyền đọc/ghi riêng tư và kiểm thử bằng PostgreSQL cục bộ. Upload từ UI chờ bucket private và RLS được xác nhận trên production.
+- P1/P4. Voice Diary lưu nội dung ghi âm trong IndexedDB theo ID tài khoản. Bucket production đã chuyển sang riêng tư. QA chủ tài khoản tải lên, đọc và xóa được. Tài khoản khác và khách bị chặn.
 - P2. XP ngày, thống kê chuỗi ngày, lịch học và thử thách tuần dùng chung ngày học qua mốc 03:00 giờ Việt Nam. Có test cho hai thời điểm ngay trước và ngay sau mốc.
 - P7. Độ phủ xác minh đo từ production là 13/554 từ. Lượt chạy cron kiểm tra link và lưu bản nháp từ tài khoản quản trị QA đã qua.
 - P11. Đã cấu hình VAPID, lịch nhắc học và tên miền chuẩn. Kiểm tra gửi push cần thiết bị đã cấp quyền. Đã thêm chế độ sáng/tối cho khu vực học và GitHub Actions cho build, typecheck, unit tests và các ca trình duyệt công khai.

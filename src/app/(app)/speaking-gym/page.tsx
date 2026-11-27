@@ -1,17 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Headphones, HelpCircle, Image, Mic, Target, Users, Video, BookOpen, MapPin, Phone, MessageSquare } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import Link from "next/link";
+import { ArrowRight, Headphones, Image, Mic, Target, Users, Video, BookOpen, MapPin, Phone, AudioLines } from "lucide-react";
 import { useAuth } from "@/lib/auth/context";
 import { isEnabled, type FeatureFlag } from "@/lib/feature-flags";
 
@@ -30,84 +21,84 @@ const MODES: GymMode[] = [
     path: "/speaking-gym/reflex",
     title: "Phản xạ giao tiếp (Reflex)",
     description:
-      "Nghe / hình / tình huống tiếng Trung → nói ngay. VAD đo độ trễ, tự chấm, nói lại không giới hạn, pheo cứu sinh tiếng Việt.",
+      "Nghe câu hỏi hoặc xem tình huống rồi trả lời ngay. Tập rút ngắn thời gian bắt đầu nói.",
     icon: Mic,
-    label: "Nói đầu tiên",
+    label: "Phản xạ",
   },
   {
     flag: "speaking_gym_shadowing",
     path: "/speaking-gym/shadowing",
     title: "Shadowing đồng bộ",
     description:
-      "Nghe từng câu, nhại lại ngữ điệu; transcript nhảy mốc, đường cao độ chồng, tốc độ 0.6×/0.8×/1×.",
+      "Nghe và nói theo từng câu để luyện ngữ điệu. Điều chỉnh tốc độ theo khả năng nghe của bạn.",
     icon: Headphones,
-    label: "Gương âm",
+    label: "Ngữ điệu",
   },
   {
     flag: "speaking_gym_picture_talk",
     path: "/speaking-gym/picture-talk",
     title: "Mô tả tranh (Picture Talk)",
     description:
-      "4 tầng: mô tả → kể → ý kiến → dạy lại; bài 4/3/2; luật \"không dừng\" + gợi ý từ đệm tiếng Trung.",
+      "Nhìn tranh, mô tả điều bạn thấy rồi kể chuyện hoặc nêu ý kiến bằng tiếng Trung.",
     icon: Image,
-    label: "Kỹ năng nói",
+    label: "Nói theo tranh",
   },
   {
     flag: "speaking_gym_ai_conversation",
     path: "/speaking-gym/ai-conversation",
-    title: "Hội thoại AI (Free Talk / Coach / Missions)",
+    title: "Hội thoại với AI",
     description:
-      "Nhập vai tình huống (gọi món, thuê nhà, phỏng vấn…); AI phản hồi ≤ 3 ý mỗi lượt; pheo cứu sinh 3 lần/phiên.",
+      "Trò chuyện tự do hoặc nhập vai gọi món, thuê nhà và phỏng vấn. Nhận góp ý sau mỗi lượt.",
     icon: Users,
-    label: "AI hội thoại",
+    label: "Có AI",
   },
   {
     flag: "speaking_gym_branched_dialogs",
     path: "/speaking-gym/branched-dialogs",
-    title: "Hội thoại nhánh (scripted, offline)",
-    description: "Kịch bản nhánh không AI, chạy hoàn toàn phía khách — phù hợp khi mất mạng hoặc AI sập.",
+    title: "Hội thoại theo kịch bản",
+    description: "Chọn câu trả lời để dẫn cuộc trò chuyện theo các hướng khác nhau. Có thể luyện khi mất mạng.",
     icon: BookOpen,
     label: "Offline",
   },
   {
     flag: "speaking_gym_presentation",
     path: "/speaking-gym/presentation-debate",
-    title: "Thuyết trình & tranh biện (HSK4+)",
-    description: "Chuẩn bị 2′ → nói → nhận xét cấu trúc; liên từ 首先/其次/然而/因此/总之.",
+    title: "Thuyết trình và tranh biện",
+    description: "Chuẩn bị ý trong hai phút rồi trình bày quan điểm. Tập dùng liên từ để nối các luận điểm.",
     icon: Target,
-    label: "HSK4+",
+    label: "HSK 4+",
   },
   {
     flag: "speaking_gym_exam_mock",
     path: "/speaking-gym/exam-mock",
-    title: "Luyện thi nói (HSKK / HSK Speaking)",
+    title: "Luyện thi nói",
     description: "Luyện HSKK và HSK Speaking có đồng hồ, nghe lại bản ghi và nhận góp ý theo tiêu chí của bài.",
     icon: Video,
-    label: "Thi nói",
+    label: "HSKK / HSK",
   },
   {
     flag: "real_world_ladder",
     path: "/speaking-gym/realworld-ladder",
-    title: "Real-World Ladder (Thang tiến thực chiến)",
-    description: "5 cấp độ HSK1-6+, 15+ nhiệm vụ: gọi món, hỏi đường, khám bệnh, thuê nhà, phỏng vấn, đàm phán, thuyết trình... Mở khóa theo trình độ.",
+    title: "Tình huống đời thường",
+    description: "Luyện gọi món, hỏi đường, đi khám và phỏng vấn. Chọn nhiệm vụ theo trình độ của bạn.",
     icon: MapPin,
     label: "Thực chiến",
   },
   {
     flag: "speaking_gym_phone_wechat",
     path: "/speaking-gym/phone-wechat",
-    title: "Phone / WeChat Voice (模拟通话)",
-    description: "12 kịch bản: shipper giao hàng, tài xế DiDi, đặt phòng, khám bệnh, ngân hàng, phỏng việc... Có IVR, nhạc chờ, nhiễu tiếng ồn, kết nối yếu, xử lý sự cố.",
+    title: "Gọi điện và nhắn thoại",
+    description: "Tập nhận hàng, đặt phòng hoặc hẹn khám qua cuộc gọi có tiếng ồn và gián đoạn.",
     icon: Phone,
-    label: "Mô phỏng gọi",
+    label: "Mô phỏng",
   },
   {
     flag: "voice_diary",
     path: "/speaking-gym/voice-diary",
-    title: "Voice Diary & Mirror",
-    description: "Ghi 4 bản × 60s mỗi tuần; so sánh tuần 1 vs hiện tại; theo dõi tiến bộ nói.",
+    title: "Nhật ký giọng nói",
+    description: "Ghi âm ngắn theo tuần rồi nghe lại để nhận ra bạn đã nói tự nhiên hơn ở đâu.",
     icon: Mic,
-    label: "Nhật ký nói",
+    label: "Theo dõi tiến bộ",
   },
 ];
 
@@ -124,91 +115,48 @@ export default function SpeakingGymPage() {
     setFlags(next);
   }, [user]);
 
-  if (loading) return null;
+  if (loading) return <p role="status" className="py-8 text-sm text-muted-foreground">Đang tải bài luyện nói…</p>;
 
   const available = MODES.filter((m) => flags[m.flag]);
-  const locked = MODES.filter((m) => !flags[m.flag]);
+  const first = available[0];
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
-      <header className="space-y-1">
-        <h1 className="text-3xl font-bold text-primary">Speaking Gym</h1>
-        <p className="text-sm text-muted-foreground">
-          Trung tâm luyện nói — nghe, phản xạ, gương âm, mô tả tranh và nhật ký nói.
+    <div className="mx-auto max-w-6xl space-y-8 pb-8">
+      <header className="relative isolate overflow-hidden rounded-3xl bg-[#103d2e] p-5 text-white sm:p-8">
+        <AudioLines aria-hidden className="pointer-events-none absolute -right-6 -bottom-8 -z-10 size-44 text-white/10 sm:right-4 sm:size-56" strokeWidth={1} />
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Phòng luyện nói</h1>
+        <p className="mt-2 max-w-md text-sm leading-relaxed text-[#d8eee4] sm:text-base">
+          Luyện nói tiếng Trung từ câu ngắn đến hội thoại thực tế.
         </p>
+        {first?.flag === "speaking_gym_reflex" && (
+          <Link href={first.path} className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-[#103d2e] hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+            Luyện phản xạ <ArrowRight aria-hidden className="size-4" />
+          </Link>
+        )}
       </header>
 
-      <section>
-        <h2 className="text-lg font-semibold text-foreground">Hôm nay</h2>
-        <p className="text-sm text-muted-foreground max-w-3xl">
-          Chọn một hình thức nói. Mỗi phiên nói ≥ 3′ tính streak, nhận XP theo thời gian nói.
-        </p>
-      </section>
-
-      <section className="space-y-3">
-        <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">
-          Các hình thức nói
-        </h3>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <section aria-labelledby="gym-exercises" className="space-y-4">
+        <h2 id="gym-exercises" className="text-xl font-semibold tracking-tight">Chọn bài luyện</h2>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {available.map((mode) => (
-            <Card key={mode.flag} className="group hover:bg-primary/5 transition border-primary/10">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-base font-semibold">{mode.title}</CardTitle>
-                <span className="rounded-full border border-primary/20 bg-primary/5 px-2.5 py-0.5 text-xs font-medium text-primary">
-                  {mode.label}
-                </span>
-              </CardHeader>
-              <CardDescription>{mode.description}</CardDescription>
-              <CardFooter>
-                <a
-                  href={mode.path}
-                  className="inline-flex items-center justify-center rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:bg-primary/90 shadow-sm"
-                >
-                  Vào <mode.icon className="ml-2 h-4 w-4" />
-                </a>
-              </CardFooter>
-            </Card>
+            <article key={mode.flag} className="flex min-w-0 flex-col rounded-2xl border border-border bg-card p-5 shadow-sm transition-colors hover:border-primary/40">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary"><mode.icon aria-hidden className="size-5" /></span>
+                <span className="text-xs font-medium text-muted-foreground">{mode.label}</span>
+              </div>
+              <h3 className="mt-4 font-semibold leading-snug">{mode.title}</h3>
+              <p className="mb-4 mt-2 text-sm leading-relaxed text-muted-foreground">{mode.description}</p>
+              <Link href={mode.path} aria-label={`Mở bài: ${mode.title}`} className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-lg bg-primary/10 px-3 text-sm font-semibold text-primary hover:bg-primary/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                Mở bài <ArrowRight aria-hidden className="size-4" />
+              </Link>
+            </article>
           ))}
         </div>
       </section>
 
-      {locked.length > 0 && (
-        <section className="rounded-xl border border-border bg-muted/50 p-4">
-          <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">
-            Tạm thời ẩn (kích hoạt bằng cờ tính năng)
-          </h3>
-          <div className="grid gap-2 sm:grid-cols-3">
-            {locked.map((mode) => (
-              <div key={mode.flag} className="rounded-lg border border-dashed border-border/50 bg-muted p-3 text-xs opacity-60">
-                <div className="flex items-center gap-2 mb-1">
-                  <mode.icon className="h-4 w-4 text-muted-foreground" />
-                  <span className="font-medium">{mode.title}</span>
-                </div>
-                <p className="text-muted-foreground">{mode.description}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-3 text-xs text-muted-foreground">
-            Bật/tắt cờ trong trang cài đặt hoặc localStorage khóa {"cc_feature_flags:<userId>"}.
-          </p>
-        </section>
-      )}
-
-      <section className="rounded-xl border border-border bg-card p-4">
-        <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">
-          Lưu ý khi nói
-        </h3>
-        <ul className="text-sm text-muted-foreground space-y-1 list-disc pl-5">
-          <li>Micro chỉ được bật khi bạn nhấn nút ghi — không tự động chia sẻ ghi âm.</li>
-          <li>Không đỏ, không điểm trong lúc nói; phản hồi ≤ 3 ý, gợi ý &quot;Sai cũng được — cứ nói theo ý bạn&quot;.</li>
-          <li>Pheo cứu sinh (nghĩa Việt) chỉ hiện khi bạn tự chọn, và được ghi lại để theo dõi.</li>
-          <li>Nếu AI hoặc STT sập, Reflex / Shadowing / Picture Talk vẫn chạy offline.</li>
-        </ul>
-      </section>
-
-      <div className="flex items-center gap-2 text-xs text-muted-foreground">
-        <HelpCircle className="h-4 w-4" /> Cần microphone. Trên iOS Safari hãy cho phép ghi âm khi trình duyệt hỏi.
-      </div>
+      <p className="flex items-start gap-2 text-sm text-muted-foreground">
+        <Mic aria-hidden className="mt-0.5 size-4 shrink-0" /> Bật quyền micro khi bạn bắt đầu bài có ghi âm.
+      </p>
     </div>
   );
 }

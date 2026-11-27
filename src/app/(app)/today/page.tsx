@@ -37,13 +37,11 @@ export default function TodayPage() {
   const { user } = useAuth();
   const { plan: savedPlan } = useWeekPlan();
   const { state, syncNow, syncing, pendingCount, syncFailed } = useStudyState();
-  const [plan, setPlan] = useState<ReturnType<typeof getDayPlan> | null>(null);
+  const userId = user?.id;
+  const [onboarding, setOnboarding] = useState<{ userId: string; profile: ReturnType<typeof loadOnboarding> }>();
   useEffect(() => {
-    if (user) {
-      const profile = loadOnboarding(user.id);
-      setPlan(getDayPlan(user.id, state, profile || savedPlan ? { ...profile, plan: savedPlan } : undefined));
-    }
-  }, [user, state, savedPlan]);
+    if (userId) setOnboarding({ userId, profile: loadOnboarding(userId) });
+  }, [userId]);
 
   if (!user) {
     return (
@@ -59,7 +57,7 @@ export default function TodayPage() {
     );
   }
 
-  if (!plan) {
+  if (onboarding?.userId !== user.id) {
     return (
       <div className="min-h-screen flex items-center justify-center px-4">
         <div className="text-center">
@@ -70,6 +68,8 @@ export default function TodayPage() {
     );
   }
 
+  const { profile } = onboarding;
+  const plan = getDayPlan(user.id, state, profile || savedPlan ? { ...profile, plan: savedPlan } : undefined);
   const completedCount = plan.tasks.filter(t => t.completed).length;
   const totalCount = plan.tasks.length;
   const progressPercent = totalCount > 0 ? (completedCount / totalCount) * 100 : 0;
