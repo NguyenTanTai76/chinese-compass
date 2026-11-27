@@ -21,8 +21,9 @@ export async function GET(request: Request) {
       const supabase = await createSupabaseServerClient();
       const { data, error } = await supabase.auth.exchangeCodeForSession(code);
       if (!error && data.user) {
-        const googleAccount = data.user.identities?.some(identity => identity.provider === "google");
-        if (googleAccount && requested !== "/auth/reset-password") {
+        const googleSession = (google || data.session?.provider_token) &&
+          data.user.identities?.some(identity => identity.provider === "google");
+        if (googleSession && requested !== "/auth/reset-password") {
           const saved = await ensureReviewProfile(supabase, data.user)
             .then(({ error }) => !error, () => false);
           if (!saved) {

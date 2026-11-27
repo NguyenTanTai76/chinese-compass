@@ -61,4 +61,10 @@ describe("Google callback", () => {
     expect(signOut).toHaveBeenCalledWith({ scope: "local" });
     expect(response.headers.get("location")).toBe("https://compass.example/auth/sign-in?error=google_profile&callbackUrl=%2Ftoday");
   });
+
+  it("preserves email confirmation for an account with a linked Google identity", async () => {
+    const response = await GET(new Request(callback + "?code=email-code&next=%2Ftoday"));
+    expect(upsert).not.toHaveBeenCalled();
+    expect(response.headers.get("location")).toBe("https://compass.example/today");
+  });
 });
