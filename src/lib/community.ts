@@ -1,8 +1,10 @@
-﻿const dayMs = 86_400_000;
+import { learningDay } from "./progress-model";
+
+const dayMs = 86_400_000;
 const vietnam = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Ho_Chi_Minh" });
 
 export function studyWeek(at: number) {
-  const learningDate = vietnam.format(at - 3 * 3_600_000);
+  const learningDate = learningDay(at);
   const date = new Date(`${learningDate}T03:00:00+07:00`);
   const weekday = (new Date(`${learningDate}T00:00:00Z`).getUTCDay() + 6) % 7;
   const start = date.getTime() - weekday * dayMs;
@@ -14,7 +16,7 @@ export function weeklyStats(results: { at: number; type: string }[], at: number)
   const rows = results.filter(row => row.at >= week.start && row.at < week.end && row.at <= at);
   return {
     ...week,
-    days: new Set(rows.map(row => vietnam.format(row.at - 3 * 3_600_000))).size,
+    days: new Set(rows.map(row => learningDay(row.at))).size,
     sessions: rows.length,
     speaking: rows.filter(row => row.type === "speaking" || row.type === "reflex" || row.type === "shadowing").length,
   };

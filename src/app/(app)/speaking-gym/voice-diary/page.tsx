@@ -13,9 +13,12 @@ import { speakChinese, stopSpeaking } from "@/lib/speech";
 import { DIARY_TOPICS, type DiaryEntry } from "@/lib/content/speaking-gym";
 import { cn } from "@/lib/utils";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
+import { useAuth } from "@/lib/auth/context";
+import { db } from "@/lib/offline-db";
 
 const DIARY_STORAGE_KEY = "cc_voice_diary_v1";
 const SUPABASE_BUCKET = "voice-diary";
+const cloudSyncEnabled = process.env.NEXT_PUBLIC_VOICE_DIARY_PRIVATE === "true";
 
 type DiaryRecording = {
   id: string;
@@ -46,6 +49,12 @@ type WeekComparison = {
 };
 
 export default function VoiceDiaryPage() {
+  const { user, loading } = useAuth();
+  if (!user) return <p role="status">{loading ? "Đang tải nhật ký…" : "Đăng nhập để mở nhật ký nói."}</p>;
+  return <VoiceDiary key={user.id} userId={user.id} />;
+}
+
+function VoiceDiary({ userId }: { userId: string }) {
   const [activeTab, setActiveTab] = useState("history");
   const [week, setWeek] = useState(1);
   const [recordings, setRecordings] = useState<DiaryRecording[]>([]);
@@ -69,24 +78,38 @@ export default function VoiceDiaryPage() {
     supabaseRef.current = createSupabaseBrowserClient();
   }, []);
 
+  useEffect(() => {
+    if (!mediaRecorder) return;
+    const timer = timerRef.current;
+    return () => {
+      mediaRecorder.onstop = null;
+      if (mediaRecorder.state !== "inactive") mediaRecorder.stop();
+      mediaRecorder.stream.getTracks().forEach(track => track.stop());
+      if (timer) clearInterval(timer);
+    };
+  }, [mediaRecorder]);
+
   const loadRecordings = useCallback((): DiaryRecording[] => {
-    if (typeof window === "undefined") return [];
+    if (!userId) return [];
     try {
-      const raw = window.localStorage.getItem(DIARY_STORAGE_KEY);
-      return raw ? (JSON.parse(raw) as DiaryRecording[]) : [];
+      const raw = window.localStorage.getItem(`${DIARY_STORAGE_KEY}:${userId}`);
+      if (raw) return JSON.parse(raw) as DiaryRecording[];
+      const legacy = JSON.parse(window.localStorage.getItem(DIARY_STORAGE_KEY) ?? "[]") as DiaryRecording[];
+      return legacy.filter(record => record.supabasePath?.startsWith(`${userId}/`))
+        .map(record => ({ ...record, audioUrl: "" }));
     } catch {
       return [];
     }
-  }, []);
+  }, [userId]);
 
   const saveRecordings = useCallback((list: DiaryRecording[]) => {
-    if (typeof window === "undefined") return;
+    if (!userId) return;
     try {
-      window.localStorage.setItem(DIARY_STORAGE_KEY, JSON.stringify(list));
+      window.localStorage.setItem(`${DIARY_STORAGE_KEY}:${userId}`, JSON.stringify(list.map(record => ({ ...record, audioUrl: "" }))));
     } catch {
       // ignore quota
     }
-  }, []);
+  }, [userId]);
 
   useEffect(() => {
     const loaded = loadRecordings();
@@ -148,23 +171,19 @@ export default function VoiceDiaryPage() {
   const uploadToSupabase = useCallback(async (rec: DiaryRecording, userId: string) => {
     if (!supabaseRef.current) return null;
     try {
-      const response = await fetch(rec.audioUrl);
-      if (!response.ok) return null;
-      const blob = await response.blob();
-      const fileName = `${rec.id}.webm`;
+      const stored = await db.voiceDiaryAudio.get([userId, rec.id]).catch(() => undefined);
+      const blob = stored?.audio ?? (rec.audioUrl ? await fetch(rec.audioUrl).then(response => response.blob()) : null);
+      if (!blob?.size) return null;
+      const fileName = `${rec.id}.${blob.type.startsWith("audio/mp4") ? "m4a" : "webm"}`;
       const path = `${userId}/${rec.topicId}/${fileName}`;
       
       const { error } = await supabaseRef.current.storage
         .from(SUPABASE_BUCKET)
-        .upload(path, blob, { upsert: true, contentType: "audio/webm" });
+        .upload(path, blob, { upsert: true, contentType: blob.type || "audio/webm", cacheControl: "0" });
       
       if (error) throw error;
       
-      const { data } = supabaseRef.current.storage
-        .from(SUPABASE_BUCKET)
-        .getPublicUrl(path);
-      
-      return { path, publicUrl: data.publicUrl };
+      return path;
     } catch (err) {
       console.error("Supabase upload failed:", err);
       return null;
@@ -172,7 +191,8 @@ export default function VoiceDiaryPage() {
   }, []);
 
   const syncToSupabase = useCallback(async () => {
-    if (!supabaseRef.current) {
+    if (!cloudSyncEnabled) return;
+    if (!supabaseRef.current || !userId) {
       toast.error("Supabase client not initialized");
       return;
     }
@@ -180,7 +200,7 @@ export default function VoiceDiaryPage() {
     setSyncProgress(0);
     
     const { data: { user } } = await supabaseRef.current.auth.getUser();
-    if (!user) {
+    if (user?.id !== userId) {
       setIsSyncing(false);
       toast.error("Hãy đăng nhập để đồng bộ bản ghi.");
       return;
@@ -190,11 +210,11 @@ export default function VoiceDiaryPage() {
     
     for (let i = 0; i < unsynced.length; i++) {
       const rec = unsynced[i];
-      const uploaded = await uploadToSupabase(rec, user.id);
+      const uploaded = await uploadToSupabase(rec, userId);
       if (uploaded) {
         setRecordings((prev) => {
           const next = prev.map((r) => r.id === rec.id
-            ? { ...r, supabasePath: uploaded.path, synced: true, audioUrl: uploaded.publicUrl }
+            ? { ...r, supabasePath: uploaded, synced: true }
             : r);
           saveRecordings(next);
           return next;
@@ -208,30 +228,32 @@ export default function VoiceDiaryPage() {
     const message = `Đồng bộ ${successCount}/${unsynced.length} bản ghi.`;
     if (successCount === unsynced.length) toast.success(message);
     else toast.error(message);
-  }, [recordings, saveRecordings, uploadToSupabase]);
+  }, [recordings, saveRecordings, uploadToSupabase, userId]);
 
   const startRecording = useCallback(async () => {
+    if (!userId || !topic) return;
     stopSpeaking();
     setStep("listening");
     setSeconds(0);
     setMetrics(null);
+    let stream: MediaStream | undefined;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
+      const activeStream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true },
       });
-      const recorder = new MediaRecorder(stream, {
-        mimeType: "audio/webm;codecs=opus",
-      });
+      stream = activeStream;
+      const mimeType = ["audio/webm;codecs=opus", "audio/mp4"].find(type => MediaRecorder.isTypeSupported(type));
+      const recorder = new MediaRecorder(activeStream, mimeType ? { mimeType } : undefined);
       setMediaRecorder(recorder);
       const chunks: Blob[] = [];
       const startedAt = Date.now();
       recorder.ondataavailable = (e) => {
         if (e.data.size > 0) chunks.push(e.data);
       };
-      recorder.onstop = () => {
-        stream.getTracks().forEach((t) => t.stop());
+      recorder.onstop = async () => {
+        activeStream.getTracks().forEach((t) => t.stop());
         if (timerRef.current) clearInterval(timerRef.current);
-        const blob = new Blob(chunks, { type: "audio/webm" });
+        const blob = new Blob(chunks, { type: recorder.mimeType || chunks[0]?.type });
         if (blob.size === 0) {
           setStep("idle");
           return;
@@ -239,15 +261,19 @@ export default function VoiceDiaryPage() {
         const url = URL.createObjectURL(blob);
         const rec: DiaryRecording = {
           id: crypto.randomUUID(),
-          topicId: topic!.id,
+          topicId: topic.id,
           audioUrl: url,
           durationSec: Math.round((Date.now() - startedAt) / 1000),
           createdAt: Date.now(),
           synced: false,
         };
+        try {
+          await db.voiceDiaryAudio.put({ userId, id: rec.id, audio: blob });
+        } catch {
+          toast.error("Bộ nhớ thiết bị không khả dụng. Hãy đồng bộ trước khi đóng trang.");
+        }
         setRecordings((prev) => {
-          const next = prev.filter((r) => r.topicId !== topic!.id);
-          next.push(rec);
+          const next = [...prev, rec];
           saveRecordings(next);
           calculateComparison(next);
           return next;
@@ -258,10 +284,11 @@ export default function VoiceDiaryPage() {
       setSeconds(0);
       timerRef.current = setInterval(() => setSeconds((s) => s + 1), 1000);
     } catch {
+      stream?.getTracks().forEach(track => track.stop());
       toast.error("Không truy cập được micro.");
       setStep("idle");
     }
-  }, [topic, saveRecordings, calculateComparison]);
+  }, [topic, saveRecordings, calculateComparison, userId]);
 
   const stopRecording = useCallback(() => {
     if (mediaRecorder && mediaRecorder.state !== "inactive") {
@@ -273,6 +300,7 @@ export default function VoiceDiaryPage() {
   const deleteRecording = useCallback(async (id: string) => {
     const rec = recordings.find((r) => r.id === id);
     if (rec) {
+      if (!userId) return;
       if (rec.synced && rec.supabasePath && supabaseRef.current) {
         const { data, error } = await supabaseRef.current.storage.from(SUPABASE_BUCKET).remove([rec.supabasePath]);
         if (error || !data?.length) {
@@ -281,6 +309,7 @@ export default function VoiceDiaryPage() {
         }
       }
       URL.revokeObjectURL(rec.audioUrl);
+      await db.voiceDiaryAudio.delete([userId, id]).catch(() => {});
     }
     setRecordings((prev) => {
       const next = prev.filter((r) => r.id !== id);
@@ -289,12 +318,23 @@ export default function VoiceDiaryPage() {
       return next;
     });
     toast.success("Đã xoá bản ghi.");
-  }, [recordings, saveRecordings, calculateComparison]);
+  }, [recordings, saveRecordings, calculateComparison, userId]);
 
-  const playRecording = (url: string) => {
+  const playRecording = async (recording: DiaryRecording) => {
     if (playbackRef.current) {
       playbackRef.current.pause();
       URL.revokeObjectURL(playbackRef.current.src!);
+    }
+    if (!userId) return;
+    const stored = await db.voiceDiaryAudio.get([userId, recording.id]).catch(() => undefined);
+    let url = stored ? URL.createObjectURL(stored.audio) : recording.audioUrl;
+    if (!url && recording.supabasePath?.startsWith(`${userId}/`)) {
+      const { data } = await supabaseRef.current!.storage.from(SUPABASE_BUCKET).createSignedUrl(recording.supabasePath, 60);
+      url = data?.signedUrl ?? "";
+    }
+    if (!url) {
+      toast.error("Chưa mở được bản ghi. Kiểm tra kết nối rồi thử lại.");
+      return;
     }
     const audio = new Audio(url);
     playbackRef.current = audio;
@@ -316,7 +356,7 @@ export default function VoiceDiaryPage() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={syncToSupabase} disabled={isSyncing || step === "listening" || recordings.every(r => r.synced)}>
+          <Button variant="outline" size="sm" onClick={syncToSupabase} disabled={!cloudSyncEnabled || isSyncing || step === "listening" || recordings.every(r => r.synced)}>
             {isSyncing ? (
               <>
                 <Skeleton className="h-4 w-4 animate-pulse" /> Đang sync...
@@ -329,6 +369,9 @@ export default function VoiceDiaryPage() {
           </Button>
         </div>
       </header>
+      {!cloudSyncEnabled && <p className="rounded-xl border border-border bg-card p-3 text-sm text-muted-foreground">
+        Ghi âm và phát lại trên thiết bị này. Đồng bộ đám mây sẽ mở khi kho riêng tư sẵn sàng.
+      </p>}
 
       {isSyncing && (
         <div className="rounded-lg border border-primary/30 bg-primary/5 p-3">
@@ -496,7 +539,8 @@ export default function VoiceDiaryPage() {
                           <Button
                             variant="ghost"
                             size="sm"
-                            onClick={() => playRecording(rec.audioUrl)}
+                            aria-label="Phát bản ghi"
+                            onClick={() => void playRecording(rec)}
                           >
                             <Volume2 className="h-3.5 w-3.5" />
                           </Button>

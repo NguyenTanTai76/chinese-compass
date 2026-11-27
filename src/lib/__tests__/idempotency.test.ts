@@ -1,5 +1,5 @@
 import assert from "node:assert";
-import { test, describe } from "node:test";
+import { test, describe } from "vitest";
 import { getIdempotent, setIdempotent } from "../idempotency";
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));

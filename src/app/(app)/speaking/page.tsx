@@ -543,7 +543,7 @@ export default function SpeakingPage() {
             onClick={() => setMode("topic")}
             className={cn(
               "rounded-md px-3 py-1.5 text-sm",
-              mode === "topic" ? "bg-primary text-white" : "text-muted-foreground",
+              mode === "topic" ? "bg-primary text-primary-foreground" : "text-muted-foreground",
             )}
           >
             Theo chủ đề
@@ -553,7 +553,7 @@ export default function SpeakingPage() {
             onClick={() => setMode("free")}
             className={cn(
               "rounded-md px-3 py-1.5 text-sm",
-              mode === "free" ? "bg-primary text-white" : "text-muted-foreground",
+              mode === "free" ? "bg-primary text-primary-foreground" : "text-muted-foreground",
             )}
           >
             Nói tự do
@@ -831,7 +831,7 @@ export default function SpeakingPage() {
             const following = messages[index + 1];
             return message.role === "user" ? (
               <div key={message.id} className="flex flex-col items-end gap-1.5">
-                <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-4 py-2.5 text-white">
+                <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-4 py-2.5 text-primary-foreground">
                   <p className="text-[11px] opacity-80">Bạn nói (bản chép)</p>
                   <p className="hanzi mt-0.5 text-lg">{message.text}</p>
                 </div>
@@ -1083,7 +1083,7 @@ export default function SpeakingPage() {
                     disabled={recorder.isRequesting}
                     data-testid="record-button"
                     className={cn(
-                      "flex h-16 w-16 items-center justify-center rounded-full bg-primary text-white shadow-md transition hover:bg-primary/90",
+                      "flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md transition hover:bg-primary/90",
                       recorder.isRequesting && "opacity-60",
                     )}
                   >

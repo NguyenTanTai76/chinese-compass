@@ -1,0 +1,19 @@
+﻿name: Study reminders
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency: chinese-compass-study-push
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      APP_URL: ${{ vars.CHINESE_COMPASS_APP_URL }}
+      PUSH_CRON_SECRET: ${{ secrets.PUSH_CRON_SECRET }}
+    steps:
+      - name: Dispatch due reminders
+        run: |
+          test -n "$APP_URL" && test -n "$PUSH_CRON_SECRET"
+          curl --silent --show-error --fail-with-body --max-time 65 --request POST --header "Authorization: Bearer $PUSH_CRON_SECRET" "${APP_URL%/}/api/cron/push"

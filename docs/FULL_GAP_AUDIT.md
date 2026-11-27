@@ -23,6 +23,14 @@
 
 Chinese Compass đã có hầu hết các nhóm tính năng, nhưng tiêu chí nghiệm thu toàn dự án vẫn chưa đạt. Các khoảng trống lớn nhất là hoàn thiện học liệu HSK 1–3, độ phủ Resource Hub, cấu hình Auth thật và kiểm thử theo trình duyệt/thiết bị. Chỉnh giao diện lần này tập trung vào hệ màu chung, đăng nhập/đăng ký, điều hướng màn hình nhỏ, Today và mô tả tranh.
 
+### Kiểm tra bổ sung
+
+- P1/P4. Voice Diary lưu nội dung ghi âm trong IndexedDB theo ID tài khoản. Đã kiểm tra lại phát bản ghi sau khi tải lại trang và thử xóa cả tệp cloud lẫn tài khoản QA tạm. Đã chuẩn bị migration quyền đọc/ghi riêng tư và kiểm thử bằng PostgreSQL cục bộ. Upload từ UI chờ bucket private và RLS được xác nhận trên production.
+- P2. XP ngày, thống kê chuỗi ngày, lịch học và thử thách tuần dùng chung ngày học qua mốc 03:00 giờ Việt Nam. Có test cho hai thời điểm ngay trước và ngay sau mốc.
+- P7. Độ phủ xác minh đo từ production là 13/554 từ. Lượt chạy cron kiểm tra link và lưu bản nháp từ tài khoản quản trị QA đã qua.
+- P11. Đã cấu hình VAPID, lịch nhắc học và tên miền chuẩn. Kiểm tra gửi push cần thiết bị đã cấp quyền. Đã thêm chế độ sáng/tối cho khu vực học và GitHub Actions cho build, typecheck, unit tests và các ca trình duyệt công khai.
+- Đã chạy 36 unit tests và axe trên landing, đăng nhập, đăng ký. Các kết quả này chỉ xác nhận phạm vi đã đo. Cần tiếp tục kiểm tra a11y dark mode trên các màn hình học và các luồng có dữ liệu xác thực.
+
 **Repo:** https://github.com/NguyenTanTai76/chinese-compass  
 **Thư mục:** `C:\Users\LENOVO\Desktop\chinese-compass`  
 **Nhánh:** `master`  

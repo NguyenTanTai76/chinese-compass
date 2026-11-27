@@ -76,6 +76,7 @@ export class ChineseCompassDB extends Dexie {
   settings!: Dexie.Table<OfflineSettings, string>;
   vocabCache!: Dexie.Table<VocabEntry & { cachedAt: number }, string>;
   phraseCache!: Dexie.Table<Phrase & { cachedAt: number }, string>;
+  voiceDiaryAudio!: Dexie.Table<{ userId: string; id: string; audio: Blob }, [string, string]>;
 
   constructor() {
     super("ChineseCompassDB");
@@ -88,6 +89,7 @@ export class ChineseCompassDB extends Dexie {
       vocabCache: "hanzi, hskLevel, cachedAt",
       phraseCache: "chinese, cachedAt",
     });
+    this.version(2).stores({ voiceDiaryAudio: "[userId+id], userId" });
   }
 }
 

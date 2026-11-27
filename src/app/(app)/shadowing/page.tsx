@@ -192,7 +192,7 @@ export default function ShadowingPage() {
             className={cn(
               "rounded-full border px-3 py-1.5 text-xs transition",
               index === passageIndex
-                ? "border-primary bg-primary text-white"
+                ? "border-primary bg-primary text-primary-foreground"
                 : "border-border bg-card text-muted-foreground hover:border-primary/40",
             )}
           >

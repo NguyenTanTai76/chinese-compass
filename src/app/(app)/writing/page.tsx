@@ -272,7 +272,7 @@ function WritingLesson({ lesson }: { lesson: string | null }) {
                 className={cn(
                   "hanzi flex h-12 items-center justify-center rounded-lg border text-xl transition",
                   word.hanzi === selected
-                    ? "border-primary bg-primary text-white"
+                    ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-white hover:border-primary/40 hover:bg-primary/5",
                 )}
                 title={`${word.pinyin} — ${word.meaningVi}`}

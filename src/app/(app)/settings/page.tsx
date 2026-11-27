@@ -13,10 +13,13 @@ import { loadOnboarding, saveOnboarding } from "@/lib/plan/storage";
 import { useStudyState } from "@/lib/progress";
 import { levelFromXp } from "@/lib/progress";
 import type { Goal, Level, Skill } from "@/lib/plan/types";
+import { useTheme } from "next-themes";
+import { db } from "@/lib/offline-db";
 
 const STORAGE_PREFIXES = [
   "cc_progress_v2:", "cc_progress_outbox_v2:", "cc_onboarding_v2:",
   "cc_week_plan_v2:", "cc_tutor_threads_v1:", "cc_speech_v1:", "cc_state_v1",
+  "cc_voice_diary_v1:", "cc_exam_standard:",
 ];
 
 type ExamStandard = "hsk2" | "hsk3";
@@ -34,7 +37,7 @@ function saveExamStandard(userId: string, standard: ExamStandard) {
 
 function clearAccountData(userId: string) {
   for (const prefix of STORAGE_PREFIXES) {
-    for (let i = 0; i < window.localStorage.length; i++) {
+    for (let i = window.localStorage.length - 1; i >= 0; i--) {
       const key = window.localStorage.key(i);
       if (key && key.startsWith(prefix) && key.includes(userId)) {
         window.localStorage.removeItem(key);
@@ -44,6 +47,7 @@ function clearAccountData(userId: string) {
 }
 
 export default function SettingsPage() {
+  const { theme, setTheme } = useTheme();
   const { user, signOut, loading: authLoading } = useAuth();
   const userId = user?.id;
   const { state, syncFailed } = useStudyState();
@@ -143,7 +147,8 @@ export default function SettingsPage() {
         throw new Error(data.error || "Không thể xóa tài khoản");
       }
       clearAccountData(userId);
-      await signOut();
+      await db.voiceDiaryAudio.where("userId").equals(userId).delete().catch(() => {});
+      window.location.replace("/auth/sign-in");
     } catch (err: unknown) {
       setDeleting(false);
       setNotice(err instanceof Error ? err.message : "Chưa xóa được tài khoản. Vui lòng thử lại.");
@@ -168,6 +173,16 @@ export default function SettingsPage() {
     <div className="mx-auto max-w-2xl space-y-6 p-4 md:p-8">
       <div className="flex items-center gap-2"><User className="h-5 w-5 text-primary" /><h1 className="text-xl font-bold">Cài đặt &amp; tài khoản</h1></div>
 
+      <section className="rounded-xl border border-border bg-card p-5">
+        <Label htmlFor="display-theme">Giao diện</Label>
+        <select id="display-theme" className="mt-2 block min-h-11 rounded-lg border border-border bg-background px-3"
+          value={theme ?? ""} onChange={event => setTheme(event.target.value)}>
+          <option value="" disabled>Đang tải tùy chọn</option>
+          <option value="light">Sáng</option>
+          <option value="dark">Tối</option>
+          <option value="system">Theo thiết bị</option>
+        </select>
+      </section>
       <section className="rounded-xl border border-border bg-card p-5">
         <h2 className="text-sm font-semibold flex items-center gap-2"><Sparkles className="h-4 w-4" />Hồ sơ học tập</h2>
         <p className="text-sm text-muted-foreground">Thông tin này dùng để tạo lịch học và gợi ý bài tập. Chỉ lưu trên thiết bị và tài khoản của bạn.</p>

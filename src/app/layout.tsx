@@ -15,5 +15,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#173f36", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="vi" className="h-full antialiased"><body className="min-h-full">{children}</body></html>;
+  return <html lang="vi" suppressHydrationWarning className="h-full antialiased"><body className="min-h-full">{children}</body></html>;
 }

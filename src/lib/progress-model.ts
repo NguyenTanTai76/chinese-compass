@@ -88,6 +88,10 @@ export type ProgressEvent = { id: string; at: number } & (
 import { reviewCard, createFSRSCard, getDefaultFSRSCard, cardToFSRSState } from "@/lib/fsrs";
 
 const studyDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Ho_Chi_Minh" });
+
+export function learningDay(at: number | Date) {
+  return studyDate.format(Number(at) - 3 * 3_600_000);
+}
 const day = 86_400_000;
 
 function fsrsToReviewState(card: ReturnType<typeof cardToFSRSState>): FSRSReviewState {
@@ -122,7 +126,7 @@ export function scheduleReview(previous: FSRSReviewState | undefined, grade: Rev
 }
 
 export function buildStudyState(events: ProgressEvent[], now = Date.now()): StudyState {
-  const todayDate = studyDate.format(now);
+  const todayDate = learningDay(now);
   const cards = new Map<string, Flashcard>();
   const results: SessionResult[] = [];
   const activeDays = new Set<string>();
@@ -141,13 +145,13 @@ export function buildStudyState(events: ProgressEvent[], now = Date.now()): Stud
       cards.delete(event.hanzi);
     } else if (event.kind === "review") {
       reviews.set(event.hanzi, scheduleReview(reviews.get(event.hanzi), event.grade, event.at));
-      const date = studyDate.format(event.at);
+      const date = learningDay(event.at);
       const reward = event.grade === "again" ? 1 : 2;
       xp += reward;
       if (date === todayDate) todayXp += reward;
       activeDays.add(date);
     } else {
-      const date = studyDate.format(event.at);
+      const date = learningDay(event.at);
       xp += event.xp;
       if (date === todayDate) todayXp += event.xp;
       if (event.kind === "session") {
@@ -178,7 +182,7 @@ function getRangeStart(range: TimeRange, now = Date.now()): number {
 }
 
 function formatDateForKey(ts: number): string {
-  return studyDate.format(ts);
+  return learningDay(ts);
 }
 
 export function calculateStreakInfo(events: ProgressEvent[], now = Date.now()): StreakInfo {

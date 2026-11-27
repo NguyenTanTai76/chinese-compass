@@ -5,14 +5,13 @@ import { PHRASES } from "@/lib/content/phrases";
 import { VOCAB } from "@/lib/content/vocab";
 import { DICTATION_ITEMS } from "@/lib/content/dictation";
 import { PERIODIC_EXAM_ID, SECOND_PERIODIC_EXAM_ID, taskHref, type StudyContentKind, type StudyPlan, type StudyPlanTask } from "@/lib/study-plan";
-import type { StudyState } from "@/lib/progress-model";
+import { learningDay, type StudyState } from "@/lib/progress-model";
 import type { OnboardingInput, Skill, TaskType, Consistency, LearningStyle, Goal, Level } from "./types";
 
-const vietnamDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Ho_Chi_Minh" });
 export const WEEKDAY_LABELS = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật"];
 
 export function studyDate(now = new Date()) {
-  return vietnamDate.format(now);
+  return learningDay(now);
 }
 
 export function addDays(date: string, days: number) {

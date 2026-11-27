@@ -1,5 +1,5 @@
-﻿import { NextResponse } from "next/server";
-import { communityClient, communityUser, sameOrigin } from "@/lib/community-server";
+import { NextResponse } from "next/server";
+import { communityClient, communityRanking, communityUser, sameOrigin } from "@/lib/community-server";
 import { studyWeek } from "@/lib/community";
 
 export async function GET(request: Request) {
@@ -9,14 +9,17 @@ export async function GET(request: Request) {
   if (!db) return NextResponse.json({ error: "Bảng xếp hạng chưa được cấu hình." }, { status: 503 });
   const period = new URL(request.url).searchParams.get("period");
   const start = period === "week" ? studyWeek(Date.now()).start : 0;
-  const [profile, ranking] = await Promise.all([
-    db.from("leaderboard_members").select("alias").eq("user_id", user.id).maybeSingle(),
-    db.rpc("community_ranking", { start_ms: start }),
-  ]);
-  if (profile.error || ranking.error) return NextResponse.json({ error: "Chưa tải được bảng xếp hạng." }, { status: 503 });
-  const rows = (ranking.data ?? []) as { user_id: string; alias: string; xp: number }[];
-  return NextResponse.json({ alias: profile.data?.alias ?? null,
-    rows: rows.map(({ user_id, alias, xp }, index) => ({ alias, xp, rank: index + 1, me: user_id === user.id })) });
+  try {
+    const [profile, rows] = await Promise.all([
+      db.from("leaderboard_members").select("alias").eq("user_id", user.id).maybeSingle(),
+      communityRanking(db, start),
+    ]);
+    if (profile.error) throw profile.error;
+    return NextResponse.json({ alias: profile.data?.alias ?? null,
+      rows: rows.map(({ user_id, alias, xp }, index) => ({ alias, xp, rank: index + 1, me: user_id === user.id })) });
+  } catch {
+    return NextResponse.json({ error: "Chưa tải được bảng xếp hạng." }, { status: 503 });
+  }
 }
 
 export async function POST(request: Request) {
@@ -35,6 +38,9 @@ export async function POST(request: Request) {
       !/^[\p{L}\p{N}\p{M} _.-]+$/u.test(alias)) {
     return NextResponse.json({ error: "Tên hiển thị cần 2–32 ký tự chữ hoặc số." }, { status: 400 });
   }
-  const { error } = await db.rpc("join_community", { owner: user.id, display_name: alias });
+  const joined = await db.rpc("join_community", { owner: user.id, display_name: alias });
+  const { error } = joined.error?.code === "PGRST202"
+    ? await db.from("leaderboard_members").upsert({ user_id: user.id, alias }, { onConflict: "user_id", defaultToNull: false })
+    : joined;
   return NextResponse.json(error ? { error: "Chưa lưu được lựa chọn tham gia." } : { ok: true }, { status: error ? 503 : 200 });
 }

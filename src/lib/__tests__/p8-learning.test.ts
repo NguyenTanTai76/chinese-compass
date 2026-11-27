@@ -1,6 +1,6 @@
 ﻿import assert from "node:assert/strict";
 import { readFileSync, statSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { runInNewContext } from "node:vm";
 import { READING_PASSAGES } from "../content/reading";
 import { DICTATION_ITEMS } from "../content/dictation";

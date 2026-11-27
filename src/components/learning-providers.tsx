@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { PwaRegister } from "@/components/pwa-register";
 import { OfflineIndicator } from "@/components/offline-indicator";
 import { ClientObservability } from "@/components/client-observability";
+import { ThemeProvider } from "next-themes";
 
 const vietnamese = Be_Vietnam_Pro({
   variable: "--font-be-vietnam", subsets: ["latin", "vietnamese"], weight: ["400", "500", "600", "700"],
@@ -14,6 +15,8 @@ const chinese = Noto_Sans_SC({
 
 export function LearningProviders({ children }: { children: React.ReactNode }) {
   return <div className={`${vietnamese.variable} ${chinese.variable} min-h-screen font-sans`}>
-    <AuthProvider>{children}<Toaster position="top-center" richColors /><OfflineIndicator /><PwaRegister /><ClientObservability /></AuthProvider>
+    <ThemeProvider attribute="class" defaultTheme="light" disableTransitionOnChange>
+      <AuthProvider>{children}<Toaster position="top-center" richColors /><OfflineIndicator /><PwaRegister /><ClientObservability /></AuthProvider>
+    </ThemeProvider>
   </div>;
 }

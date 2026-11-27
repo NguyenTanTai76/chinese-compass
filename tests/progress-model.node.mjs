@@ -1,18 +1,18 @@
 import assert from "node:assert/strict";
-import test from "node:test";
-import { buildStudyState, isProgressEvent } from "../src/lib/progress-model.ts";
+import { test } from "vitest";
+import { buildStudyState, isProgressEvent, learningDay } from "../src/lib/progress-model.ts";
 import { safeReturnPath } from "../src/lib/auth/redirect.ts";
 
 test("combines device activity, keeps exact same-day scores and preserves card deletion", () => {
   const card = { hanzi: "你好", pinyin: "nǐ hǎo", meaningVi: "Xin chào", hskLevel: 1 };
   const events = [
     { id: "a", at: Date.parse("2026-11-17T18:00:00Z"), kind: "save", card },
-    { id: "b", at: Date.parse("2026-11-18T16:50:00Z"), kind: "session", result: { type: "test", score: 11, total: 20 }, xp: 33 },
-    { id: "c", at: Date.parse("2026-11-18T17:02:00Z"), kind: "session", result: { type: "test", score: 16, total: 20, examId: "hsk1-mock-01", examKind: "hsk-mock" }, xp: 48 },
-    { id: "d", at: Date.parse("2026-11-18T17:03:00Z"), kind: "remove", hanzi: card.hanzi },
-    { id: "e", at: Date.parse("2026-11-18T17:04:00Z"), kind: "xp", xp: 2 },
+    { id: "b", at: Date.parse("2026-11-19T02:50:00+07:00"), kind: "session", result: { type: "test", score: 11, total: 20 }, xp: 33 },
+    { id: "c", at: Date.parse("2026-11-19T03:02:00+07:00"), kind: "session", result: { type: "test", score: 16, total: 20, examId: "hsk1-mock-01", examKind: "hsk-mock" }, xp: 48 },
+    { id: "d", at: Date.parse("2026-11-19T03:03:00+07:00"), kind: "remove", hanzi: card.hanzi },
+    { id: "e", at: Date.parse("2026-11-19T03:04:00+07:00"), kind: "xp", xp: 2 },
   ];
-  const state = buildStudyState(events.reverse(), Date.parse("2026-11-18T18:00:00Z"));
+  const state = buildStudyState(events.reverse(), Date.parse("2026-11-19T04:00:00+07:00"));
   assert.equal(state.xp, 83);
   assert.equal(state.todayXp, 50);
   assert.equal(state.streak, 2);
@@ -35,4 +35,9 @@ test("allows internal return paths and rejects redirects outside the app", () =>
   for (const value of ["//example.com", "/\\example.com", "https://example.com", "/auth/sign-in", "/sign-in"]) {
     assert.equal(safeReturnPath(value), "/dashboard");
   }
+});
+
+test("the learning day changes at 03:00 Vietnam time", () => {
+  assert.equal(learningDay(Date.parse("2026-11-23T02:59:59+07:00")), "2026-11-22");
+  assert.equal(learningDay(Date.parse("2026-11-23T03:00:00+07:00")), "2026-11-23");
 });

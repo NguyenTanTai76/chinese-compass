@@ -1,6 +1,6 @@
 ﻿import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { gunzipSync } from "node:zlib";
 import { exportAnkiText, parseAnkiText } from "../anki-text";
 import { recognizeCharacter, type Stroke } from "../handwriting";
@@ -21,7 +21,7 @@ test("finds a curriculum entry by either script, pinyin, Vietnamese or Han-Viet"
   }
   assert.equal(searchDictionary("龍舟", cedict, readings, [])[0].hanzi, "龙舟");
   assert.equal(hanVietFor("电脑", readings), "điện não");
-});
+}, 20_000);
 
 test("handwriting ranking is invariant to position and scale", () => {
   const models = JSON.parse(load("draw-3.json")) as Record<string, Stroke[]>;

@@ -80,7 +80,7 @@ export function AppNav() {
     <>
       <div className="flex items-center justify-between gap-2 border-b border-border bg-card px-4 py-3 md:hidden">
         <Link href="/today" className="flex items-center gap-2 text-base font-bold text-primary">
-          <span className="grid size-9 place-items-center rounded-xl bg-primary text-white"><Compass size={18} aria-hidden /></span> Chinese Compass
+          <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground"><Compass size={18} aria-hidden /></span> Chinese Compass
         </Link>
         <div className="flex items-center gap-1">
           <button
@@ -112,7 +112,7 @@ export function AppNav() {
               className={cn(
                 "rounded-lg px-3 py-2 text-sm",
                 pathname === item.href
-                  ? "bg-primary text-white"
+                  ? "bg-primary text-primary-foreground"
                   : "text-foreground hover:bg-primary/10",
               )}
             >
@@ -129,7 +129,7 @@ export function AppNav() {
 
       <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-border bg-card p-4 md:flex">
         <Link href="/today" className="mb-6 flex items-center gap-3 text-base font-bold text-primary">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary text-white"><Compass size={21} aria-hidden /></span> Chinese Compass
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground"><Compass size={21} aria-hidden /></span> Chinese Compass
         </Link>
 
         <button

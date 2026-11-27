@@ -1,5 +1,5 @@
 ﻿import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { anchorId, assessmentTimeline, dayDifference, gradePaper, passedGates, remaining, rubricKeys, speakingTarget } from "../assessment";
 import { anchorPaper, legacyPapers, modernPapers, tocflPaper } from "../content/assessment";
 import type { SessionResult } from "../progress-model";
