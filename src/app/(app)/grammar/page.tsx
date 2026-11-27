@@ -1,7 +1,8 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { ReferenceVideos } from "@/components/resources/resource-tools";
+import { useCallback, useRef, useState } from "react";
 import {
   ArrowRight,
   BookOpen,
@@ -15,6 +16,7 @@ import {
 import { toast } from "sonner";
 
 import { LessonContent } from "@/components/lesson-content";
+import { GrammarWiki } from "@/components/grammar/grammar-wiki";
 import { Button } from "@/components/ui/button";
 import { GRAMMAR_QUESTIONS, type GrammarQuestion } from "@/lib/content/grammar-questions";
 import { GRAMMAR_LESSONS } from "@/lib/content/grammar-lessons";
@@ -39,15 +41,17 @@ function shuffle<T>(items: T[]): T[] {
 }
 
 export default function GrammarPage() {
-  const [tab, setTab] = useState<"lessons" | "quiz">("lessons");
-  const [openLesson, setOpenLesson] = useState<string | null>(GRAMMAR_LESSONS[0]?.title ?? null);
-
   const lesson = useSearchParams().get("lesson");
-  useEffect(() => {
-    const index = GRAMMAR_LESSONS.findIndex(item => item.id === lesson);
-    if (index >= 0) setOpenLesson(GRAMMAR_LESSONS[index].title);
-  }, [lesson]);
-  const [level, setLevel] = useState<"all" | 1 | 2>("all");
+  return <GrammarLibrary key={lesson ?? ""} lesson={lesson} />;
+}
+
+function GrammarLibrary({ lesson }: { lesson: string | null }) {
+  const [tab, setTab] = useState<"wiki" | "lessons" | "quiz">(lesson ? "lessons" : "wiki");
+  const [openLesson, setOpenLesson] = useState<string | null>(() =>
+    GRAMMAR_LESSONS.find(item => item.id === lesson)?.title ?? GRAMMAR_LESSONS[0]?.title ?? null);
+  const [lessonLevel, setLessonLevel] = useState(0);
+  const [lessonQuery, setLessonQuery] = useState("");
+  const [level, setLevel] = useState<"all" | number>("all");
   const [questions, setQuestions] = useState<GrammarQuestion[]>([]);
   const [index, setIndex] = useState(0);
   const [choice, setChoice] = useState<number | null>(null);
@@ -55,31 +59,30 @@ export default function GrammarPage() {
   const [finished, setFinished] = useState(false);
   const [ai, setAi] = useState<AiExplain | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
+  const explanationRequest = useRef(0);
 
   const question = questions[index];
 
   const start = useCallback(
-    (nextLevel: "all" | 1 | 2 = level) => {
+    (nextLevel: "all" | number = level) => {
       const pool =
         nextLevel === "all"
           ? GRAMMAR_QUESTIONS
           : GRAMMAR_QUESTIONS.filter((item) => item.level === nextLevel);
-      setQuestions(shuffle(pool).slice(0, 10));
+      const unique = new Map(pool.map(item => [item.sentence.normalize("NFKC").replace(/\s/g, ""), item]));
+      setQuestions(shuffle([...unique.values()]).slice(0, 10));
       setIndex(0);
       setChoice(null);
       setScore(0);
       setFinished(false);
+      explanationRequest.current++;
       setAi(null);
+      setAiLoading(false);
       setLevel(nextLevel);
       setTab("quiz");
     },
     [level],
   );
-
-  useEffect(() => {
-    setAi(null);
-    setChoice(null);
-  }, [index]);
 
   const answer = useCallback(
     (optionIndex: number) => {
@@ -95,6 +98,8 @@ export default function GrammarPage() {
 
   const next = useCallback(() => {
     if (!question) return;
+    explanationRequest.current++;
+    setAiLoading(false);
     if (index + 1 >= questions.length) {
       setFinished(true);
       logSession(
@@ -103,11 +108,14 @@ export default function GrammarPage() {
       );
       return;
     }
+    setChoice(null);
+    setAi(null);
     setIndex((prev) => prev + 1);
   }, [index, question, questions.length, score]);
 
   const askAi = useCallback(async () => {
     if (!question || choice === null) return;
+    const requestId = ++explanationRequest.current;
     setAiLoading(true);
     try {
       const res = await fetch("/api/explain", {
@@ -122,15 +130,16 @@ export default function GrammarPage() {
         }),
       });
       const data = (await res.json()) as AiExplain & { error?: string };
+      if (requestId !== explanationRequest.current) return;
       if (!res.ok) {
         toast.error(data.error ?? "AI đang bận, thử lại sau");
         return;
       }
       setAi(data);
     } catch {
-      toast.error("Mất kết nối, thử lại nhé");
+      if (requestId === explanationRequest.current) toast.error("Mất kết nối, thử lại nhé");
     } finally {
-      setAiLoading(false);
+      if (requestId === explanationRequest.current) setAiLoading(false);
     }
   }, [choice, question]);
 
@@ -139,12 +148,14 @@ export default function GrammarPage() {
       <header className="space-y-1">
         <h1 className="text-2xl font-bold text-primary">Ngữ pháp</h1>
         <p className="text-sm text-muted-foreground">
-          7 bài nhập môn và bộ câu hỏi trắc nghiệm 是 · 有 · 了 · 的. Sai đâu, AI
-          giải thích ngay đó.
+          Ôn cấu trúc bằng thẻ tiếng Việt, nghe ví dụ và luyện theo cấp HSK.
         </p>
       </header>
 
       <div className="flex flex-wrap items-center gap-2">
+        <Button variant={tab === "wiki" ? "primary" : "outline"} size="sm" onClick={() => setTab("wiki")}>
+          Thẻ ngữ pháp
+        </Button>
         <Button
           variant={tab === "lessons" ? "primary" : "outline"}
           size="sm"
@@ -164,29 +175,33 @@ export default function GrammarPage() {
         </Button>
 
         {tab === "quiz" && (
-          <div className="ml-auto flex items-center gap-1 text-xs">
-            {(["all", 1, 2] as const).map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => start(item)}
-                className={cn(
-                  "rounded-full border px-3 py-1",
-                  level === item
-                    ? "border-primary bg-primary text-white"
-                    : "border-border text-muted-foreground hover:border-primary/40",
-                )}
-              >
-                {item === "all" ? "Tất cả" : `HSK ${item}`}
-              </button>
-            ))}
-          </div>
+          <label className="text-sm">Cấp HSK{" "}
+            <select className="rounded border bg-card p-1" value={level}
+              onChange={event => start(event.target.value === "all" ? "all" : Number(event.target.value))}>
+              <option value="all">Tất cả</option>
+              {[...new Set(GRAMMAR_QUESTIONS.map(item => item.level))].sort((a, b) => a - b)
+                .map(item => <option key={item} value={item}>HSK {item}</option>)}
+            </select>
+          </label>
         )}
       </div>
 
+      {tab === "wiki" && <GrammarWiki />}
+
       {tab === "lessons" && (
         <div className="space-y-3">
-          {GRAMMAR_LESSONS.map((lesson) => {
+          <div className="flex flex-wrap items-center gap-3 text-sm">
+            <label>Cấp HSK{" "}<select className="rounded border bg-card p-2" value={lessonLevel}
+              onChange={event => setLessonLevel(Number(event.target.value))}>
+              <option value={0}>Tất cả</option>
+              {[...new Set(GRAMMAR_LESSONS.map(item => item.level))].sort((a, b) => a - b)
+                .map(item => <option key={item} value={item}>HSK {item}</option>)}
+            </select></label>
+            <label>Tìm bài{" "}<input className="rounded border bg-card p-2" value={lessonQuery}
+              onChange={event => setLessonQuery(event.target.value)} /></label>
+          </div>
+          {GRAMMAR_LESSONS.filter(item => (!lessonLevel || item.level === lessonLevel) &&
+            `${item.title} ${item.description}`.toLowerCase().includes(lessonQuery.trim().toLowerCase())).map((lesson) => {
             const open = openLesson === lesson.title;
             return (
               <section
@@ -216,6 +231,7 @@ export default function GrammarPage() {
                 {open && (
                   <div className="border-t border-border bg-muted/20 px-4 py-4">
                     <LessonContent content={lesson.content} />
+                    <ReferenceVideos target={{ target_type: "grammar", target_key: lesson.id }} />
                   </div>
                 )}
               </section>

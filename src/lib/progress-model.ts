@@ -26,7 +26,18 @@ export type SessionResult = SessionInput & {
 
 export const reviewGrades = ["again", "hard", "good", "easy"] as const;
 export type ReviewGrade = typeof reviewGrades[number];
-export type ReviewSchedule = { dueAt: number; lastReviewed: number; interval: number; repetitions: number; ease: number };
+
+export interface FSRSReviewState {
+  due: string;
+  stability: number;
+  difficulty: number;
+  elapsedDays: number;
+  scheduledDays: number;
+  reps: number;
+  lapses: number;
+  state: "new" | "learning" | "review" | "relearning";
+  lastReview: string | null;
+}
 
 export type StudyState = {
   xp: number;
@@ -36,8 +47,35 @@ export type StudyState = {
   todayDate: string;
   cards: Flashcard[];
   results: SessionResult[];
-  reviews: Record<string, ReviewSchedule>;
+  reviews: Record<string, FSRSReviewState>;
 };
+
+export type TimeRange = "7d" | "30d" | "90d" | "180d" | "365d" | "all";
+
+export interface StreakInfo {
+  current: number;
+  longest: number;
+  lastStudyDate: string;
+  activeDays: string[];
+}
+
+export interface XPStats {
+  total: number;
+  byDay: Record<string, number>;
+  bySkill: Record<string, number>;
+  averagePerDay: number;
+  sessionsCount: number;
+}
+
+export interface ProgressOverview {
+  range: TimeRange;
+  xpStats: XPStats;
+  streakInfo: StreakInfo;
+  cardsLearned: number;
+  cardsReviewed: number;
+  reviewsCount: number;
+  averageAccuracy: number;
+}
 
 export type ProgressEvent = { id: string; at: number } & (
   | { kind: "xp"; xp: number }
@@ -47,18 +85,40 @@ export type ProgressEvent = { id: string; at: number } & (
   | { kind: "review"; hanzi: string; grade: ReviewGrade }
 );
 
+import { reviewCard, createFSRSCard, getDefaultFSRSCard, cardToFSRSState } from "@/lib/fsrs";
+
 const studyDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Ho_Chi_Minh" });
 const day = 86_400_000;
 
-export function scheduleReview(previous: ReviewSchedule | undefined, grade: ReviewGrade, at: number): ReviewSchedule {
-  const quality = { again: 1, hard: 3, good: 4, easy: 5 }[grade];
-  const penalty = 5 - quality;
-  const currentEase = previous?.ease ?? 2.5;
-  const ease = Math.max(1.3, Math.round((currentEase + 0.1 - penalty * (0.08 + penalty * 0.02)) * 100) / 100);
-  const repetitions = quality < 3 ? 0 : (previous?.repetitions ?? 0) + 1;
-  const interval = repetitions === 0 ? 0 : repetitions === 1 ? 1 : repetitions === 2 ? 6
-    : Math.min(3650, Math.max(1, Math.round((previous?.interval ?? 1) * ease)));
-  return { ease, repetitions, interval, dueAt: at + (interval ? interval * day : 10 * 60_000), lastReviewed: at };
+function fsrsToReviewState(card: ReturnType<typeof cardToFSRSState>): FSRSReviewState {
+  return {
+    due: card.due.toISOString(),
+    stability: card.stability,
+    difficulty: card.difficulty,
+    elapsedDays: card.elapsedDays,
+    scheduledDays: card.scheduledDays,
+    reps: card.reps,
+    lapses: card.lapses,
+    state: card.state,
+    lastReview: card.lastReview?.toISOString() ?? null,
+  };
+}
+
+export function scheduleReview(previous: FSRSReviewState | undefined, grade: ReviewGrade, at: number): FSRSReviewState {
+  const card = previous ? createFSRSCard({
+    due: new Date(previous.due),
+    stability: previous.stability,
+    difficulty: previous.difficulty,
+    elapsedDays: previous.elapsedDays,
+    scheduledDays: previous.scheduledDays,
+    reps: previous.reps,
+    lapses: previous.lapses,
+    state: previous.state,
+    lastReview: previous.lastReview ? new Date(previous.lastReview) : undefined,
+  }) : getDefaultFSRSCard();
+
+  const { card: updatedCard } = reviewCard(card, grade, new Date(at));
+  return fsrsToReviewState(cardToFSRSState(updatedCard));
 }
 
 export function buildStudyState(events: ProgressEvent[], now = Date.now()): StudyState {
@@ -68,7 +128,7 @@ export function buildStudyState(events: ProgressEvent[], now = Date.now()): Stud
   const activeDays = new Set<string>();
   let xp = 0;
   let todayXp = 0;
-  const reviews = new Map<string, ReviewSchedule>();
+  const reviews = new Map<string, FSRSReviewState>();
   const seen = new Set<string>();
 
   const ordered = [...events].sort((a, b) => a.at - b.at || a.id.localeCompare(b.id));
@@ -110,6 +170,144 @@ export function buildStudyState(events: ProgressEvent[], now = Date.now()): Stud
     results: results.reverse().slice(0, 60),
     reviews: Object.fromEntries(reviews),
   };
+}
+
+function getRangeStart(range: TimeRange, now = Date.now()): number {
+  const days = range === "7d" ? 7 : range === "30d" ? 30 : range === "90d" ? 90 : range === "180d" ? 180 : range === "365d" ? 365 : 36500;
+  return now - days * day;
+}
+
+function formatDateForKey(ts: number): string {
+  return studyDate.format(ts);
+}
+
+export function calculateStreakInfo(events: ProgressEvent[], now = Date.now()): StreakInfo {
+  const activeDays = new Set<string>();
+  for (const event of events) {
+    const date = formatDateForKey(event.at);
+    if (event.kind === "session" || event.kind === "review" || (event.kind === "xp" && event.xp > 0)) {
+      activeDays.add(date);
+    }
+  }
+  
+  const sortedDays = [...activeDays].sort();
+  const lastStudyDate = sortedDays.at(-1) ?? "";
+  
+  let currentStreak = 0;
+  let longestStreak = 0;
+  let tempStreak = 0;
+  let prevDate: number | null = null;
+  
+  for (const dateStr of sortedDays) {
+    const date = Date.parse(dateStr);
+    if (prevDate !== null) {
+      const diffDays = Math.round((date - prevDate) / day);
+      if (diffDays === 1) {
+        tempStreak++;
+      } else {
+        longestStreak = Math.max(longestStreak, tempStreak);
+        tempStreak = 1;
+      }
+    } else {
+      tempStreak = 1;
+    }
+    prevDate = date;
+  }
+  longestStreak = Math.max(longestStreak, tempStreak);
+  
+  if (lastStudyDate) {
+    const today = formatDateForKey(now);
+    const last = Date.parse(lastStudyDate);
+    const todayDate = Date.parse(today);
+    const diffDays = Math.round((todayDate - last) / day);
+    currentStreak = diffDays <= 1 ? tempStreak : 0;
+  }
+  
+  return {
+    current: currentStreak,
+    longest: longestStreak,
+    lastStudyDate,
+    activeDays: sortedDays,
+  };
+}
+
+export function calculateXPStats(events: ProgressEvent[], range: TimeRange, now = Date.now()): XPStats {
+  const rangeStart = getRangeStart(range, now);
+  const byDay: Record<string, number> = {};
+  const bySkill: Record<string, number> = {};
+  let total = 0;
+  let sessionsCount = 0;
+  
+  for (const event of events) {
+    if (event.at < rangeStart) continue;
+    
+    const date = formatDateForKey(event.at);
+    let xpEarned = 0;
+    
+    if (event.kind === "xp") {
+      xpEarned = event.xp;
+    } else if (event.kind === "session") {
+      xpEarned = event.xp;
+      sessionsCount++;
+      const skill = event.result.type;
+      bySkill[skill] = (bySkill[skill] || 0) + event.xp;
+    } else if (event.kind === "review") {
+      xpEarned = event.grade === "again" ? 1 : 2;
+      bySkill["review"] = (bySkill["review"] || 0) + xpEarned;
+    }
+    
+    if (xpEarned > 0) {
+      byDay[date] = (byDay[date] || 0) + xpEarned;
+      total += xpEarned;
+    }
+  }
+  
+  const activeDaysCount = Object.keys(byDay).length;
+  const averagePerDay = activeDaysCount > 0 ? Math.round(total / activeDaysCount) : 0;
+  
+  return { total, byDay, bySkill, averagePerDay, sessionsCount };
+}
+
+export function calculateProgressOverview(events: ProgressEvent[], range: TimeRange, now = Date.now()): ProgressOverview {
+  const rangeStart = getRangeStart(range, now);
+  const streakInfo = calculateStreakInfo(events, now);
+  const xpStats = calculateXPStats(events, range, now);
+  
+  let cardsLearned = 0;
+  let cardsReviewed = 0;
+  let reviewsCount = 0;
+  let totalScore = 0;
+  let totalQuestions = 0;
+  
+  for (const event of events) {
+    if (event.at < rangeStart) continue;
+    
+    if (event.kind === "save") {
+      cardsLearned++;
+    } else if (event.kind === "review") {
+      cardsReviewed++;
+      reviewsCount++;
+    } else if (event.kind === "session") {
+      totalScore += event.result.score;
+      totalQuestions += event.result.total;
+    }
+  }
+  
+  const averageAccuracy = totalQuestions > 0 ? Math.round((totalScore / totalQuestions) * 100) : 0;
+  
+  return {
+    range,
+    xpStats,
+    streakInfo,
+    cardsLearned,
+    cardsReviewed,
+    reviewsCount,
+    averageAccuracy,
+  };
+}
+
+export function getProgressOverviewForRanges(events: ProgressEvent[], ranges: TimeRange[], now = Date.now()): ProgressOverview[] {
+  return ranges.map(range => calculateProgressOverview(events, range, now));
 }
 
 function record(value: unknown): value is Record<string, unknown> {

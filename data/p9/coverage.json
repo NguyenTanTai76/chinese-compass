@@ -1,0 +1,3044 @@
+{
+  "content_version": "gf0025-2021-p9-v1",
+  "source": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/202111/t20211118_580755.html",
+  "expected": [
+    {
+      "level": 1,
+      "band": "Band 1 (Elementary)",
+      "stage": "Elementary (阶段一)",
+      "syllables": 269,
+      "characters": 300,
+      "vocabulary": 500,
+      "grammar": 48,
+      "verification_status": "verified",
+      "source_notes": "Multiple sources confirm (HSK 2.0 Level 1 = 150 words; HSK 3.0 Level 1 = 500 cumulative)"
+    },
+    {
+      "level": 2,
+      "band": "Band 1 (Elementary)",
+      "stage": "Elementary (阶段一)",
+      "syllables": 468,
+      "characters": 600,
+      "vocabulary": 1272,
+      "grammar": 129,
+      "verification_status": "verified",
+      "source_notes": "Cumulative from Level 1. Matches HSK 3.0 Band 1 upper range."
+    },
+    {
+      "level": 3,
+      "band": "Band 2 (Intermediate)",
+      "stage": "Elementary (阶段一)",
+      "syllables": 608,
+      "characters": 900,
+      "vocabulary": 2245,
+      "grammar": 210,
+      "verification_status": "verified",
+      "source_notes": "Milestone 'Elementary' (初级) complete. Matches HSK 2.0 Level 3 = 600 words; HSK 3.0 = 2245 cumulative."
+    },
+    {
+      "level": 4,
+      "band": "Band 2 (Intermediate)",
+      "stage": "Intermediate (阶段二)",
+      "syllables": 724,
+      "characters": 1200,
+      "vocabulary": 3245,
+      "grammar": 286,
+      "verification_status": "verified",
+      "source_notes": "Cumulative. HSK 2.0 Level 4 = 1200 words."
+    },
+    {
+      "level": 5,
+      "band": "Band 3 (Advanced)",
+      "stage": "Intermediate (阶段二)",
+      "syllables": 822,
+      "characters": 1500,
+      "vocabulary": 4316,
+      "grammar": 357,
+      "verification_status": "verified",
+      "source_notes": "Cumulative. HSK 2.0 Level 5 = 2500 words."
+    },
+    {
+      "level": 6,
+      "band": "Band 3 (Advanced)",
+      "stage": "Intermediate (阶段二)",
+      "syllables": 908,
+      "characters": 1800,
+      "vocabulary": 5456,
+      "grammar": 423,
+      "verification_status": "needs_verification",
+      "source_notes": "One source lists 424 grammar points. Need official confirmation. HSK 2.0 Level 6 = 5000 words."
+    },
+    {
+      "level": "7-9",
+      "band": "Band 4-5 (Advanced+)",
+      "stage": "Advanced (阶段三)",
+      "syllables": 1110,
+      "characters": 3000,
+      "vocabulary": 11092,
+      "grammar": 572,
+      "verification_status": "needs_verification",
+      "source_notes": "HSK 7-9 tested as single paper. Syllable count varies 1100-1110 across sources. Grammar 572 from one source; needs official verification. Includes speaking component."
+    }
+  ],
+  "metrics": [
+    {
+      "level": 1,
+      "entries": 500,
+      "chars": 300,
+      "covered": 318,
+      "coveredChars": 294,
+      "unparsed": 0,
+      "levelErrors": [
+        "吧",
+        "白天",
+        "半",
+        "半年",
+        "包子",
+        "杯",
+        "杯子",
+        "北边",
+        "北京",
+        "不大",
+        "不对",
+        "唱",
+        "车",
+        "车票",
+        "车上",
+        "吃饭",
+        "大学生",
+        "到",
+        "的",
+        "地上",
+        "第(第二)",
+        "电脑",
+        "电视",
+        "电视机",
+        "电影"
+      ],
+      "totalTokens": 993,
+      "outsideTokens": 95,
+      "outsideRate": 0.09566968781470292,
+      "checks": 294,
+      "auditable": 261,
+      "pinyinFlags": 5,
+      "duplicateIds": 0,
+      "content": {
+        "reading": {
+          "count": 16,
+          "audio": 16
+        },
+        "dictation": {
+          "count": 26,
+          "audio": 26
+        },
+        "grammar": {
+          "count": 200,
+          "audio": 0
+        },
+        "writing": {
+          "count": 12,
+          "audio": 0
+        },
+        "mock": {
+          "count": 40,
+          "audio": 0
+        }
+      }
+    },
+    {
+      "level": 2,
+      "entries": 772,
+      "chars": 300,
+      "covered": 656,
+      "coveredChars": 297,
+      "unparsed": 3,
+      "levelErrors": [
+        "班长",
+        "比如说",
+        "边",
+        "不太",
+        "不要",
+        "不少",
+        "不一定",
+        "不一会儿",
+        "称1(动)",
+        "春节",
+        "大部分",
+        "大多数",
+        "大海",
+        "大家",
+        "大门",
+        "大声",
+        "带来",
+        "蛋",
+        "得出",
+        "对(介、动)",
+        "多久",
+        "多云",
+        "放下",
+        "分钟",
+        "公共汽车"
+      ],
+      "totalTokens": 1644,
+      "outsideTokens": 156,
+      "outsideRate": 0.0948905109489051,
+      "checks": 266,
+      "auditable": 255,
+      "pinyinFlags": 2,
+      "duplicateIds": 0,
+      "content": {
+        "reading": {
+          "count": 18,
+          "audio": 18
+        },
+        "dictation": {
+          "count": 14,
+          "audio": 14
+        },
+        "grammar": {
+          "count": 203,
+          "audio": 0
+        },
+        "writing": {
+          "count": 1,
+          "audio": 0
+        },
+        "mock": {
+          "count": 30,
+          "audio": 0
+        }
+      }
+    },
+    {
+      "level": 3,
+      "entries": 973,
+      "chars": 300,
+      "covered": 915,
+      "coveredChars": 300,
+      "unparsed": 1,
+      "levelErrors": [
+        "白菜",
+        "板",
+        "变为",
+        "播出",
+        "部长",
+        "长城",
+        "衬衣",
+        "传来",
+        "大使馆",
+        "代表团",
+        "电子邮件",
+        "放到",
+        "分组",
+        "赶到",
+        "干吗",
+        "高速公路",
+        "歌迷",
+        "共有",
+        "国内",
+        "哈哈",
+        "红酒",
+        "划船",
+        "...极了",
+        "建成",
+        "交费"
+      ],
+      "totalTokens": 2563,
+      "outsideTokens": 161,
+      "outsideRate": 0.06281701131486539,
+      "checks": 348,
+      "auditable": 339,
+      "pinyinFlags": 4,
+      "duplicateIds": 19,
+      "content": {
+        "reading": {
+          "count": 26,
+          "audio": 26
+        },
+        "dictation": {
+          "count": 18,
+          "audio": 18
+        },
+        "grammar": {
+          "count": 273,
+          "audio": 0
+        },
+        "writing": {
+          "count": 1,
+          "audio": 0
+        },
+        "mock": {
+          "count": 30,
+          "audio": 0
+        }
+      }
+    },
+    {
+      "level": 4,
+      "entries": 1000,
+      "chars": 300,
+      "covered": 906,
+      "coveredChars": 300,
+      "unparsed": 1,
+      "levelErrors": [
+        "矮小",
+        "爱国",
+        "巴士",
+        "宝宝",
+        "冰雪",
+        "不在乎",
+        "抄写",
+        "充电器",
+        "抽烟",
+        "穿上",
+        "窗子",
+        "春季",
+        "纯净水",
+        "大哥",
+        "大规模",
+        "大姐",
+        "大楼",
+        "袋",
+        "登山",
+        "电灯",
+        "冬季",
+        "动画片",
+        "度过",
+        "多次",
+        "多年"
+      ],
+      "totalTokens": 2713,
+      "outsideTokens": 302,
+      "outsideRate": 0.11131588647253962,
+      "checks": 278,
+      "auditable": 269,
+      "pinyinFlags": 5,
+      "duplicateIds": 0,
+      "content": {
+        "reading": {
+          "count": 31,
+          "audio": 31
+        },
+        "dictation": {
+          "count": 16,
+          "audio": 16
+        },
+        "grammar": {
+          "count": 200,
+          "audio": 0
+        },
+        "writing": {
+          "count": 1,
+          "audio": 0
+        },
+        "mock": {
+          "count": 30,
+          "audio": 0
+        }
+      }
+    },
+    {
+      "level": 5,
+      "entries": 1071,
+      "chars": 300,
+      "covered": 966,
+      "coveredChars": 300,
+      "unparsed": 1,
+      "levelErrors": [
+        "岸上",
+        "辈",
+        "闭幕",
+        "便条",
+        "博客",
+        "不易",
+        "不能不",
+        "不停",
+        "餐馆",
+        "厂长",
+        "称2(动)",
+        "城里",
+        "乘车",
+        "池子",
+        "出汗",
+        "处在",
+        "大奖赛",
+        "带有",
+        "胆",
+        "递给",
+        "豆制品",
+        "高跟鞋",
+        "搞好",
+        "个儿",
+        "盒"
+      ],
+      "totalTokens": 1194,
+      "outsideTokens": 121,
+      "outsideRate": 0.10134003350083752,
+      "checks": 69,
+      "auditable": 68,
+      "pinyinFlags": 2,
+      "duplicateIds": 19,
+      "content": {
+        "reading": {
+          "count": 16,
+          "audio": 16
+        },
+        "dictation": {
+          "count": 16,
+          "audio": 16
+        },
+        "grammar": {
+          "count": 36,
+          "audio": 0
+        },
+        "writing": {
+          "count": 1,
+          "audio": 0
+        },
+        "mock": {
+          "count": 0,
+          "audio": 0
+        }
+      }
+    },
+    {
+      "level": 6,
+      "entries": 1140,
+      "chars": 300,
+      "covered": 955,
+      "coveredChars": 300,
+      "unparsed": 0,
+      "levelErrors": [
+        "挨着",
+        "挨打",
+        "半决赛",
+        "暴风雨",
+        "背着",
+        "本期",
+        "便是",
+        "表面上",
+        "不再",
+        "补考",
+        "不仅仅",
+        "不通",
+        "不怎么",
+        "不怎么样",
+        "不值",
+        "布满",
+        "餐",
+        "残疾人",
+        "查出",
+        "长假",
+        "长跑",
+        "车号",
+        "车牌",
+        "车展",
+        "城乡"
+      ],
+      "totalTokens": 979,
+      "outsideTokens": 82,
+      "outsideRate": 0.08375893769152196,
+      "checks": 56,
+      "auditable": 55,
+      "pinyinFlags": 1,
+      "duplicateIds": 0,
+      "content": {
+        "reading": {
+          "count": 14,
+          "audio": 14
+        },
+        "dictation": {
+          "count": 16,
+          "audio": 16
+        },
+        "grammar": {
+          "count": 25,
+          "audio": 0
+        },
+        "writing": {
+          "count": 1,
+          "audio": 0
+        },
+        "mock": {
+          "count": 0,
+          "audio": 0
+        }
+      }
+    },
+    {
+      "level": 7,
+      "entries": 5636,
+      "chars": 1200,
+      "covered": 4989,
+      "coveredChars": 1145,
+      "unparsed": 0,
+      "levelErrors": [
+        "阿拉伯语",
+        "爱理不理",
+        "爱面子",
+        "按键",
+        "按理说",
+        "暗杀",
+        "奥运会",
+        "办不到",
+        "半场",
+        "半路",
+        "半真半假",
+        "报亭",
+        "爆冷门",
+        "备受",
+        "被捕",
+        "比不上",
+        "比起",
+        "便道",
+        "别提了",
+        "滨海",
+        "冰山",
+        "病床",
+        "拨通",
+        "不利于",
+        "不用说"
+      ],
+      "totalTokens": 1962,
+      "outsideTokens": 27,
+      "outsideRate": 0.013761467889908258,
+      "checks": 134,
+      "auditable": 133,
+      "pinyinFlags": 10,
+      "duplicateIds": 0,
+      "content": {
+        "reading": {
+          "count": 26,
+          "audio": 26
+        },
+        "dictation": {
+          "count": 45,
+          "audio": 45
+        },
+        "grammar": {
+          "count": 62,
+          "audio": 0
+        },
+        "writing": {
+          "count": 1,
+          "audio": 0
+        },
+        "mock": {
+          "count": 0,
+          "audio": 0
+        }
+      }
+    }
+  ],
+  "sample": [
+    {
+      "id": "p9-hsk1-family",
+      "kind": "reading",
+      "level": 1,
+      "title": "Gia đình tôi",
+      "lines": [
+        "我家有三口人。",
+        "我爸爸是老师。",
+        "我妈妈喜欢喝茶。"
+      ],
+      "audio": true,
+      "clip": "/p8/reading-p9-hsk1-family-0.mp3",
+      "total": 15,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "2b0750d2d01bb82236e1"
+    },
+    {
+      "id": "g477",
+      "kind": "grammar",
+      "level": 1,
+      "title": "很",
+      "lines": [
+        "很 xinh đẹp."
+      ],
+      "total": 1,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "00655d3b14ecf1b56ad7"
+    },
+    {
+      "id": "g483",
+      "kind": "grammar",
+      "level": 1,
+      "title": "吗",
+      "lines": [
+        "吗 khỏe không?"
+      ],
+      "total": 1,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "00ad2beec3d90c8930ac"
+    },
+    {
+      "id": "g378",
+      "kind": "grammar",
+      "level": 1,
+      "title": "了",
+      "lines": [
+        "我了书。"
+      ],
+      "total": 3,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "011bc027560833882857"
+    },
+    {
+      "id": "g375",
+      "kind": "grammar",
+      "level": 1,
+      "title": "是",
+      "lines": [
+        "她是老师。"
+      ],
+      "total": 3,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "02983c4bfc8394da81b8"
+    },
+    {
+      "id": "buying-a-shirt",
+      "kind": "reading",
+      "level": 1,
+      "title": "Tôi mua áo",
+      "lines": [
+        "我去商场买衣服。",
+        "这件衣服很漂亮。",
+        "多少钱？",
+        "一百元。"
+      ],
+      "audio": true,
+      "clip": "/p8/reading-buying-a-shirt-0.mp3",
+      "total": 15,
+      "outside": 2,
+      "rate": 0.13333333333333333,
+      "terms": [
+        {
+          "word": "件",
+          "level": 2,
+          "count": 1
+        },
+        {
+          "word": "漂亮",
+          "level": 2,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "037ca2488577031797c1"
+    },
+    {
+      "id": "hsk1-greeting",
+      "kind": "writing",
+      "level": 1,
+      "title": "Greeting someone",
+      "lines": [
+        "Write 2–3 simple sentences to introduce yourself. Say your name, where you are from, and one thing you like."
+      ],
+      "auditExempt": true,
+      "total": 0,
+      "outside": 0,
+      "rate": null,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "069dd2b9f8ecfb2a28eb"
+    },
+    {
+      "id": "g419",
+      "kind": "grammar",
+      "level": 1,
+      "title": "还有",
+      "lines": [
+        "我还有一本书。"
+      ],
+      "total": 5,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "086bd7d241b22982db2a"
+    },
+    {
+      "id": "g367",
+      "kind": "grammar",
+      "level": 1,
+      "title": "数字",
+      "lines": [
+        "一加二等于三。"
+      ],
+      "total": 5,
+      "outside": 2,
+      "rate": 0.4,
+      "terms": [
+        {
+          "word": "加",
+          "level": 2,
+          "count": 1
+        },
+        {
+          "word": "等于",
+          "level": 2,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "091efc21dcdfc8603c6b"
+    },
+    {
+      "id": "hsk1-l07",
+      "kind": "mock",
+      "level": 1,
+      "title": "Nghe: \"你在哪里？\" (nǐ zài nǎ lǐ). Hỏi gì?",
+      "lines": [
+        "你在哪里？"
+      ],
+      "total": 3,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "09466e3dc63770735bd8"
+    },
+    {
+      "id": "g56",
+      "kind": "grammar",
+      "level": 1,
+      "title": "数字",
+      "lines": [
+        "今天是十。"
+      ],
+      "total": 3,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "09f975cfa470e5e7fcdd"
+    },
+    {
+      "id": "g71",
+      "kind": "grammar",
+      "level": 1,
+      "title": "疑问句",
+      "lines": [
+        "谁是老师。"
+      ],
+      "total": 3,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0b3087135dd44028fb25"
+    },
+    {
+      "id": "g67",
+      "kind": "grammar",
+      "level": 1,
+      "title": "的",
+      "lines": [
+        "这书很有趣。"
+      ],
+      "total": 4,
+      "outside": 1,
+      "rate": 0.25,
+      "terms": [
+        {
+          "word": "有趣",
+          "level": 4,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0b5ee8f30ed3cc48c844"
+    },
+    {
+      "id": "hsk1-r14",
+      "kind": "mock",
+      "level": 1,
+      "title": "Đoạn ngắn: 我去超市买东西。苹果很甜。Người nói đi đâu mua gì?",
+      "lines": [
+        ""
+      ],
+      "total": 0,
+      "outside": 0,
+      "rate": null,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0cd05f763002e2e22882"
+    },
+    {
+      "id": "g78",
+      "kind": "grammar",
+      "level": 1,
+      "title": "肯定",
+      "lines": [
+        "这是我的书。"
+      ],
+      "total": 5,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0dd60497e446ded7decc"
+    },
+    {
+      "id": "g429",
+      "kind": "grammar",
+      "level": 1,
+      "title": "呢",
+      "lines": [
+        "我很好，你呢。"
+      ],
+      "total": 5,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0ebd7baab59f593ec0fd"
+    },
+    {
+      "id": "g11",
+      "kind": "grammar",
+      "level": 1,
+      "title": "的",
+      "lines": [
+        "这是我的书。"
+      ],
+      "total": 5,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0f00708f442fe8413d69"
+    },
+    {
+      "id": "hsk1-r04",
+      "kind": "mock",
+      "level": 1,
+      "title": "Chọn nghĩa đúng cho câu: 谢谢。",
+      "lines": [
+        "谢谢。"
+      ],
+      "total": 1,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0f09d825eae74c1260ee"
+    },
+    {
+      "id": "g376",
+      "kind": "grammar",
+      "level": 1,
+      "title": "有",
+      "lines": [
+        "我有哥哥。"
+      ],
+      "total": 3,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0f38e8ad6e00071e899b"
+    },
+    {
+      "id": "hsk1-r05",
+      "kind": "mock",
+      "level": 1,
+      "title": "Chọn nghĩa đúng cho câu: 再见。",
+      "lines": [
+        "再见。"
+      ],
+      "total": 1,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0ffa13d7e3a329d7ac19"
+    },
+    {
+      "id": "g439",
+      "kind": "grammar",
+      "level": 1,
+      "title": "时间",
+      "lines": [
+        "一 là thứ mấy?"
+      ],
+      "total": 1,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "1353e01de35d77841229"
+    },
+    {
+      "id": "d38",
+      "kind": "dictation",
+      "level": 1,
+      "title": "Tôi yêu bạn",
+      "lines": [
+        "我爱你"
+      ],
+      "audio": true,
+      "clip": "/p8/dictation-d38.mp3",
+      "pinyin": "wǒ ài nǐ",
+      "total": 3,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "1389b8d85b08714e5ebf"
+    },
+    {
+      "id": "g411",
+      "kind": "grammar",
+      "level": 1,
+      "title": "吗",
+      "lines": [
+        "吗好吗。"
+      ],
+      "total": 3,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "14e304a10ae3a7fd7690"
+    },
+    {
+      "id": "g387",
+      "kind": "grammar",
+      "level": 1,
+      "title": "否定",
+      "lines": [
+        "我不学生。"
+      ],
+      "total": 3,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "16ad670dc688e66e9b4e"
+    },
+    {
+      "id": "p9-hsk2-school",
+      "kind": "reading",
+      "level": 2,
+      "title": "Đến trường",
+      "lines": [
+        "我早上八点去学校。",
+        "今天我和朋友一起去。",
+        "下午我们一起看书。"
+      ],
+      "audio": true,
+      "clip": "/p8/reading-p9-hsk2-school-0.mp3",
+      "total": 17,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "591f95854cfd5d78b711"
+    },
+    {
+      "id": "g179",
+      "kind": "grammar",
+      "level": 2,
+      "title": "比较",
+      "lines": [
+        "我比哥哥___大。"
+      ],
+      "total": 4,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "01ef9a1d7b3689587dac"
+    },
+    {
+      "id": "g325",
+      "kind": "grammar",
+      "level": 2,
+      "title": "虽然…但是…",
+      "lines": [
+        "虽然我不有钱，___我想旅行。"
+      ],
+      "total": 8,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "023d4a1bab4fc31db616"
+    },
+    {
+      "id": "g81",
+      "kind": "grammar",
+      "level": 2,
+      "title": "比较",
+      "lines": [
+        "我比他高。"
+      ],
+      "total": 4,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "025ad80ae3bb2f6e230a"
+    },
+    {
+      "id": "g312",
+      "kind": "grammar",
+      "level": 2,
+      "title": "把字句",
+      "lines": [
+        "你把手机放在哪里？"
+      ],
+      "total": 6,
+      "outside": 2,
+      "rate": 0.3333333333333333,
+      "terms": [
+        {
+          "word": "把手",
+          "level": 7,
+          "count": 1
+        },
+        {
+          "word": "机",
+          "level": null,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0482f8a0e087d9a2a8a0"
+    },
+    {
+      "id": "thanh-hoa-trip",
+      "kind": "reading",
+      "level": 2,
+      "title": "Tôi du lịch Thanh Hóa",
+      "lines": [
+        "上个月我去了清化。",
+        "那里风景很美。",
+        "我拍了很多照片。",
+        "想再去一次。"
+      ],
+      "audio": true,
+      "clip": "/p8/reading-thanh-hoa-trip-0.mp3",
+      "total": 21,
+      "outside": 6,
+      "rate": 0.2857142857142857,
+      "terms": [
+        {
+          "word": "上个月",
+          "level": 4,
+          "count": 1
+        },
+        {
+          "word": "清",
+          "level": 6,
+          "count": 1
+        },
+        {
+          "word": "化",
+          "level": 3,
+          "count": 1
+        },
+        {
+          "word": "风景",
+          "level": 4,
+          "count": 1
+        },
+        {
+          "word": "美",
+          "level": 3,
+          "count": 1
+        },
+        {
+          "word": "拍",
+          "level": 3,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "05050dd0d43116f0396c"
+    },
+    {
+      "id": "hsk2-bus-change",
+      "kind": "reading",
+      "level": 2,
+      "title": "Chuyến xe đến thư viện",
+      "lines": [
+        "小安星期六想去图书馆。",
+        "他平时坐公交车，可是今天车来得很晚。",
+        "他和朋友一起走过去，二十分钟就到了。"
+      ],
+      "audio": true,
+      "clip": "/p8/reading-hsk2-bus-change-0.mp3",
+      "total": 30,
+      "outside": 2,
+      "rate": 0.06666666666666667,
+      "terms": [
+        {
+          "word": "安",
+          "level": 4,
+          "count": 1
+        },
+        {
+          "word": "钟",
+          "level": 3,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "05884e4943cb916ac802"
+    },
+    {
+      "id": "g309",
+      "kind": "grammar",
+      "level": 2,
+      "title": "把字句",
+      "lines": [
+        "我把茶倒了。"
+      ],
+      "total": 5,
+      "outside": 1,
+      "rate": 0.2,
+      "terms": [
+        {
+          "word": "把",
+          "level": 3,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "06216c0959b491b4c5f2"
+    },
+    {
+      "id": "g285",
+      "kind": "grammar",
+      "level": 2,
+      "title": "比字句",
+      "lines": [
+        "今天比昨天热。"
+      ],
+      "total": 4,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0725938e62a0706ddcde"
+    },
+    {
+      "id": "g140",
+      "kind": "grammar",
+      "level": 2,
+      "title": "时间状语",
+      "lines": [
+        "上个月我去北京。"
+      ],
+      "total": 4,
+      "outside": 1,
+      "rate": 0.25,
+      "terms": [
+        {
+          "word": "上个月",
+          "level": 4,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0786225d5a079f20f4c5"
+    },
+    {
+      "id": "g161",
+      "kind": "grammar",
+      "level": 2,
+      "title": "连词",
+      "lines": [
+        "如果你忙，___我不打扰你。"
+      ],
+      "total": 7,
+      "outside": 1,
+      "rate": 0.14285714285714285,
+      "terms": [
+        {
+          "word": "打扰",
+          "level": 5,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "07c8e90a1c5b1b390d0a"
+    },
+    {
+      "id": "g327",
+      "kind": "grammar",
+      "level": 2,
+      "title": "不仅…而且…",
+      "lines": [
+        "他不仅会说中文___会说英文。"
+      ],
+      "total": 8,
+      "outside": 1,
+      "rate": 0.125,
+      "terms": [
+        {
+          "word": "不仅",
+          "level": 3,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "08dc5df6a9e060de2dee"
+    },
+    {
+      "id": "g149",
+      "kind": "grammar",
+      "level": 2,
+      "title": "复句",
+      "lines": [
+        "如果你忙，___我不打扰你。"
+      ],
+      "total": 7,
+      "outside": 1,
+      "rate": 0.14285714285714285,
+      "terms": [
+        {
+          "word": "打扰",
+          "level": 5,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0cbf65b1845ab2f64be4"
+    },
+    {
+      "id": "g187",
+      "kind": "grammar",
+      "level": 2,
+      "title": "不但...而且...",
+      "lines": [
+        "这不但便宜___好。"
+      ],
+      "total": 4,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0cca0ba3667ef7f2bcf3"
+    },
+    {
+      "id": "g175",
+      "kind": "grammar",
+      "level": 2,
+      "title": "趋向补语",
+      "lines": [
+        "请跑进来进来。"
+      ],
+      "total": 4,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0dc0410911bde71c333b"
+    },
+    {
+      "id": "g164",
+      "kind": "grammar",
+      "level": 2,
+      "title": "连词",
+      "lines": [
+        "如果你来，___我去。"
+      ],
+      "total": 5,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0ed28548f8cfed3f2592"
+    },
+    {
+      "id": "g35",
+      "kind": "grammar",
+      "level": 2,
+      "title": "比较",
+      "lines": [
+        "我比他高。"
+      ],
+      "total": 4,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0f521f53f49dc044ffde"
+    },
+    {
+      "id": "d27",
+      "kind": "dictation",
+      "level": 2,
+      "title": "Tôi thích uống trà",
+      "lines": [
+        "我喜欢喝茶"
+      ],
+      "audio": true,
+      "clip": "/p8/dictation-d27.mp3",
+      "pinyin": "wǒ xǐ huan hē chá",
+      "total": 4,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0f70a82e3cadaeba3a39"
+    },
+    {
+      "id": "g306",
+      "kind": "grammar",
+      "level": 2,
+      "title": "没…过",
+      "lines": [
+        "我没坐过飞机。"
+      ],
+      "total": 5,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "10154eb304b9987f7f2e"
+    },
+    {
+      "id": "g144",
+      "kind": "grammar",
+      "level": 2,
+      "title": "介词",
+      "lines": [
+        "我从北京来。"
+      ],
+      "total": 4,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "110e8d83412ebd6ddf73"
+    },
+    {
+      "id": "buying-books",
+      "kind": "reading",
+      "level": 2,
+      "title": "Mua sách",
+      "lines": [
+        "我去书店买书。",
+        "这本书很好。",
+        "一共五十元。",
+        "我用手机付钱。"
+      ],
+      "audio": true,
+      "clip": "/p8/reading-buying-books-0.mp3",
+      "total": 19,
+      "outside": 1,
+      "rate": 0.05263157894736842,
+      "terms": [
+        {
+          "word": "付",
+          "level": 3,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "113b829fd029d4af0e12"
+    },
+    {
+      "id": "g190",
+      "kind": "grammar",
+      "level": 2,
+      "title": "不但...而且...",
+      "lines": [
+        "他不但高___壮。"
+      ],
+      "total": 4,
+      "outside": 1,
+      "rate": 0.25,
+      "terms": [
+        {
+          "word": "壮",
+          "level": 7,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "1151af716aaa423190ba"
+    },
+    {
+      "id": "p9-hsk3-weekend",
+      "kind": "reading",
+      "level": 3,
+      "title": "Kế hoạch cuối tuần",
+      "lines": [
+        "周末我们打算去公园。",
+        "如果下雨，我们就去图书馆。",
+        "你想和我们一起去吗？"
+      ],
+      "audio": true,
+      "clip": "/p8/reading-p9-hsk3-weekend-0.mp3",
+      "total": 18,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "c904cfc13b76419779d8"
+    },
+    {
+      "id": "g930",
+      "kind": "grammar",
+      "level": 3,
+      "title": "宁可...也...",
+      "lines": [
+        "我宁可不吃___不吃这个。"
+      ],
+      "total": 8,
+      "outside": 1,
+      "rate": 0.125,
+      "terms": [
+        {
+          "word": "宁可",
+          "level": 7,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "025bf3f10dfa7511ea21"
+    },
+    {
+      "id": "hsk3-r15",
+      "kind": "mock",
+      "level": 3,
+      "title": "Đọc đoạn: 我们应该按时完成任务。Chúng ta nên làm gì?",
+      "lines": [
+        ""
+      ],
+      "total": 0,
+      "outside": 0,
+      "rate": null,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "02d4477162840dc426f2"
+    },
+    {
+      "id": "g494",
+      "kind": "grammar",
+      "level": 3,
+      "title": "比较",
+      "lines": [
+        "这个比那个大两倍。"
+      ],
+      "total": 8,
+      "outside": 1,
+      "rate": 0.125,
+      "terms": [
+        {
+          "word": "倍",
+          "level": 4,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "02e08e80eaaedc992e6f"
+    },
+    {
+      "id": "g1008",
+      "kind": "grammar",
+      "level": 3,
+      "title": "体",
+      "lines": [
+        "有有书。"
+      ],
+      "total": 3,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "03edb8569eeb3ae8ca8c"
+    },
+    {
+      "id": "g1033",
+      "kind": "grammar",
+      "level": 3,
+      "title": "体",
+      "lines": [
+        "星期一是星期一。"
+      ],
+      "total": 5,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "03f7b1001e5f518cd916"
+    },
+    {
+      "id": "g904",
+      "kind": "grammar",
+      "level": 3,
+      "title": "的",
+      "lines": [
+        "这是的我的书。"
+      ],
+      "total": 6,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "04be9c25cc512c1dec30"
+    },
+    {
+      "id": "g983",
+      "kind": "grammar",
+      "level": 3,
+      "title": "体",
+      "lines": [
+        "那那个人是老师。"
+      ],
+      "total": 5,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "06fc69571f9f607132f6"
+    },
+    {
+      "id": "g513",
+      "kind": "grammar",
+      "level": 3,
+      "title": "一边...一边...",
+      "lines": [
+        "我一边吃饭___看电视。"
+      ],
+      "total": 5,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "072fb7acba431768e8b7"
+    },
+    {
+      "id": "g1010",
+      "kind": "grammar",
+      "level": 3,
+      "title": "体",
+      "lines": [
+        "不不去。"
+      ],
+      "total": 3,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "07512b7502b572b2ec21"
+    },
+    {
+      "id": "hsk3-l15",
+      "kind": "mock",
+      "level": 3,
+      "title": "Nghe câu hỏi, chọn phản hồi: \"你打算什么时候去北京？\"",
+      "lines": [
+        "你打算什么时候去北京？"
+      ],
+      "total": 6,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "08b4c5b1f9db7b368b58"
+    },
+    {
+      "id": "hsk3-l14",
+      "kind": "mock",
+      "level": 3,
+      "title": "Nghe câu hỏi, chọn phản hồi: \"这个问题怎么解决？\"",
+      "lines": [
+        "这个问题怎么解决？"
+      ],
+      "total": 5,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "09d478438947dfef7ad9"
+    },
+    {
+      "id": "hsk3-rent-apartment",
+      "kind": "reading",
+      "level": 3,
+      "title": "Thuê căn hộ",
+      "lines": [
+        "我想租一套公寓。",
+        "公寓要靠近地铁站，方便上班。",
+        "一个月租金三千元，不包括水电费。",
+        "房东说可以签一年的合同。",
+        "我下周六去看房子。"
+      ],
+      "audio": true,
+      "clip": "/p8/reading-hsk3-rent-apartment-0.mp3",
+      "total": 38,
+      "outside": 7,
+      "rate": 0.18421052631578946,
+      "terms": [
+        {
+          "word": "公寓",
+          "level": 7,
+          "count": 2
+        },
+        {
+          "word": "靠近",
+          "level": 5,
+          "count": 1
+        },
+        {
+          "word": "租金",
+          "level": 6,
+          "count": 1
+        },
+        {
+          "word": "包括",
+          "level": 4,
+          "count": 1
+        },
+        {
+          "word": "签",
+          "level": 5,
+          "count": 1
+        },
+        {
+          "word": "合同",
+          "level": 4,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0b871703ee7d72f05943"
+    },
+    {
+      "id": "g995",
+      "kind": "grammar",
+      "level": 3,
+      "title": "体",
+      "lines": [
+        "你多大几岁？"
+      ],
+      "total": 5,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0bec63f544d24121670a"
+    },
+    {
+      "id": "d102",
+      "kind": "dictation",
+      "level": 3,
+      "title": "Tôi muốn khám bệnh",
+      "lines": [
+        "我想看医生"
+      ],
+      "audio": true,
+      "clip": "/p8/dictation-d102.mp3",
+      "pinyin": "wǒ xiǎng kàn yī shēng",
+      "total": 4,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0ce3e117e47cea088706"
+    },
+    {
+      "id": "g905",
+      "kind": "grammar",
+      "level": 3,
+      "title": "吗",
+      "lines": [
+        "你是越南人吗？"
+      ],
+      "total": 6,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0da00368bf68fa906c4e"
+    },
+    {
+      "id": "g974",
+      "kind": "grammar",
+      "level": 3,
+      "title": "语气",
+      "lines": [
+        "这真好看。"
+      ],
+      "total": 3,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0dcedc172d03b8b8bc6c"
+    },
+    {
+      "id": "g1079",
+      "kind": "grammar",
+      "level": 3,
+      "title": "体",
+      "lines": [
+        "便宜是便宜。"
+      ],
+      "total": 3,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0e7cc73d0ac7899e799a"
+    },
+    {
+      "id": "g668",
+      "kind": "grammar",
+      "level": 3,
+      "title": "复句",
+      "lines": [
+        "因为下雨，我们不去了。"
+      ],
+      "total": 6,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": true,
+      "fingerprint": "0ed1c5dd08c61e1eeb41"
+    },
+    {
+      "id": "hsk3-l06",
+      "kind": "mock",
+      "level": 3,
+      "title": "Nghe: \"他每周去图书馆三次\" (tā měi zhōu qù tú shū guǎn sān cì). Tiểu Ông đi thư viện bao nhiêu lần/tuần?",
+      "lines": [
+        "他每周去图书馆三次"
+      ],
+      "total": 7,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "104932c90c14be0c8015"
+    },
+    {
+      "id": "d101",
+      "kind": "dictation",
+      "level": 3,
+      "title": "Chỗ nào không khỏe",
+      "lines": [
+        "哪里不舒服"
+      ],
+      "audio": true,
+      "clip": "/p8/dictation-d101.mp3",
+      "pinyin": "nǎ lǐ bù shū fu",
+      "total": 3,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": true,
+      "duplicate": false,
+      "fingerprint": "10c55c8b56e324544000"
+    },
+    {
+      "id": "g1043",
+      "kind": "grammar",
+      "level": 3,
+      "title": "体",
+      "lines": [
+        "四月是四月。"
+      ],
+      "total": 5,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "110520dd606dbf5cee3e"
+    },
+    {
+      "id": "g488",
+      "kind": "grammar",
+      "level": 3,
+      "title": "结果补语",
+      "lines": [
+        "我看看完了这本书。"
+      ],
+      "total": 7,
+      "outside": 1,
+      "rate": 0.14285714285714285,
+      "terms": [
+        {
+          "word": "完了",
+          "level": 5,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "110d6b3740fade5b9d21"
+    },
+    {
+      "id": "hsk3-subway-trip",
+      "kind": "reading",
+      "level": 3,
+      "title": "Đi tàu điện ngầm",
+      "lines": [
+        "我每天坐地铁上班。",
+        "地铁很快，也不堵车。",
+        "一张票四元，乘坐一个小时以内。",
+        "车厢里很安静，大家都在看手机。",
+        "坐地铁比打车便宜很多。"
+      ],
+      "audio": true,
+      "clip": "/p8/reading-hsk3-subway-trip-0.mp3",
+      "total": 38,
+      "outside": 4,
+      "rate": 0.10526315789473684,
+      "terms": [
+        {
+          "word": "堵车",
+          "level": 4,
+          "count": 1
+        },
+        {
+          "word": "乘坐",
+          "level": 5,
+          "count": 1
+        },
+        {
+          "word": "以内",
+          "level": 4,
+          "count": 1
+        },
+        {
+          "word": "车厢",
+          "level": 7,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "12747670e2cd610663f4"
+    },
+    {
+      "id": "g508",
+      "kind": "grammar",
+      "level": 3,
+      "title": "把字句",
+      "lines": [
+        "我把门关上了。"
+      ],
+      "total": 5,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "1590a34661c54a326f4a"
+    },
+    {
+      "id": "g939",
+      "kind": "grammar",
+      "level": 3,
+      "title": "趋向补语",
+      "lines": [
+        "请拿去去。"
+      ],
+      "total": 4,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "165d282564cbc9aa67bf"
+    },
+    {
+      "id": "hsk3-r06",
+      "kind": "mock",
+      "level": 3,
+      "title": "Hoàn thành: 他每周___图书馆三次。",
+      "lines": [
+        "他每周___图书馆三次。"
+      ],
+      "total": 6,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "16d67739cc5e55ad7f30"
+    },
+    {
+      "id": "g652",
+      "kind": "grammar",
+      "level": 3,
+      "title": "不但...而且...",
+      "lines": [
+        "他不但会说中文___会说英文。"
+      ],
+      "total": 8,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": true,
+      "fingerprint": "178a04e59e0f82d7d8dd"
+    },
+    {
+      "id": "hsk4-r07",
+      "kind": "mock",
+      "level": 4,
+      "title": "Hoàn thành: 可持续___非常重要。",
+      "lines": [
+        "可持续___非常重要。"
+      ],
+      "total": 4,
+      "outside": 1,
+      "rate": 0.25,
+      "terms": [
+        {
+          "word": "可",
+          "level": 5,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "00322f8c726c0659b025"
+    },
+    {
+      "id": "g528",
+      "kind": "grammar",
+      "level": 4,
+      "title": "被字句",
+      "lines": [
+        "窗户被风吹坏了。"
+      ],
+      "total": 6,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "004bc140b31b0ac3e8d2"
+    },
+    {
+      "id": "g1142",
+      "kind": "grammar",
+      "level": 4,
+      "title": "时态",
+      "lines": [
+        "他过去过中国。"
+      ],
+      "total": 4,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "02161a2f538221adf579"
+    },
+    {
+      "id": "hsk4-environment-everyday",
+      "kind": "reading",
+      "level": 4,
+      "title": "Bảo vệ môi trường hằng ngày",
+      "lines": [
+        "环境保护是每个人的责任。",
+        "我们可以从减少使用一次性塑料制品开始。",
+        "出门随身带购物袋，不使用塑料袋。",
+        "不用的时候记得关灯，节约用水。",
+        "只要大家都行动起来，地球会变得更美好。"
+      ],
+      "audio": true,
+      "clip": "/p8/reading-hsk4-environment-everyday-0.mp3",
+      "total": 44,
+      "outside": 3,
+      "rate": 0.06818181818181818,
+      "terms": [
+        {
+          "word": "一次性",
+          "level": 6,
+          "count": 1
+        },
+        {
+          "word": "制品",
+          "level": 7,
+          "count": 1
+        },
+        {
+          "word": "随身",
+          "level": 7,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "034af51fc0d18205e78f"
+    },
+    {
+      "id": "hsk4-l15",
+      "kind": "mock",
+      "level": 4,
+      "title": "Nghe câu hỏi, chọn phản hồi: \"你怎样看待环境保护？\"",
+      "lines": [
+        "你怎样看待环境保护？"
+      ],
+      "total": 5,
+      "outside": 1,
+      "rate": 0.2,
+      "terms": [
+        {
+          "word": "看待",
+          "level": 5,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "03521a7623a07745a2e9"
+    },
+    {
+      "id": "g1156",
+      "kind": "grammar",
+      "level": 4,
+      "title": "量词",
+      "lines": [
+        "一个苹果"
+      ],
+      "total": 3,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "04908b0f7c7229c34018"
+    },
+    {
+      "id": "d211",
+      "kind": "dictation",
+      "level": 4,
+      "title": "Phân loại và tái chế rác thải",
+      "lines": [
+        "垃圾分类回收"
+      ],
+      "audio": true,
+      "clip": "/p8/dictation-d211.mp3",
+      "pinyin": "lā jī fēn lèi huí shōu",
+      "total": 3,
+      "outside": 2,
+      "rate": 0.6666666666666666,
+      "terms": [
+        {
+          "word": "分类",
+          "level": 5,
+          "count": 1
+        },
+        {
+          "word": "回收",
+          "level": 5,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0549cac438dc4282cc34"
+    },
+    {
+      "id": "g541",
+      "kind": "grammar",
+      "level": 4,
+      "title": "比较",
+      "lines": [
+        "这个比那个大。"
+      ],
+      "total": 6,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "066c3d5008295d512a40"
+    },
+    {
+      "id": "g1144",
+      "kind": "grammar",
+      "level": 4,
+      "title": "否定",
+      "lines": [
+        "我不是老师。"
+      ],
+      "total": 4,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "09e81233d99ed2c26e8f"
+    },
+    {
+      "id": "g1136",
+      "kind": "grammar",
+      "level": 4,
+      "title": "副词",
+      "lines": [
+        "我也也去过北京。"
+      ],
+      "total": 6,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0a8aa3b6d3a039586e3e"
+    },
+    {
+      "id": "hsk4-l04",
+      "kind": "mock",
+      "level": 4,
+      "title": "Nghe: \"分析\" (fēn xī). Nghĩa là gì?",
+      "lines": [
+        "分析"
+      ],
+      "total": 1,
+      "outside": 1,
+      "rate": 1,
+      "terms": [
+        {
+          "word": "分析",
+          "level": 5,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0ae547124194617d4fa8"
+    },
+    {
+      "id": "g678",
+      "kind": "grammar",
+      "level": 4,
+      "title": "连词",
+      "lines": [
+        "只要不累，___不停止。"
+      ],
+      "total": 5,
+      "outside": 2,
+      "rate": 0.4,
+      "terms": [
+        {
+          "word": "不停",
+          "level": 5,
+          "count": 1
+        },
+        {
+          "word": "止",
+          "level": 6,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0b5f6f49a40cc2418e8d"
+    },
+    {
+      "id": "hsk4-l01",
+      "kind": "mock",
+      "level": 4,
+      "title": "Nghe: \"战略\" (zhàn lüè). Nghĩa là gì?",
+      "lines": [
+        "战略"
+      ],
+      "total": 1,
+      "outside": 1,
+      "rate": 1,
+      "terms": [
+        {
+          "word": "战略",
+          "level": 6,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0b858cdbedd228aaa395"
+    },
+    {
+      "id": "g1138",
+      "kind": "grammar",
+      "level": 4,
+      "title": "副词",
+      "lines": [
+        "我们都都去公园。"
+      ],
+      "total": 5,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0b9114dcb93c6768f0df"
+    },
+    {
+      "id": "g1216",
+      "kind": "grammar",
+      "level": 4,
+      "title": "体",
+      "lines": [
+        "它们它们是猫。"
+      ],
+      "total": 4,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0bc7a6e95b0b3ccbb2f9"
+    },
+    {
+      "id": "g1116",
+      "kind": "grammar",
+      "level": 4,
+      "title": "刚...就...",
+      "lines": [
+        "他刚走___就去了。"
+      ],
+      "total": 6,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0c4f118820d0bea9fff8"
+    },
+    {
+      "id": "hsk4-l11",
+      "kind": "mock",
+      "level": 4,
+      "title": "Nghe: \"我们应该权衡利弊后再决定\" (wǒ men yīng gāi quán héng lì bèi hòu zài jué dìng). Chúng ta nên làm gì trước khi quyết định?",
+      "lines": [
+        "我们应该权衡利弊后再决定"
+      ],
+      "total": 8,
+      "outside": 3,
+      "rate": 0.375,
+      "terms": [
+        {
+          "word": "权衡",
+          "level": 7,
+          "count": 1
+        },
+        {
+          "word": "利",
+          "level": 6,
+          "count": 1
+        },
+        {
+          "word": "弊",
+          "level": null,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0c76978284bcaf86052c"
+    },
+    {
+      "id": "g675",
+      "kind": "grammar",
+      "level": 4,
+      "title": "连词",
+      "lines": [
+        "如果你忙，___我不打扰你。"
+      ],
+      "total": 7,
+      "outside": 1,
+      "rate": 0.14285714285714285,
+      "terms": [
+        {
+          "word": "打扰",
+          "level": 5,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0d19025c94556dc5070e"
+    },
+    {
+      "id": "g670",
+      "kind": "grammar",
+      "level": 4,
+      "title": "结果补语",
+      "lines": [
+        "天气变冷了。"
+      ],
+      "total": 4,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0e38eaad0cf71f5c9d5a"
+    },
+    {
+      "id": "d201",
+      "kind": "dictation",
+      "level": 4,
+      "title": "Ký hợp đồng",
+      "lines": [
+        "签署合同"
+      ],
+      "audio": true,
+      "clip": "/p8/dictation-d201.mp3",
+      "pinyin": "qiān shǔ hé tóng",
+      "total": 2,
+      "outside": 1,
+      "rate": 0.5,
+      "terms": [
+        {
+          "word": "签署",
+          "level": 7,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": true,
+      "duplicate": false,
+      "fingerprint": "0e47e9fd160b82ec71f0"
+    },
+    {
+      "id": "hsk4-friendship",
+      "kind": "reading",
+      "level": 4,
+      "title": "Bạn bè",
+      "lines": [
+        "朋友在人生中扮演着重要的角色。",
+        "真正的朋友会在你困难时伸出援手。",
+        "平时多联系，多聊聊，感情会更深。",
+        "虽然大家都很忙，但抽出时间见面仍然很有意义。",
+        "友谊需要经营，才能长久。"
+      ],
+      "audio": true,
+      "clip": "/p8/reading-hsk4-friendship-0.mp3",
+      "total": 50,
+      "outside": 10,
+      "rate": 0.2,
+      "terms": [
+        {
+          "word": "扮演",
+          "level": 5,
+          "count": 1
+        },
+        {
+          "word": "着重",
+          "level": 7,
+          "count": 1
+        },
+        {
+          "word": "伸",
+          "level": 5,
+          "count": 1
+        },
+        {
+          "word": "援",
+          "level": null,
+          "count": 1
+        },
+        {
+          "word": "聊",
+          "level": 6,
+          "count": 2
+        },
+        {
+          "word": "有意",
+          "level": 7,
+          "count": 1
+        },
+        {
+          "word": "义",
+          "level": null,
+          "count": 1
+        },
+        {
+          "word": "友谊",
+          "level": 5,
+          "count": 1
+        },
+        {
+          "word": "长久",
+          "level": 6,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0e48ea82540a6f152d56"
+    },
+    {
+      "id": "g1158",
+      "kind": "grammar",
+      "level": 4,
+      "title": "量词",
+      "lines": [
+        "一支笔"
+      ],
+      "total": 3,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0eae3dbcffdd35821115"
+    },
+    {
+      "id": "hsk4-l07",
+      "kind": "mock",
+      "level": 4,
+      "title": "Nghe: \"宁可不吃也不吃这个\" (nìng kě bù chī yě bù chī zhè ge). Người nói chọn gì?",
+      "lines": [
+        "宁可不吃也不吃这个"
+      ],
+      "total": 8,
+      "outside": 1,
+      "rate": 0.125,
+      "terms": [
+        {
+          "word": "宁可",
+          "level": 7,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0f3aec5cbd70577541e1"
+    },
+    {
+      "id": "g545",
+      "kind": "grammar",
+      "level": 5,
+      "title": "虽然...但是...",
+      "lines": [
+        "虽然他很忙，___他还是来了。"
+      ],
+      "total": 8,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "05b6ba3b83f4aa181c67"
+    },
+    {
+      "id": "hsk5-shopping-reading",
+      "kind": "reading",
+      "level": 5,
+      "title": "Thói quen tiêu dùng",
+      "lines": [
+        "双十一购物节是中国最大的网上购物活动之一。",
+        "很多商家会提前准备商品，吸引顾客下单。",
+        "消费者应该理性购物，不要盲目跟风消费。",
+        "买之前要比较价格，看清商品质量和售后服务。",
+        "适度消费才能避免不必要的经济压力。"
+      ],
+      "audio": true,
+      "clip": "/p8/reading-hsk5-shopping-reading-0.mp3",
+      "total": 57,
+      "outside": 6,
+      "rate": 0.10526315789473684,
+      "terms": [
+        {
+          "word": "商",
+          "level": null,
+          "count": 1
+        },
+        {
+          "word": "理性",
+          "level": 7,
+          "count": 1
+        },
+        {
+          "word": "盲目",
+          "level": 7,
+          "count": 1
+        },
+        {
+          "word": "清",
+          "level": 6,
+          "count": 1
+        },
+        {
+          "word": "售",
+          "level": null,
+          "count": 1
+        },
+        {
+          "word": "适度",
+          "level": 7,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0c88ae47403b6397a70a"
+    },
+    {
+      "id": "g653",
+      "kind": "grammar",
+      "level": 5,
+      "title": "程度补语",
+      "lines": [
+        "他说得很好。"
+      ],
+      "total": 5,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": true,
+      "fingerprint": "1278513f31663cdfdc37"
+    },
+    {
+      "id": "g657",
+      "kind": "grammar",
+      "level": 5,
+      "title": "虽然...但是...",
+      "lines": [
+        "虽然下雨，___我们还是出发。"
+      ],
+      "total": 5,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": true,
+      "fingerprint": "15dce8a98278354faf53"
+    },
+    {
+      "id": "hsk5-language-reading",
+      "kind": "reading",
+      "level": 5,
+      "title": "Học ngôn ngữ",
+      "lines": [
+        "学习一门外国语言需要时间和耐心。",
+        "除了上课，还要多听、多说、多读、多写。",
+        "可以通过看电影、听歌曲和与外国人交流来提高。",
+        "不要害怕犯错，错误是学习进步的机会。",
+        "坚持每天练习，语言能力会逐渐提高。"
+      ],
+      "audio": true,
+      "clip": "/p8/reading-hsk5-language-reading-0.mp3",
+      "total": 53,
+      "outside": 2,
+      "rate": 0.03773584905660377,
+      "terms": [
+        {
+          "word": "与",
+          "level": 6,
+          "count": 1
+        },
+        {
+          "word": "犯",
+          "level": 6,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "18c861bc2a9467f38d1a"
+    },
+    {
+      "id": "hsk5-work-life-balance-reading",
+      "kind": "reading",
+      "level": 5,
+      "title": "Cân bằng công việc và cuộc sống",
+      "lines": [
+        "现代职场压力大，许多人加班已成为常态。",
+        "长期加班不仅影响身体健康，也降低工作效率。",
+        "有些公司开始倡导弹性工作制，让员工自主安排时间。",
+        "下班后适当休息和运动，有助于恢复精力。",
+        "工作与生活的平衡，对个人成长同样重要。"
+      ],
+      "audio": true,
+      "clip": "/p8/reading-hsk5-work-life-balance-reading-0.mp3",
+      "total": 52,
+      "outside": 8,
+      "rate": 0.15384615384615385,
+      "terms": [
+        {
+          "word": "职",
+          "level": null,
+          "count": 1
+        },
+        {
+          "word": "常态",
+          "level": 7,
+          "count": 1
+        },
+        {
+          "word": "弹性",
+          "level": 7,
+          "count": 1
+        },
+        {
+          "word": "制",
+          "level": 7,
+          "count": 1
+        },
+        {
+          "word": "适当",
+          "level": 6,
+          "count": 1
+        },
+        {
+          "word": "有助于",
+          "level": 7,
+          "count": 1
+        },
+        {
+          "word": "与",
+          "level": 6,
+          "count": 1
+        },
+        {
+          "word": "平衡",
+          "level": 6,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "1b90e94f340baeab28f1"
+    },
+    {
+      "id": "hsk6-society-reading",
+      "kind": "reading",
+      "level": 6,
+      "title": "Xã hội và phát triển",
+      "lines": [
+        "随着经济的发展，城乡差距仍然是一个重要问题。",
+        "大城市的生活机会多，但生活成本也高。",
+        "农村地区虽然生活节奏慢，但就业机会较少。",
+        "政府正在努力缩小城乡差距，促进区域协调发展。"
+      ],
+      "audio": true,
+      "clip": "/p8/reading-hsk6-society-reading-0.mp3",
+      "total": 44,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "00e10fab7cff55c991f5"
+    },
+    {
+      "id": "hsk6-medical-reading",
+      "kind": "reading",
+      "level": 6,
+      "title": "Y tế công cộng",
+      "lines": [
+        "公共卫生事件对社会产生深远影响。",
+        "疫情期间，人们要佩戴口罩，保持社交距离。",
+        "疫苗是预防传染病的有效手段。",
+        "政府应加强公共卫生体系建设，提高应急能力。",
+        "个人卫生习惯也是防控疾病的重要一环。"
+      ],
+      "audio": true,
+      "clip": "/p8/reading-hsk6-medical-reading-0.mp3",
+      "total": 48,
+      "outside": 10,
+      "rate": 0.20833333333333334,
+      "terms": [
+        {
+          "word": "深远",
+          "level": 7,
+          "count": 1
+        },
+        {
+          "word": "疫",
+          "level": null,
+          "count": 1
+        },
+        {
+          "word": "情",
+          "level": 7,
+          "count": 1
+        },
+        {
+          "word": "佩",
+          "level": null,
+          "count": 1
+        },
+        {
+          "word": "口罩",
+          "level": 7,
+          "count": 1
+        },
+        {
+          "word": "社交",
+          "level": 7,
+          "count": 1
+        },
+        {
+          "word": "疫苗",
+          "level": 7,
+          "count": 1
+        },
+        {
+          "word": "传染病",
+          "level": 7,
+          "count": 1
+        },
+        {
+          "word": "体系",
+          "level": 7,
+          "count": 1
+        },
+        {
+          "word": "控",
+          "level": null,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "019992b6d850788922a9"
+    },
+    {
+      "id": "d416",
+      "kind": "dictation",
+      "level": 6,
+      "title": "Truyền thông báo cáo sự thật",
+      "lines": [
+        "媒体报道真相"
+      ],
+      "audio": true,
+      "clip": "/p8/dictation-d416.mp3",
+      "pinyin": "méi tǐ bào dà zhēn xiàng",
+      "total": 3,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": true,
+      "duplicate": false,
+      "fingerprint": "0894d30c7068463b529d"
+    },
+    {
+      "id": "d402",
+      "kind": "dictation",
+      "level": 6,
+      "title": "Thu thập và phân tích dữ liệu",
+      "lines": [
+        "数据采集分析"
+      ],
+      "audio": true,
+      "clip": "/p8/dictation-d402.mp3",
+      "pinyin": "shù jù cǎi jí fēn xī",
+      "total": 3,
+      "outside": 1,
+      "rate": 0.3333333333333333,
+      "terms": [
+        {
+          "word": "采集",
+          "level": 7,
+          "count": 1
+        }
+      ],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "097d426a2188d30af62a"
+    },
+    {
+      "id": "g571",
+      "kind": "grammar",
+      "level": 6,
+      "title": "不仅...而且...",
+      "lines": [
+        "这个项目不仅创新___实用。"
+      ],
+      "total": 6,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0f17929c0a37fa1cb6f8"
+    },
+    {
+      "id": "d713",
+      "kind": "dictation",
+      "level": 9,
+      "title": "Điều kiện của tự do nghiên cứu của giảng viên đại học",
+      "lines": [
+        "大学教师研究自由条件"
+      ],
+      "audio": true,
+      "clip": "/p8/dictation-d713.mp3",
+      "pinyin": "dà xué jiào shī yán jiū zì yóu tiáo jiàn",
+      "total": 5,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "03d3a5a96bf94520f936"
+    },
+    {
+      "id": "d511",
+      "kind": "dictation",
+      "level": 7,
+      "title": "Định danh văn hóa trong xã hội hiện đại",
+      "lines": [
+        "现代社会文化认同"
+      ],
+      "audio": true,
+      "clip": "/p8/dictation-d511.mp3",
+      "pinyin": "xiàn dài shè huì wén huà rèn tóng",
+      "total": 4,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "049e008311b78efe5a22"
+    },
+    {
+      "id": "d604",
+      "kind": "dictation",
+      "level": 8,
+      "title": "Truyền đạt kết quả nghiên cứu cho công chúng",
+      "lines": [
+        "研究结果向公众传达"
+      ],
+      "audio": true,
+      "clip": "/p8/dictation-d604.mp3",
+      "pinyin": "yán jiū jié guǒ xiàng gòng zhòng chuán dá",
+      "total": 5,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": true,
+      "duplicate": false,
+      "fingerprint": "061415409891812d419d"
+    },
+    {
+      "id": "d611",
+      "kind": "dictation",
+      "level": 8,
+      "title": "Lợi thế của nghiên cứu hợp tác quốc tế",
+      "lines": [
+        "国际合作研究优势"
+      ],
+      "audio": true,
+      "clip": "/p8/dictation-d611.mp3",
+      "pinyin": "guó jì hé zuò yán jiū yōu shì",
+      "total": 4,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "06bc52e07c952c88b95c"
+    },
+    {
+      "id": "d508",
+      "kind": "dictation",
+      "level": 7,
+      "title": "Bảo vệ bản quyền nội dung trên mạng",
+      "lines": [
+        "网络内容版权保护"
+      ],
+      "audio": true,
+      "clip": "/p8/dictation-d508.mp3",
+      "pinyin": "wǎng luò nèi róng bǎn quán bǎo hù",
+      "total": 5,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "07322615f23fd37590f8"
+    },
+    {
+      "id": "g609",
+      "kind": "grammar",
+      "level": 8,
+      "title": "趋向补语",
+      "lines": [
+        "请把资料过去发过去。"
+      ],
+      "total": 6,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "09447372671e4d72cf6f"
+    },
+    {
+      "id": "g615",
+      "kind": "grammar",
+      "level": 8,
+      "title": "趋向补语",
+      "lines": [
+        "请把设备过来运过来。"
+      ],
+      "total": 6,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0963943ffb41a17945f5"
+    },
+    {
+      "id": "d605",
+      "kind": "dictation",
+      "level": 8,
+      "title": "Nghiên cứu khoa học giải quyết vấn đề thực tế",
+      "lines": [
+        "科学研究解决现实问题"
+      ],
+      "audio": true,
+      "clip": "/p8/dictation-d605.mp3",
+      "pinyin": "kē xué yán jiū jiě jué xiàn shí wèn tí",
+      "total": 5,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0a4e75645b89219dd2e4"
+    },
+    {
+      "id": "g270",
+      "kind": "grammar",
+      "level": 7,
+      "title": "虽然...但是...",
+      "lines": [
+        "虽然他很有名___他很低调。"
+      ],
+      "total": 7,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "0f374afe2d26886003b1"
+    },
+    {
+      "id": "d709",
+      "kind": "dictation",
+      "level": 9,
+      "title": "Ảnh hưởng của toàn cầu hóa đến văn hóa địa phương",
+      "lines": [
+        "全球化对地方文化影响"
+      ],
+      "audio": true,
+      "clip": "/p8/dictation-d709.mp3",
+      "pinyin": "quán qiú huà duì dì fāng wén huà yǐng xiǎng",
+      "total": 6,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "102393b04bedae7bbb2d"
+    },
+    {
+      "id": "g618",
+      "kind": "grammar",
+      "level": 9,
+      "title": "不仅...而且...",
+      "lines": [
+        "这个项目不仅创新___实用。"
+      ],
+      "total": 6,
+      "outside": 0,
+      "rate": 0,
+      "terms": [],
+      "pinyinFlag": false,
+      "duplicate": false,
+      "fingerprint": "1097191f43f4b423da9a"
+    }
+  ]
+}

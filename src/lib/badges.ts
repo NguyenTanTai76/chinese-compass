@@ -77,10 +77,11 @@ function saveSet(userId: string, key: (id: string) => string, value: Set<string>
 
 export function computeBadges(state: {
   xp: number; streak: number; cards: { hanzi: string }[]; results: { type: string }[];
+  reviewCount?: number;
   skillResults?: Record<string, number>; perfectWeek?: boolean; comeback?: boolean;
 }): Badge[] {
   const sessionCount = state.results.filter(r => r.type).length;
-  const reviewCount = state.results.length;
+  const reviewCount = state.reviewCount ?? 0;
   const skillCounts = state.skillResults ?? {};
 
   return BADGES.map(badge => {

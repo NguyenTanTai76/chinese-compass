@@ -1,0 +1,117 @@
+{
+  "version": "3.0",
+  "standard": "HSK 3.0 (《国际中文教育中文水平等级标准》 GF0025-2021)",
+  "source_url": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/202111/t20211118_580755.html",
+  "verified_at": "2026-11-27",
+  "p9_reference": {
+    "vocabulary": "p9/wordlist.txt",
+    "characters": "p9/charlist.txt",
+    "transcription": "https://github.com/elkmovie/hsk30",
+    "license": "p9/LICENSE"
+  },
+  "notes": "Band 6/7-9 grammar/syllable counts have minor discrepancies across sources; marked needs_verification where uncertain. HSK 7-9 tested as single paper with speaking component.",
+  "levels": [
+    {
+      "level": 1,
+      "band": "Band 1 (Elementary)",
+      "stage": "Elementary (阶段一)",
+      "syllables": 269,
+      "characters": 300,
+      "vocabulary": 500,
+      "grammar": 48,
+      "verification_status": "verified",
+      "source_notes": "Multiple sources confirm (HSK 2.0 Level 1 = 150 words; HSK 3.0 Level 1 = 500 cumulative)"
+    },
+    {
+      "level": 2,
+      "band": "Band 1 (Elementary)",
+      "stage": "Elementary (阶段一)",
+      "syllables": 468,
+      "characters": 600,
+      "vocabulary": 1272,
+      "grammar": 129,
+      "verification_status": "verified",
+      "source_notes": "Cumulative from Level 1. Matches HSK 3.0 Band 1 upper range."
+    },
+    {
+      "level": 3,
+      "band": "Band 2 (Intermediate)",
+      "stage": "Elementary (阶段一)",
+      "syllables": 608,
+      "characters": 900,
+      "vocabulary": 2245,
+      "grammar": 210,
+      "verification_status": "verified",
+      "source_notes": "Milestone 'Elementary' (初级) complete. Matches HSK 2.0 Level 3 = 600 words; HSK 3.0 = 2245 cumulative."
+    },
+    {
+      "level": 4,
+      "band": "Band 2 (Intermediate)",
+      "stage": "Intermediate (阶段二)",
+      "syllables": 724,
+      "characters": 1200,
+      "vocabulary": 3245,
+      "grammar": 286,
+      "verification_status": "verified",
+      "source_notes": "Cumulative. HSK 2.0 Level 4 = 1200 words."
+    },
+    {
+      "level": 5,
+      "band": "Band 3 (Advanced)",
+      "stage": "Intermediate (阶段二)",
+      "syllables": 822,
+      "characters": 1500,
+      "vocabulary": 4316,
+      "grammar": 357,
+      "verification_status": "verified",
+      "source_notes": "Cumulative. HSK 2.0 Level 5 = 2500 words."
+    },
+    {
+      "level": 6,
+      "band": "Band 3 (Advanced)",
+      "stage": "Intermediate (阶段二)",
+      "syllables": 908,
+      "characters": 1800,
+      "vocabulary": 5456,
+      "grammar": 423,
+      "verification_status": "needs_verification",
+      "source_notes": "One source lists 424 grammar points. Need official confirmation. HSK 2.0 Level 6 = 5000 words."
+    },
+    {
+      "level": "7-9",
+      "band": "Band 4-5 (Advanced+)",
+      "stage": "Advanced (阶段三)",
+      "syllables": 1110,
+      "characters": 3000,
+      "vocabulary": 11092,
+      "grammar": 572,
+      "verification_status": "needs_verification",
+      "source_notes": "HSK 7-9 tested as single paper. Syllable count varies 1100-1110 across sources. Grammar 572 from one source; needs official verification. Includes speaking component."
+    }
+  ],
+  "exam_structure": {
+    "stages": 3,
+    "levels": 9,
+    "stage_names": ["Elementary (阶段一)", "Intermediate (阶段二)", "Advanced (阶段三)"],
+    "levels_per_stage": [3, 3, 3],
+    "hskk_levels": ["HSKK Elementary (初级)", "HSKK Intermediate (中级)", "HSKK Advanced (高级)"],
+    "hsk_speaking_levels": ["HSK 3 Speaking", "HSK 4 Speaking", "HSK 5 Speaking", "HSK 6 Speaking", "HSK 7-9 Speaking"],
+    "tocfl_bands": ["Band A (入门/基础)", "Band B (进阶/高阶)", "Band C (流利/精通)"],
+    "cefr_mapping": {
+      "HSK 1-2": "A1-A2",
+      "HSK 3-4": "B1-B2",
+      "HSK 5-6": "C1-C2",
+      "HSK 7-9": "C2+"
+    }
+  },
+  "implementation_notes": {
+    "exam_standard_toggle": "App must have toggle 'Chuẩn thi: HSK 2.0 / HSK 3.0' (default 3.0)",
+    "warning_message": "Kiểm tra ngày thi + trung tâm thi để biết bạn thi bản nào. Xem trang chính thức: chinesetest.cn / CTI",
+    "speaking_requirements": {
+      "hsk_3_6": "Each level 3-6 has own speaking test (HSK 3 Speaking ... HSK 6 Speaking)",
+      "hsk_7_9": "HSK 7-9 Speaking is single paper",
+      "hskk": "HSKK (2.0) is independent optional speaking test at 3 levels",
+      "both_required": "App must support both HSK 3.0 Speaking and HSKK practice"
+    }
+  }
+}

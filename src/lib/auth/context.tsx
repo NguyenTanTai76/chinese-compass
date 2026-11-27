@@ -11,6 +11,7 @@ type AuthContextType = {
   loading: boolean;
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
   signUp: (email: string, password: string) => Promise<{ error: Error | null; signedIn: boolean }>;
+  signInWithOAuth: (provider: "google") => Promise<{ error: Error | null }>;
   signOut: () => Promise<void>;
 };
 
@@ -51,8 +52,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     window.location.replace("/auth/sign-in");
   };
 
+  const signInWithOAuth = async (provider: "google") => {
+    const redirectTo = new URL("/auth/callback", window.location.origin).toString();
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider,
+      options: { redirectTo },
+    });
+    return { error };
+  };
+
   return (
-    <AuthContext.Provider value={{ user, session, loading, signIn, signUp, signOut }}>
+    <AuthContext.Provider value={{ user, session, loading, signIn, signUp, signInWithOAuth, signOut }}>
       {children}
     </AuthContext.Provider>
   );

@@ -4,7 +4,11 @@ import { safeReturnPath } from "@/lib/auth/redirect";
 
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
-  if (pathname.startsWith("/api/") || pathname === "/auth/callback") return NextResponse.next();
+  if (pathname === "/" || pathname === "/privacy" || pathname === "/status" ||
+      pathname.startsWith("/api/") || pathname === "/auth/callback" || pathname === "/auth/forgot-password" ||
+      pathname === "/auth/reset-password") {
+    return NextResponse.next();
+  }
 
   let response = NextResponse.next({ request });
   const authHeaders = new Headers();
@@ -30,7 +34,7 @@ export async function proxy(request: NextRequest) {
   const signIn = pathname === "/auth/sign-in" || pathname === "/sign-in";
   const isDev = process.env.NODE_ENV === "development";
   let destination: URL | undefined;
-  if (!user && !signIn && pathname !== "/" && !(isDev && pathname.startsWith("/demo"))) {
+  if (!user && !signIn && !(isDev && pathname.startsWith("/demo"))) {
     destination = new URL("/auth/sign-in", request.url);
     destination.searchParams.set("callbackUrl", pathname + search);
   } else if (signIn && (user || pathname === "/sign-in")) {

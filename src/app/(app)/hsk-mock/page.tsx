@@ -1,202 +1,198 @@
-"use client";
+﻿"use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Clock, Trophy, XCircle, Loader2, RefreshCw } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { AssessmentResponse, OralPractice } from "@/components/assessment/assessment-response";
+import { anchorId, assessmentTimeline, dayDifference, examDeadline, gradePaper, milestones, percent, remaining } from "@/lib/assessment";
 import {
-  getHSK1MockQuestions,
-  scoreHSK1Mock,
-  type HskMockQuestion,
-  type HskMockResult,
-} from "@/lib/content/hsk-mock";
-import { logSession } from "@/lib/progress";
-import { speakChinese } from "@/lib/speech";
+  anchorPaper, legacyPapers, modernPapers, tocflPaper, speakingTasks, hskkTasks,
+  type OralTask, type Paper,
+} from "@/lib/content/assessment";
+import { logSession, useStudyState } from "@/lib/progress";
+import { useLessonAudio } from "@/lib/use-lesson-audio";
 
-const TOTAL_TIME_SEC = 35 * 60; // ~35 phút cho HSK 1
+type Attempt = { paper: Paper; deadline: number; milestone: number | null };
+const tracks = ["HSK 3.0", "HSK 2.0", "HSK Speaking", "HSKK", "TOCFL"] as const;
+type Track = typeof tracks[number];
 
-function shuffle<T>(items: T[]): T[] {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
+export default function MockPage() {
+  const search = useSearchParams();
+  const milestone = search.get("milestone");
+  return <ExamRoom key={milestone ?? ""} milestone={milestone} />;
 }
 
-export default function HskMockPage() {
-  const [questions, setQuestions] = useState<HskMockQuestion[]>([]);
-  const [index, setIndex] = useState(0);
-  const [choice, setChoice] = useState<number | null>(null);
-  const [answers, setAnswers] = useState<{ questionId: string; chosenIndex: number }[]>([]);
-  const [result, setResult] = useState<HskMockResult | null>(null);
-  const [timeLeft, setTimeLeft] = useState(TOTAL_TIME_SEC);
-  const [timeExpired, setTimeExpired] = useState(false);
-  const submitted = useRef(false);
-  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+function ExamRoom({ milestone }: { milestone: string | null }) {
+  const [track, setTrack] = useState<Track>("HSK 3.0");
+  const [selected, setSelected] = useState("");
+  const [attempt, setAttempt] = useState<Attempt>();
+  const [oral, setOral] = useState<OralTask>();
+  const [now] = useState(() => Date.now());
+  const { state } = useStudyState();
+  const timeline = assessmentTimeline(state.results);
+  const age = timeline.baseline ? dayDifference(timeline.baseline.at, now) : 0;
+  const day = milestones.find(value => String(value) === milestone);
+  const canStartAnchor = day !== undefined && !timeline.rows.find(row => row.day === day)?.attempt &&
+    (day === 0 || Boolean(timeline.baseline) && age >= day);
+  const oralOptions = track === "HSK Speaking" ? speakingTasks : track === "HSKK" ? hskkTasks : [];
+  const options = track === "HSK 3.0" ? modernPapers : track === "HSK 2.0" ? legacyPapers :
+    track === "TOCFL" ? [tocflPaper] : oralOptions;
+  const id = options.some(option => option.id === selected) ? selected : options[0].id;
 
-  useEffect(() => {
-    setQuestions(shuffle(getHSK1MockQuestions()));
-    setIndex(0); setChoice(null); setAnswers([]); setResult(null); setTimeLeft(TOTAL_TIME_SEC);
-    setTimeExpired(false); submitted.current = false;
-    if (timer.current) clearInterval(timer.current);
-    timer.current = setInterval(() => {
-      setTimeLeft((t) => {
-        if (t <= 1) { setTimeExpired(true); return 0; }
-        return t - 1;
-      });
-    }, 1000);
-    return () => { if (timer.current) clearInterval(timer.current); };
-  }, []);
-
-  const question = questions[index];
-  const listeningCount = questions.filter(q => q.part === "listening").length;
-  const readingCount = questions.filter(q => q.part === "reading").length;
-
-  const choose = useCallback((i: number) => {
-    if (choice !== null || !question) return;
-    setChoice(i);
-    setAnswers((prev) => {
-      const next = [...prev];
-      const ex = next.findIndex((x) => x.questionId === question.id);
-      if (ex >= 0) next[ex] = { questionId: question.id, chosenIndex: i };
-      else next.push({ questionId: question.id, chosenIndex: i });
-      return next;
-    });
-  }, [choice, question]);
-
-  const finish = useCallback(() => {
-    if (submitted.current) return;
-    submitted.current = true;
-    if (timer.current) clearInterval(timer.current);
-    const scored = scoreHSK1Mock(answers);
-    logSession({ type: "test", score: scored.score, total: scored.total, examId: "hsk1-mock-v1", examKind: "hsk-mock" }, Math.round((scored.score / scored.total) * 120));
-    setResult(scored);
-  }, [answers]);
-
-  const next = useCallback(() => {
-    if (!question || choice === null || submitted.current) return;
-    if (index + 1 >= questions.length) {
-      finish();
+  function start() {
+    if (milestone !== null) {
+      if (canStartAnchor) setAttempt({ paper: anchorPaper, deadline: examDeadline(anchorPaper.seconds), milestone: day });
       return;
     }
-    setIndex((p) => p + 1); setChoice(null);
-  }, [answers, choice, finish, index, question, questions.length]);
-
-  const formatTime = (sec: number) => {
-    const m = Math.floor(sec / 60);
-    const s = sec % 60;
-    return `${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`;
-  };
-
-  if (!question && !result) return <Loader2 className="mx-auto h-6 w-6 animate-spin" />;
-
-  if (result) {
-    const label = result.passed ? "ĐẠT" : "CHƯA ĐẠT";
-    return (
-      <div className="mx-auto max-w-2xl space-y-4 p-4 md:p-8">
-        <div className="rounded-xl border border-border bg-card p-5">
-          <h2 className="text-lg font-bold mb-2">Kết quả thi thử HSK 1</h2>
-          <p className="text-sm text-muted-foreground">
-            Cấp HSK 1 · phiên bản {result.version} · 40 câu (20 nghe + 20 đọc) · {result.score}/{result.total} đúng ({result.percent}%)
-          </p>
-          <div className="mt-3 flex items-center gap-2">
-            <span className={cn("text-sm font-semibold", result.passed ? "text-emerald-600" : "text-red-600")}>
-              {result.passed ? <CheckCircle2 className="h-3.5 w-3.5" /> : <XCircle className="h-3.5 w-3.5" />} {label}
-            </span>
-            <span className="text-xs text-muted-foreground">Ngưỡng đạt: 60% (24/40)</span>
-          </div>
-          <div className="mt-3 grid gap-2 sm:grid-cols-2 text-sm">
-            <div className="rounded border p-2">
-              <div className="text-xs text-muted-foreground">Nghe</div>
-              <div className="font-medium">{result.listeningScore}/20</div>
-            </div>
-            <div className="rounded border p-2">
-              <div className="text-xs text-muted-foreground">Đọc</div>
-              <div className="font-medium">{result.readingScore}/20</div>
-            </div>
-          </div>
-          <div className="mt-4 space-y-2 text-sm">
-            {result.detail.map((d) => {
-              const q = questions.find((x) => x.id === d.id);
-              return (
-                <div key={d.id} className="flex items-start justify-between gap-2 border-b pb-2 last:border-0">
-                  <div className="flex-1 truncate">{q?.prompt ?? d.id}</div>
-                  <span className={cn("text-xs font-semibold", d.correct ? "text-emerald-600" : "text-red-600")}>
-                    {d.correct ? <CheckCircle2 className="h-3.5 w-3.5" /> : <XCircle className="h-3.5 w-3.5" />}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-          <p className="mt-3 text-xs text-muted-foreground">
-            Gợi ý: {result.passed ? "Bạn đã nắm vững HSK 1, có thể tiếp tục HSK 2." : "Hãy ôn lại từ vựng và ngữ pháp HSK 1 trước khi làm đề mới."}
-          </p>
-        </div>
-        <div className="flex gap-3">
-          <Button size="lg" className="flex-1" onClick={() => { submitted.current = false; setResult(null); setIndex(0); setChoice(null); setAnswers([]); setTimeLeft(TOTAL_TIME_SEC); setTimeExpired(false); }}><RefreshCw className="h-4 w-4 mr-2" />Làm lại đề</Button>
-          <Link href="/dashboard"><Button variant="outline" size="lg" className="flex-1"><ArrowRight className="h-4 w-4 mr-2" />Về trang chủ</Button></Link>
-        </div>
-      </div>
-    );
+    const option = options.find(item => item.id === id);
+    if (!option) return;
+    if ("questions" in option) setAttempt({ paper: option, deadline: examDeadline(option.seconds), milestone: null });
+    else setOral(option);
   }
 
-  const pct = Math.round(((index + 1) / questions.length) * 100);
-  const minutesLeft = Math.floor(timeLeft / 60);
-  const secondsLeft = timeLeft % 60;
-  return (
-    <div className="mx-auto max-w-md space-y-5 p-4 md:p-8">
-      <div className="flex items-center gap-2"><Trophy className="h-5 w-5 text-primary" /><h1 className="text-xl font-bold">Thi thử HSK 1</h1></div>
-      <p className="text-sm text-muted-foreground">
-        40 câu (20 nghe + 20 đọc) · {listeningCount} nghe + {readingCount} đọc · hạn {minutesLeft.toString().padStart(2, "0")}:{secondsLeft.toString().padStart(2, "0")} · ngưỡng đạt 60%
-      </p>
-      {timeExpired && <p className="text-sm text-destructive font-medium">Hết giờ. Bài sẽ được nộp tự động.</p>}
-      <div className="h-1.5 rounded-full bg-muted w-full"><div className="h-full rounded-full bg-primary" style={{ width: `${pct}%` }} /></div>
-      <div className="text-xs text-muted-foreground text-right">{index + 1}/{questions.length}</div>
-
-      <div className="rounded-xl border border-border bg-card p-5">
-        <p className="text-sm text-muted-foreground mb-3">
-          {question.part === "listening" ? "Nghe và chọn nghĩa đúng." : question.part === "reading" ? "Đọc và chọn đáp án đúng." : question.prompt}
-        </p>
-        {question.part === "listening" && question.hanzi && <Button variant="outline" onClick={() => speakChinese(question.hanzi!)}>Nghe câu hỏi</Button>}
-        {question.part !== "listening" && question.hanzi && <p className="text-3xl font-mono font-bold mb-3">{question.hanzi}</p>}
-        {question.part !== "listening" && question.pinyin && <p className="text-xs text-muted-foreground mb-3">{question.pinyin}</p>}
-        <div className="grid gap-2 sm:grid-cols-2">
-          {question.options.map((opt, i) => {
-            const isCorrect = choice !== null && i === question.answer;
-            const isChosen = choice === i;
-            return (
-              <Button key={i} type="button" onClick={() => choose(i)} disabled={choice !== null || timeExpired}
-                className={cn("flex items-center justify-between rounded-xl border px-4 py-3 text-left text-sm transition",
-                  choice === null ? "border-border bg-white hover:border-primary/50 hover:bg-primary/5"
-                    : isCorrect ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-                      : isChosen ? "border-red-300 bg-red-50 text-red-700" : "border-border bg-white opacity-60")}>
-                <span>{opt}</span>
-                {choice !== null && isCorrect && <CheckCircle2 className="h-4 w-4" />}
-                {choice !== null && isChosen && !isCorrect && <XCircle className="h-4 w-4" />}
-              </Button>
-            );
-          })}
-        </div>
-        {choice !== null && (
-          <div className="mt-3 space-y-2">
-            <p className={cn("rounded-xl p-2 text-xs", choice === question.answer ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-red-50 text-red-700 border-red-200")}>
-              {choice === question.answer ? "Chính xác!" : "Chưa đúng."}
-            </p>
-            <p className="text-xs text-muted-foreground">{question.explanation}</p>
+  return <div className="mx-auto max-w-4xl space-y-5">
+    <header className="flex flex-wrap items-center justify-between gap-2">
+      <h1 className="text-2xl font-bold text-primary">Luyện thi</h1>
+      <Link className="text-sm underline" href="/assessment">Mốc đánh giá và chứng nhận</Link>
+    </header>
+    {attempt ? <TimedPaper attempt={attempt} onExit={() => setAttempt(undefined)} />
+      : oral ? <><Button variant="outline" size="sm" onClick={() => setOral(undefined)}>Chọn đề khác</Button><OralPractice key={oral.id} task={oral} /></>
+      : <section className="space-y-3 rounded-xl border bg-card p-4">
+        {milestone !== null ? <>
+          <h2 className="font-semibold">{day === 0 ? "Đo baseline" : day !== undefined ? `Đánh giá ngày ${day}` : "Mốc không hợp lệ"}</h2>
+          <p className="text-sm">{canStartAnchor ? "Bài đối chiếu gồm 6 câu nghe và đọc, dùng chung cho các mốc." : "Mốc này đã hoàn thành hoặc chưa đến hạn."}</p>
+          <Button onClick={start} disabled={!canStartAnchor}>Bắt đầu đo</Button>
+          <Link className="ml-3 text-sm underline" href="/hsk-mock">Về chọn đề luyện</Link>
+        </> : <>
+          <p className="text-sm text-muted-foreground">Đề tự biên soạn để luyện kỹ năng. Thời lượng và điểm trong app dùng cho luyện tập.</p>
+          <div className="flex flex-wrap gap-2 text-sm">
+            <label>Loại đề{" "}<select value={track} className="rounded border bg-background p-2" onChange={event => {
+              const next = tracks.find(value => value === event.target.value);
+              if (next) { setTrack(next); setSelected(""); }
+            }}>{tracks.map(value => <option key={value}>{value}</option>)}</select></label>
+            <label>Cấp đề{" "}<select value={id} className="rounded border bg-background p-2" onChange={event => setSelected(event.target.value)}>
+              {options.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}</select></label>
           </div>
-        )}
-      </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button onClick={start}>Bắt đầu</Button>
+            <a className="text-sm underline" href={track === "TOCFL" ? "https://tocfl.edu.tw/" : "https://www.chinesetest.cn/hsk"}
+              target="_blank" rel="noopener noreferrer">Thông tin kỳ thi chính thức</a>
+          </div>
+        </>}
+      </section>}
+  </div>;
+}
 
-      <div className="flex gap-3">
-        {choice !== null && (
-          <Button onClick={next} className="flex-1" disabled={timeExpired}>
-            {index + 1 >= questions.length ? (timeExpired ? "Nộp bài (hết giờ)" : "Xem kết quả") : "Câu tiếp"}<ArrowRight className="h-4 w-4 ml-2" />
-          </Button>
-        )}
-        {choice === null && <Button variant="outline" size="sm" disabled>Chọn đáp án để tiếp</Button>}
-      </div>
+function TimedPaper({ attempt, onExit }: { attempt: Attempt; onExit: () => void }) {
+  const { paper, deadline, milestone } = attempt;
+  const [index, setIndex] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [seconds, setSeconds] = useState(() => remaining(deadline, Date.now()));
+  const [result, setResult] = useState<ReturnType<typeof gradePaper>>();
+  const [timedOut, setTimedOut] = useState(false);
+  const [writing, setWriting] = useState("");
+  const [saved, setSaved] = useState(false);
+  const submitted = useRef(false);
+  const { play, stop, playback, error: audioError } = useLessonAudio();
+  const question = paper.questions[index];
+
+  const finish = useCallback((expired: boolean) => {
+    if (submitted.current) return;
+    submitted.current = true;
+    stop();
+    const score = gradePaper(paper.questions, answers);
+    setSaved(logSession({ type: "test", score: score.correct, total: score.total,
+      examId: milestone === null ? paper.id : anchorId(milestone), examKind: milestone === null ? "hsk-mock" : "periodic" }, score.correct * 2));
+    setTimedOut(expired);
+    setResult(score);
+  }, [answers, milestone, paper, stop]);
+
+  useEffect(() => {
+    if (result) return;
+    const timer = window.setInterval(() => {
+      const time = remaining(deadline, Date.now());
+      setSeconds(time);
+      if (!time) finish(true);
+    }, 200);
+    return () => clearInterval(timer);
+  }, [deadline, finish, result]);
+
+  if (result) {
+    const weaker = result.parts.listening.correct / Math.max(1, result.parts.listening.total) <
+      result.parts.reading.correct / Math.max(1, result.parts.reading.total) ? "listening" : "reading";
+    return <div className="space-y-4">
+      <section className="space-y-3 rounded-xl border bg-card p-4">
+        <h2 className="text-lg font-semibold">Kết quả · {paper.label}</h2>
+        <p role="status">{timedOut ? "Hết giờ, đã tự nộp. " : ""}{result.correct}/{result.total} câu đúng · {percent(result.correct, result.total)}%</p>
+        {!saved && <p role="status" className="text-sm">Thiết bị chưa lưu được lượt làm bài này.</p>}
+        <div className="grid grid-cols-2 gap-3 text-sm">
+          <p className="rounded border p-2">Nghe · {result.parts.listening.correct}/{result.parts.listening.total}</p>
+          <p className="rounded border p-2">Đọc · {result.parts.reading.correct}/{result.parts.reading.total}</p>
+        </div>
+        <p className="text-sm">{result.wrong.length ? "Ôn các câu sai và luyện lại kỹ năng có tỷ lệ đúng thấp hơn." : "Bạn đã trả lời đúng tất cả câu."}</p>
+        {result.wrong.length > 0 && <Link className="text-sm underline" href={weaker === "listening" ? "/dictation" : "/reading"}>
+          Luyện thêm {weaker === "listening" ? "nghe" : "đọc"}
+        </Link>}
+        {result.wrong.length > 0 && <details className="text-sm">
+          <summary className="cursor-pointer">Xem lại câu sai hoặc bỏ trống</summary>
+          <ul className="mt-2 space-y-2">{result.wrong.map(item => <li key={item.id} className="rounded border p-2">
+            <p lang="zh">{item.text}</p>
+            <p>{item.prompt} · Đáp án {item.options[item.correct]}</p>
+            <p>{item.explanation}</p>
+          </li>)}</ul>
+        </details>}
+        <Button variant="outline" onClick={onExit}>Chọn đề khác</Button>
+      </section>
+      {paper.writingTask && <AssessmentResponse mode="writing" taskId={paper.id} prompt={paper.writingTask} recordedText={writing} />}
+    </div>;
+  }
+
+  function navigate(step: number) {
+    if (!remaining(deadline, Date.now())) { finish(true); return; }
+    stop();
+    setIndex(step);
+  }
+
+  return <section className="space-y-4 rounded-xl border bg-card p-4">
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <h2 className="font-semibold">{paper.label}</h2>
+      <span className="font-mono" aria-label="Thời gian còn lại">{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</span>
     </div>
-  );
+    <p className="text-sm text-muted-foreground">Câu {index + 1}/{paper.questions.length} · Đã chọn {Object.keys(answers).length} câu</p>
+    <div className="space-y-3">
+      <p className="font-medium">{question.prompt}</p>
+      {question.part === "listening"
+        ? <Button variant="outline" onClick={() => playback ? stop() : play([{ key: `assessment-${question.id}`, text: question.text }], 1)}>
+          {playback ? "Dừng audio" : "Nghe câu hỏi"}
+        </Button>
+        : question.text && !question.prompt.includes(question.text) && <p lang="zh" className="hanzi text-xl">{question.text}</p>}
+      {audioError && <p role="status" className="text-sm">{audioError}</p>}
+      <fieldset className="grid gap-2">
+        <legend className="sr-only">Chọn đáp án</legend>
+        {question.options.map((choice, position) => <label key={position} className="flex items-center gap-2 rounded border p-2">
+          <input type="radio" name={question.id} checked={answers[question.id] === position} onChange={() => {
+            if (!remaining(deadline, Date.now())) finish(true);
+            else setAnswers(previous => ({ ...previous, [question.id]: position }));
+          }} /> {choice}
+        </label>)}
+      </fieldset>
+    </div>
+    {paper.writingTask && <details className="space-y-2 rounded border p-3">
+      <summary className="cursor-pointer font-medium">Phần viết</summary>
+      <p className="text-sm">{paper.writingTask}</p>
+      <label className="grid gap-1 text-sm">Bài viết tiếng Trung
+        <textarea lang="zh" rows={4} maxLength={3000} value={writing} className="rounded border bg-background p-2"
+          onChange={event => {
+            if (!remaining(deadline, Date.now())) finish(true);
+            else setWriting(event.target.value);
+          }} />
+      </label>
+    </details>}
+    <div className="flex flex-wrap gap-2">
+      <Button variant="outline" disabled={index === 0} onClick={() => navigate(index - 1)}>Câu trước</Button>
+      <Button variant="outline" disabled={index + 1 === paper.questions.length} onClick={() => navigate(index + 1)}>Câu tiếp</Button>
+      <Button onClick={() => finish(!remaining(deadline, Date.now()))}>Nộp bài</Button>
+    </div>
+  </section>;
 }

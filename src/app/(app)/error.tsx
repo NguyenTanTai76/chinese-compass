@@ -1,10 +1,13 @@
-"use client";
-export default function Error({ error, reset }: { error: Error; reset: () => void }) {
-  return (
-    <div className="p-6 text-center">
-      <h2 className="text-lg font-bold text-primary">Đã xảy ra lỗi</h2>
-      <p className="text-sm text-muted-foreground mt-2">{error.message}</p>
-      <button onClick={reset} className="mt-4 rounded bg-primary px-4 py-2 text-white">Thử lại</button>
-    </div>
-  );
+﻿"use client";
+
+import { useEffect } from "react";
+import { reportClientError } from "@/components/client-observability";
+import { Button } from "@/components/ui/button";
+
+export default function StudyError({ reset }: { reset: () => void }) {
+  useEffect(() => reportClientError("react-boundary"), []);
+  return <section className="space-y-3 rounded-xl border bg-card p-5" role="alert">
+    <h1 className="font-semibold">Chưa mở được bài này</h1>
+    <Button onClick={reset}>Thử lại</Button>
+  </section>;
 }

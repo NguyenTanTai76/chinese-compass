@@ -1,0 +1,71 @@
+[
+  {
+    "id": "p9-hsk1-family",
+    "level": 1,
+    "title": "Gia đình tôi",
+    "kind": "reading",
+    "lines": [
+      {
+        "zh": "我家有三口人。",
+        "vi": "Nhà tôi có ba người.",
+        "pinyin": "wǒ jiā yǒu sān kǒu rén"
+      },
+      {
+        "zh": "我爸爸是老师。",
+        "vi": "Bố tôi là giáo viên.",
+        "pinyin": "wǒ bà ba shì lǎo shī"
+      },
+      {
+        "zh": "我妈妈喜欢喝茶。",
+        "vi": "Mẹ tôi thích uống trà.",
+        "pinyin": "wǒ mā ma xǐ huan hē chá"
+      }
+    ]
+  },
+  {
+    "id": "p9-hsk2-school",
+    "level": 2,
+    "title": "Đến trường",
+    "kind": "reading",
+    "lines": [
+      {
+        "zh": "我早上八点去学校。",
+        "vi": "Tôi đến trường lúc tám giờ sáng.",
+        "pinyin": "wǒ zǎo shàng bā diǎn qù xué xiào"
+      },
+      {
+        "zh": "今天我和朋友一起去。",
+        "vi": "Hôm nay tôi đi cùng bạn.",
+        "pinyin": "jīn tiān wǒ hé péng yǒu yī qǐ qù"
+      },
+      {
+        "zh": "下午我们一起看书。",
+        "vi": "Buổi chiều chúng tôi đọc sách cùng nhau.",
+        "pinyin": "xià wǔ wǒ men yī qǐ kàn shū"
+      }
+    ]
+  },
+  {
+    "id": "p9-hsk3-weekend",
+    "level": 3,
+    "title": "Kế hoạch cuối tuần",
+    "kind": "reading",
+    "lines": [
+      {
+        "zh": "周末我们打算去公园。",
+        "vi": "Cuối tuần chúng tôi định đi công viên.",
+        "pinyin": "zhōu mò wǒ men dǎ suàn qù gōng yuán"
+      },
+      {
+        "zh": "如果下雨，我们就去图书馆。",
+        "vi": "Nếu trời mưa, chúng tôi sẽ đến thư viện.",
+        "pinyin": "rú guǒ xià yǔ wǒ men jiù qù tú shū guǎn"
+      },
+      {
+        "zh": "你想和我们一起去吗？",
+        "vi": "Bạn có muốn đi cùng chúng tôi không?",
+        "pinyin": "nǐ xiǎng hé wǒ men yī qǐ qù ma"
+      }
+    ]
+  }
+]

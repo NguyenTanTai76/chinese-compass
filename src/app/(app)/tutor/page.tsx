@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
+import { ResourceMenu } from "@/components/resources/resource-tools";
 import { useAuth } from "@/lib/auth/context";
 import { LEVELS } from "@/lib/content/speaking";
 import type { VocabEntry } from "@/lib/content/vocab";
@@ -155,6 +156,7 @@ function Tutor({ owner, context }: { owner: string; context?: { kind: string; id
             <Button variant="ghost" size="sm" onClick={() => void navigator.clipboard.writeText(turn.reply.answer).then(
               () => setNotice("Đã sao chép."), () => setNotice("Chưa sao chép được."),
             )}>Sao chép</Button>
+            {turn.reply.word && <ResourceMenu word={turn.reply.word.hanzi} />}
             {turn.reply.word && <Button variant="outline" size="sm" onClick={() => {
               if (turn.reply.word) setNotice(saveCard(turn.reply.word) ? "Đã lưu từ." : "Từ đã lưu hoặc đang chờ mở dữ liệu.");
             }}>Lưu từ {turn.reply.word.hanzi}</Button>}

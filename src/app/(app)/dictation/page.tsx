@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   CheckCircle2,
@@ -22,7 +22,8 @@ import { Button } from "@/components/ui/button";
 import { DICTATION_ITEMS } from "@/lib/content/dictation";
 import { diffChars, scorePercent } from "@/lib/text";
 import { PASS_THRESHOLD } from "@/lib/types";
-import { speakChinese, stopSpeaking } from "@/lib/speech";
+import { useLessonAudio } from "@/lib/use-lesson-audio";
+import { getStudyClip } from "@/lib/content/study-audio";
 import { cn } from "@/lib/utils";
 
 type HistoryItem = {
@@ -45,8 +46,8 @@ const MAX_HISTORY = 50;
 function loadHistory(): HistoryItem[] {
   if (typeof window === "undefined") return [];
   try {
-    const data = localStorage.getItem(STORAGE_KEY);
-    return data ? JSON.parse(data) : [];
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
+    return Array.isArray(data) ? data : [];
   } catch {
     return [];
   }
@@ -62,49 +63,46 @@ function saveHistory(history: HistoryItem[]) {
 }
 
 export default function DictationPage() {
-  const [order, setOrder] = useState(DICTATION_ITEMS);
-  const [index, setIndex] = useState(0);
   const lesson = useSearchParams().get("lesson");
-  useEffect(() => {
-    const index = DICTATION_ITEMS.findIndex((item) => item.id === lesson);
-    if (index >= 0) setIndex(index);
-  }, [lesson]);
+  return <DictationExercise key={lesson ?? ""} lesson={lesson} />;
+}
+
+const voiceNames: Record<string, string> = {
+  "zh-CN-XiaoxiaoNeural": "Nữ · Phổ thông Trung Quốc",
+  "zh-CN-YunxiNeural": "Nam · Phổ thông Trung Quốc",
+  "zh-TW-HsiaoChenNeural": "Nữ · Quan thoại Đài Loan",
+};
+
+function DictationExercise({ lesson }: { lesson: string | null }) {
+  const [level, setLevel] = useState(() => DICTATION_ITEMS.find(item => item.id === lesson)?.level ?? 1);
+  const [index, setIndex] = useState(() => {
+    const target = DICTATION_ITEMS.find(item => item.id === lesson);
+    return target ? DICTATION_ITEMS.filter(item => item.level === target.level).indexOf(target) : 0;
+  });
   const [input, setInput] = useState("");
   const [checked, setChecked] = useState(false);
   const [revealed, setRevealed] = useState(false);
-  const [playing, setPlaying] = useState(false);
+  const [rate, setRate] = useState(1);
+  const [repeat, setRepeat] = useState(false);
+  const [showPinyin, setShowPinyin] = useState(true);
+  const [showTranslation, setShowTranslation] = useState(true);
+  const [mode, setMode] = useState<"write" | "meaning">("write");
+  const [choice, setChoice] = useState("");
   const [stats, setStats] = useState({ attempts: 0, correct: 0, totalScore: 0 });
-  const [history, setHistory] = useState<HistoryItem[]>([]);
+  const [history, setHistory] = useState(loadHistory);
   const [showHistory, setShowHistory] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
 
-  const item = order[index % order.length];
-
-  useEffect(() => {
-    setHistory(loadHistory());
-  }, []);
-
-  useEffect(() => {
-    const shuffled = [...DICTATION_ITEMS];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    setOrder(shuffled);
-  }, []);
-
-  useEffect(() => {
-    return () => stopSpeaking();
-  }, []);
-
-  const play = useCallback(
-    async (rate: number) => {
-      setPlaying(true);
-      await speakChinese(item.hanzi, rate);
-      setPlaying(false);
-    },
-    [item.hanzi],
-  );
+  const order = DICTATION_ITEMS.filter(item => item.level === level);
+  const item = order[index];
+  const { playback, stop, play: playAudio, error: audioError } = useLessonAudio();
+  const key = `dictation-${item.id}`;
+  const clip = getStudyClip(key, item.hanzi);
+  const playing = Boolean(playback);
+  const play = (speed = rate) => playAudio([{ key, text: item.hanzi }], speed, { repeat });
+  const distractors = [...new Set(order.map(candidate => candidate.meaningVi))]
+    .filter(value => value !== item.meaningVi).slice(0, 3);
+  distractors.splice(index % (distractors.length + 1), 0, item.meaningVi);
 
   const diff = useMemo(
     () => (checked ? diffChars(item.hanzi, input) : null),
@@ -147,17 +145,23 @@ export default function DictationPage() {
     });
   }, [input, item.id, item.hanzi, item.pinyin, item.meaningVi, item.level, revealed]);
 
-  const next = useCallback(() => {
-    stopSpeaking();
+  function reset() {
+    stop();
     setInput("");
     setChecked(false);
     setRevealed(false);
+    setChoice("");
+  }
+
+  function next() {
+    reset();
     setIndex((prev) => (prev + 1) % order.length);
     requestAnimationFrame(() => inputRef.current?.focus());
-  }, [order.length]);
+  }
 
   const retry = useCallback(() => {
     setChecked(false);
+    setRevealed(false);
     setInput("");
     requestAnimationFrame(() => inputRef.current?.focus());
   }, []);
@@ -187,6 +191,24 @@ export default function DictationPage() {
           <Clock className="h-4 w-4 mr-1" /> {showHistory ? "Ẩn lịch sử" : "Lịch sử"}
         </Button>
       </header>
+
+      <div className="flex flex-wrap items-center gap-3 text-sm">
+        <label>Cấp HSK{" "}
+          <select value={level} className="rounded border bg-card p-2" onChange={event => {
+            reset(); setLevel(Number(event.target.value) as typeof level); setIndex(0);
+          }}>
+            {[...new Set(DICTATION_ITEMS.map(item => item.level))].sort((a, b) => a - b)
+              .map(value => <option key={value} value={value}>HSK {value}</option>)}
+          </select>
+        </label>
+        <label>Bài luyện{" "}
+          <select value={mode} className="rounded border bg-card p-2" onChange={event => {
+            reset(); setMode(event.target.value === "meaning" ? "meaning" : "write");
+          }}>
+            <option value="write">Chép chính tả</option><option value="meaning">Nghe chọn nghĩa</option>
+          </select>
+        </label>
+      </div>
 
       <div className="grid grid-cols-3 gap-3">
         {[
@@ -273,29 +295,46 @@ export default function DictationPage() {
             )}
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2">
-            <Button onClick={() => play(0.95)} disabled={playing}>
-              <Volume2 className="h-4 w-4" /> Nghe
+            <Button onClick={playing ? stop : () => play()}>
+              <Volume2 className="h-4 w-4" /> {playing ? "Dừng" : "Nghe"}
             </Button>
             <Button
               variant="secondary"
-              onClick={() => play(0.6)}
+              onClick={() => play(0.5)}
               disabled={playing}
             >
               <Turtle className="h-4 w-4" /> Nghe chậm
             </Button>
           </div>
+          <div className="flex flex-wrap items-center justify-center gap-3 text-sm">
+            <label>Tốc độ{" "}<select className="rounded border bg-background p-1" value={rate}
+              onChange={event => { stop(); setRate(Number(event.target.value)); }}>
+              {[0.5, 0.75, 1, 1.25, 1.5].map(value => <option key={value} value={value}>{value}×</option>)}
+            </select></label>
+            <label><input type="checkbox" checked={repeat} onChange={event => { stop(); setRepeat(event.target.checked); }} /> Lặp câu</label>
+          </div>
           <p className="text-sm text-muted-foreground">
-            Gõ lại chính xác câu bạn nghe được
+            {playback?.source === "device" || !clip ? "Giọng thiết bị" : `Audio AI · ${voiceNames[clip.voice] ?? clip.voice}`}
           </p>
+          {audioError && <p role="status" className="text-sm">{audioError}</p>}
         </div>
 
-        <div className="mt-6">
+        {mode === "meaning" ? <div className="mt-6 space-y-3">
+          <p className="font-medium">Câu vừa nghe có nghĩa gì?</p>
+          {distractors.map(option => <Button key={option} variant="outline" disabled={Boolean(choice)}
+            className="mr-2 mb-2 h-auto whitespace-normal text-left" onClick={() => setChoice(option)}>{option}</Button>)}
+          {choice && <>
+            <p role="status">{choice === item.meaningVi ? "Đúng." : `Đáp án: ${item.meaningVi}`}</p>
+            <p lang="zh" className="hanzi">{item.hanzi}</p>
+            <Button onClick={next}>Câu tiếp</Button>
+          </>}
+        </div> : <div className="mt-6">
           <textarea
             ref={inputRef}
             value={input}
             onChange={(event) => setInput(event.target.value)}
             onKeyDown={(event) => {
-              if (event.key === "Enter" && !event.shiftKey) {
+              if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
                 event.preventDefault();
                 if (checked) next();
                 else check();
@@ -333,9 +372,9 @@ export default function DictationPage() {
               </>
             )}
           </div>
-        </div>
+        </div>}
 
-        {checked && diff && (
+        {mode === "write" && checked && diff && (
           <div className="mt-6 space-y-4 border-t border-border pt-6">
             {revealed ? (
               <div className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
@@ -379,15 +418,17 @@ export default function DictationPage() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => speakChinese(item.hanzi, 0.9)}
+                  onClick={() => play()}
                 >
                   <Volume2 className="h-4 w-4" /> Nghe lại
                 </Button>
               </div>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {item.pinyin}
-              </p>
-              <p className="mt-1 text-sm">{item.meaningVi}</p>
+              <div className="my-2 flex flex-wrap gap-3 text-sm">
+                <label><input type="checkbox" checked={showPinyin} onChange={event => setShowPinyin(event.target.checked)} /> Pinyin</label>
+                <label><input type="checkbox" checked={showTranslation} onChange={event => setShowTranslation(event.target.checked)} /> Dịch Việt</label>
+              </div>
+              {showPinyin && <p className="mt-1 text-sm text-muted-foreground">{item.pinyin}</p>}
+              {showTranslation && <p className="mt-1 text-sm">{item.meaningVi}</p>}
             </div>
           </div>
         )}

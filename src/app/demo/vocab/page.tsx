@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { ResourceMenu } from "@/components/resources/resource-tools";
 import { VOCAB } from "@/lib/content/vocab";
 import { PHRASES } from "@/lib/content/phrases";
 import { findSinoVietnamese } from "@/lib/content/sino-vietnamese";
@@ -34,7 +35,11 @@ function VocabFlashcards() {
 
   const saved = new Set(state.cards.map((word) => word.hanzi));
   const words = [...new Map([...state.cards, ...catalog].map((word) => [word.hanzi, word])).values()];
-  const isDue = (hanzi: string) => (state.reviews[hanzi]?.dueAt ?? (saved.has(hanzi) ? 0 : Infinity)) <= now;
+  const isDue = (hanzi: string) => {
+    const review = state.reviews[hanzi];
+    if (!review) return true;
+    return new Date(review.due).getTime() <= now;
+  };
   const dueTotal = words.filter((word) => isDue(word.hanzi)).length;
   const term = searchable(query.trim());
   const pool = words.filter((word) => {
@@ -151,11 +156,14 @@ function VocabFlashcards() {
               <div className="flex flex-wrap items-center justify-center gap-3 text-sm">
                 {/^\p{Script=Han}$/u.test(current.hanzi) && <Link className="underline" href={`/writing?lesson=${encodeURIComponent(current.hanzi)}`}>Xem nét</Link>}
                 <Button variant="outline" size="sm" disabled={saved.has(current.hanzi)} onClick={() => saveCard(current)}>Lưu từ</Button>
+                <ResourceMenu word={current.hanzi} />
                 <a className="underline" target="_blank" rel="noopener noreferrer" href={`https://youglish.com/pronounce/${encodeURIComponent(current.hanzi)}/chinese`}>Nghe trong ngữ cảnh</a>
               </div>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {reviewGrades.map((value) => {
-                  const days = scheduleReview(state.reviews[current.hanzi], value, now).interval;
+                  const review = state.reviews[current.hanzi];
+                  const nextReview = scheduleReview(review, value, now);
+                  const days = nextReview.scheduledDays;
                   return (
                     <Button key={value} variant="outline" className="h-auto min-h-12 flex-col py-2" onClick={() => grade(value)}>
                       {gradeLabel[value]} <span className="text-xs text-muted-foreground">{days ? `${days} ngày` : "10 phút"}</span>

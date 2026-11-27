@@ -2,7 +2,8 @@
 
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
+import { pinyin } from "pinyin-pro";
 import {
   Bookmark,
   BookmarkCheck,
@@ -15,12 +16,16 @@ import {
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { ResourceMenu } from "@/components/resources/resource-tools";
+import { ReadAloud } from "@/components/reading/read-aloud";
 import { READING_PASSAGES, type ReadingPassage } from "@/lib/content/reading";
+import { readingTranslations } from "@/lib/content/reading-translations";
+import { useLessonAudio } from "@/lib/use-lesson-audio";
 import type { VocabEntry } from "@/lib/content/vocab";
 import { addXp, logSession, saveCard, useStudyState } from "@/lib/progress";
 import { segmentText, isCjk } from "@/lib/segment";
 import { findSinoVietnamese } from "@/lib/content/sino-vietnamese";
-import { speakChinese, stopSpeaking } from "@/lib/speech";
+import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 
 type PopupWord = {
@@ -37,22 +42,61 @@ type PopupWord = {
 };
 
 export default function ReadingPage() {
-  const [passageIndex, setPassageIndex] = useState(0);
-  const [topic, setTopic] = useState("");
   const lesson = useSearchParams().get("lesson");
-  useEffect(() => {
-    const index = READING_PASSAGES.findIndex(item => item.id === lesson);
-    if (index >= 0) setPassageIndex(index);
-  }, [lesson]);
+  return <ReadingLibrary key={lesson ?? ""} lesson={lesson} />;
+}
+
+function ReadingLibrary({ lesson }: { lesson: string | null }) {
+  const [passageIndex, setPassageIndex] = useState(() => Math.max(0, READING_PASSAGES.findIndex(item => item.id === lesson)));
+  const [topic, setTopic] = useState("");
+  const [level, setLevel] = useState(0);
+  const filtered = READING_PASSAGES.map((item, index) => ({ item, index }))
+    .filter(({ item }) => (!level || item.level === level) && (!topic || item.topic === topic));
+  const current = filtered.find(({ index }) => index === passageIndex) ?? filtered[0];
+  return <div className="mx-auto max-w-4xl space-y-6">
+    <header className="space-y-1">
+      <h1 className="text-2xl font-bold text-primary">Đọc hiểu</h1>
+      <p className="text-sm text-muted-foreground">Nghe và đọc theo câu, hoặc chạm vào từ để tra và lưu vào flashcard.</p>
+    </header>
+    <div className="flex flex-wrap gap-3 text-sm">
+      <label>Cấp HSK{" "}
+        <select value={level} onChange={event => { setLevel(Number(event.target.value)); setTopic(""); }} className="rounded-md border bg-card p-2">
+          <option value={0}>Tất cả</option>
+          {[...new Set(READING_PASSAGES.map(item => item.level))].sort((a, b) => a - b)
+            .map(item => <option key={item} value={item}>HSK {item}</option>)}
+        </select>
+      </label>
+      <label>Chủ đề{" "}
+        <select value={topic} onChange={event => setTopic(event.target.value)} className="rounded-md border bg-card p-2">
+          <option value="">Tất cả</option>
+          {[...new Set(READING_PASSAGES.flatMap(item => (!level || item.level === level) && item.topic ? [item.topic] : []))].sort()
+            .map(item => <option key={item} value={item}>{item}</option>)}
+        </select>
+      </label>
+      {current && <label>Bài đọc{" "}
+        <select value={current.index} onChange={event => setPassageIndex(Number(event.target.value))} className="max-w-full rounded-md border bg-card p-2">
+          {filtered.map(({ item, index }) => <option key={index} value={index}>{item.title}</option>)}
+        </select>
+      </label>}
+    </div>
+    {current ? <ReadingExercise key={current.index} passage={current.item} /> : <p>Chưa có bài đọc phù hợp.</p>}
+  </div>;
+}
+
+function ReadingExercise({ passage }: { passage: ReadingPassage }) {
   const [popup, setPopup] = useState<PopupWord | null>(null);
-  const [fallbackPinyin, setFallbackPinyin] = useState<string | null>(null);
   const [translations, setTranslations] = useState<string[] | null>(null);
   const [translating, setTranslating] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const playerRef = useRef(false);
+  const [showPinyin, setShowPinyin] = useState(false);
+  const [showTranslation, setShowTranslation] = useState(false);
+  const [rate, setRate] = useState(1);
+  const [oralLine, setOralLine] = useState<number>();
+  const { playback, play, stop, error: audioError } = useLessonAudio();
+  const lines = passage.sentences.map((text, index) => ({ key: `reading-${passage.id}-${index}`, text }));
+  const fallbackPinyin = popup && !popup.entry ? pinyin(popup.word) : null;
+  const availableTranslations = readingTranslations[passage.id] ?? translations;
 
   const { state } = useStudyState();
-  const passage = READING_PASSAGES[passageIndex];
   const segments = useMemo(
     () => passage.sentences.map((sentence) => segmentText(sentence)),
     [passage],
@@ -62,48 +106,6 @@ export default function ReadingPage() {
     () => new Set(state.cards.map((card) => card.hanzi)),
     [state.cards],
   );
-
-  useEffect(() => {
-    setTranslations(null);
-    setPopup(null);
-    stopSpeaking();
-    playerRef.current = false;
-    setPlaying(false);
-  }, [passageIndex]);
-
-  useEffect(() => {
-    setFallbackPinyin(null);
-    const word = popup?.word;
-    if (!word || popup?.entry) return;
-    let cancelled = false;
-    void import("pinyin-pro")
-      .then(({ pinyin }) => {
-        if (!cancelled) setFallbackPinyin(pinyin(word));
-      })
-      .catch(() => {
-        // ignore pinyin errors
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [popup?.entry, popup?.word]);
-
-  const playAll = useCallback(async () => {
-    playerRef.current = true;
-    setPlaying(true);
-    for (const sentence of passage.sentences) {
-      if (!playerRef.current) break;
-      await speakChinese(sentence, 0.9);
-    }
-    playerRef.current = false;
-    setPlaying(false);
-  }, [passage.sentences]);
-
-  const stop = useCallback(() => {
-    playerRef.current = false;
-    setPlaying(false);
-    stopSpeaking();
-  }, []);
 
   const translate = useCallback(async () => {
     setTranslating(true);
@@ -119,6 +121,7 @@ export default function ReadingPage() {
         return;
       }
       setTranslations(data.translations);
+      setShowTranslation(true);
     } catch {
       toast.error("Mất kết nối, thử lại nhé");
     } finally {
@@ -128,7 +131,8 @@ export default function ReadingPage() {
 
   const lookupAi = useCallback(async () => {
     if (!popup) return;
-    setPopup({ ...popup, loading: true });
+    const pending = { ...popup, loading: true };
+    setPopup(pending);
     try {
       const res = await fetch("/api/lookup", {
         method: "POST",
@@ -144,11 +148,11 @@ export default function ReadingPage() {
       };
       if (!res.ok) {
         toast.error(data.error ?? "Không tra được từ này");
-        setPopup((prev) => (prev ? { ...prev, loading: false } : prev));
+        setPopup((prev) => prev === pending ? { ...pending, loading: false } : prev);
         return;
       }
       setPopup((prev) =>
-        prev
+        prev === pending
           ? {
               ...prev,
               loading: false,
@@ -163,7 +167,7 @@ export default function ReadingPage() {
       );
     } catch {
       toast.error("Mất kết nối, thử lại nhé");
-      setPopup((prev) => (prev ? { ...prev, loading: false } : prev));
+      setPopup((prev) => prev === pending ? { ...pending, loading: false } : prev);
     }
   }, [popup]);
 
@@ -191,48 +195,7 @@ export default function ReadingPage() {
   }, [passage.level, popup, sinoVietnamese]);
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
-      <header className="space-y-1">
-        <h1 className="text-2xl font-bold text-primary">Đọc hiểu</h1>
-        <p className="text-sm text-muted-foreground">
-          Chạm vào từ để xem nghĩa, nghe phát âm và lưu vào flashcard. Cần thì nhờ
-          AI tra từ hoặc dịch cả bài.
-        </p>
-      </header>
-
-      <label className="flex items-center gap-2 text-sm">
-        Chủ đề
-        <select value={topic} onChange={event => {
-          const selected = event.target.value;
-          setTopic(selected);
-          if (selected && passage.topic !== selected) {
-            setPassageIndex(READING_PASSAGES.findIndex(item => item.topic === selected));
-          }
-        }} className="rounded-md border border-border bg-card p-2">
-          <option value="">Tất cả</option>
-          {[...new Set(READING_PASSAGES.flatMap(item => item.topic ? [item.topic] : []))].map(item => (
-            <option key={item} value={item}>{item}</option>
-          ))}
-        </select>
-      </label>
-      <div className="flex flex-wrap gap-2">
-        {READING_PASSAGES.map((item, index) => (!topic || item.topic === topic) && (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setPassageIndex(index)}
-            className={cn(
-              "rounded-full border px-3 py-1.5 text-xs transition",
-              index === passageIndex
-                ? "border-primary bg-primary text-white"
-                : "border-border bg-card text-muted-foreground hover:border-primary/40",
-            )}
-          >
-            {item.title}
-          </button>
-        ))}
-      </div>
-
+    <div className="space-y-6">
       <section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -244,10 +207,13 @@ export default function ReadingPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button size="sm" onClick={playing ? stop : playAll}>
+            <Button size="sm" onClick={playback ? stop : () => play(lines, rate)}>
               <Volume2 className="h-4 w-4" />
-              {playing ? "Dừng" : "Nghe cả bài"}
+              {playback ? "Dừng" : "Nghe cả bài"}
             </Button>
+            <Button size="sm" variant="outline" aria-pressed={showPinyin} onClick={() => setShowPinyin(!showPinyin)}>Pinyin</Button>
+            {availableTranslations ? <Button size="sm" variant="outline" aria-pressed={showTranslation}
+              onClick={() => setShowTranslation(!showTranslation)}>Dịch Việt</Button> :
             <Button
               size="sm"
               variant="secondary"
@@ -260,14 +226,26 @@ export default function ReadingPage() {
                 <Languages className="h-4 w-4" />
               )}
               Dịch bằng AI
-            </Button>
+            </Button>}
           </div>
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
+          <label>Tốc độ{" "}<select className="rounded border bg-background p-1" value={rate}
+            onChange={event => { stop(); setRate(Number(event.target.value)); }}>
+            {[0.5, 0.75, 1, 1.25, 1.5].map(value => <option key={value} value={value}>{value}×</option>)}
+          </select></label>
+          {playback && <p role="status">{playback.phase === "loading" ? "Đang tải câu" : "Đang đọc câu"} {playback.index + 1} · {playback.source === "clip" ? "Audio AI" : "Giọng thiết bị"}</p>}
+          {audioError && <p role="status">{audioError}</p>}
         </div>
 
         <div className="mt-6 space-y-4">
           {segments.map((line, lineIndex) => (
-            <div key={lineIndex} className="space-y-1">
-              <p className="hanzi flex flex-wrap gap-1 text-2xl leading-relaxed">
+            <div key={lineIndex} aria-current={playback?.phase === "speaking" && playback.index === lineIndex ? "true" : undefined}
+              className="space-y-1 rounded-lg border border-transparent p-2 transition-colors aria-[current=true]:border-primary/40 aria-[current=true]:bg-primary/10">
+              <div className="flex items-start gap-2">
+                <button type="button" className="mt-2 rounded p-1 text-primary hover:bg-primary/10" aria-label={`Nghe câu ${lineIndex + 1}`}
+                  onClick={() => play(lines, rate, { start: lineIndex, lineOnly: true })}><Volume2 className="h-4 w-4" /></button>
+              <p lang="zh" className="hanzi flex flex-wrap gap-1 text-2xl leading-relaxed">
                 {line.map((segment, segmentIndex) =>
                   isCjk(segment.text) ? (
                     <button
@@ -294,9 +272,11 @@ export default function ReadingPage() {
                   ),
                 )}
               </p>
-              {translations?.[lineIndex] && (
+              </div>
+              {showPinyin && <p className="pl-7 text-sm text-muted-foreground">{pinyin(passage.sentences[lineIndex])}</p>}
+              {showTranslation && availableTranslations?.[lineIndex] && (
                 <p className="text-sm text-muted-foreground">
-                  {translations[lineIndex]}
+                  {availableTranslations[lineIndex]}
                 </p>
               )}
             </div>
@@ -306,6 +286,18 @@ export default function ReadingPage() {
         <p className="mt-4 text-xs text-muted-foreground">
           Chữ tô vàng là từ bạn đã lưu vào flashcard.
         </p>
+      </section>
+
+      <section className="space-y-2 rounded-xl border bg-card p-4">
+        <h3 className="font-semibold">Đọc thành tiếng</h3>
+        <label className="text-sm">Câu mẫu{" "}
+          <select value={oralLine ?? ""} className="rounded border bg-background p-1"
+            onChange={event => setOralLine(event.target.value === "" ? undefined : Number(event.target.value))}>
+            <option value="">Chọn câu</option>
+            {lines.map((line, index) => <option key={line.key} value={index}>Câu {index + 1}</option>)}
+          </select>
+        </label>
+        {oralLine !== undefined && <ReadAloud key={oralLine} sentence={passage.sentences[oralLine]} onStart={stop} />}
       </section>
 
       {passage.check && <ReadingCheck key={passage.id} passageId={passage.id} check={passage.check} />}
@@ -352,6 +344,10 @@ export default function ReadingPage() {
               <Button size="sm" variant="secondary" onClick={() => speakChinese(popup.word, 0.85)}>
                 <Volume2 className="h-4 w-4" /> Nghe
               </Button>
+              <Link className="self-center rounded px-2 py-1 text-sm underline" href={`/dictionary?q=${encodeURIComponent(popup.word)}`}>
+                Tra từ điển ngoại tuyến
+              </Link>
+              <ResourceMenu key={popup.word} word={popup.word} />
               {!popup.entry && !popup.ai && (
                 <Button size="sm" variant="outline" onClick={lookupAi} disabled={popup.loading}>
                   {popup.loading ? (

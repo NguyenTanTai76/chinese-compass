@@ -5,17 +5,18 @@ import { useAuth } from "@/lib/auth/context";
 import { buildStudyState, isProgressEvent, type Flashcard, type ProgressEvent, type ReviewGrade, type SessionInput } from "./progress-model";
 
 export type { ExamKind, Flashcard, SessionInput, SessionResult, StudyState } from "./progress-model";
+export { isProgressEvent } from "./progress-model";
 
 const EVENT = "cc-progress";
 type Cache = { remote: ProgressEvent[]; pending: ProgressEvent[]; lastSync: number };
 type NewEvent = ProgressEvent extends infer T ? T extends ProgressEvent ? Omit<T, "id" | "at"> : never : never;
 
 let activeOwner: string | undefined;
-const cacheKey = (owner: string) => `cc_progress_v2:${owner}`;
-const pendingPrefix = (owner: string) => `cc_progress_outbox_v2:${owner}:`;
+export const cacheKey = (owner: string) => `cc_progress_v2:${owner}`;
+export const pendingPrefix = (owner: string) => `cc_progress_outbox_v2:${owner}:`;
 const activeSyncs = new Map<string, Promise<void>>();
 
-function read(owner: string): Cache {
+export function read(owner: string): Cache {
   try {
     const pending: ProgressEvent[] = [];
     const prefix = pendingPrefix(owner);
@@ -77,13 +78,22 @@ function synchronize(owner: string): Promise<void> {
   return sync;
 }
 
+function storeEvent(owner: string, input: NewEvent, at: number) {
+  const event: ProgressEvent = { ...input, id: crypto.randomUUID(), at };
+  if (!isProgressEvent(event)) return false;
+  try {
+    window.localStorage.setItem(pendingPrefix(owner) + event.id, JSON.stringify(event));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function append(input: NewEvent) {
   const owner = activeOwner;
   if (!owner) return false;
   const at = read(owner).pending.reduce((latest, event) => Math.max(latest, event.at + 1), Date.now());
-  const event: ProgressEvent = { ...input, id: crypto.randomUUID(), at };
-  if (!isProgressEvent(event)) return false;
-  window.localStorage.setItem(pendingPrefix(owner) + event.id, JSON.stringify(event));
+  if (!storeEvent(owner, input, at)) return false;
   window.dispatchEvent(new Event(EVENT));
   return true;
 }
@@ -134,11 +144,31 @@ export function recordReview(hanzi: string, grade: ReviewGrade) {
 }
 
 export function logSession(result: SessionInput, xpEarned: number) {
-  append({ kind: "session", result, xp: xpEarned });
+  return append({ kind: "session", result, xp: xpEarned });
 }
 
 export function saveCard(card: Omit<Flashcard, "addedAt">): boolean {
   return !isCardSaved(card.hanzi) && append({ kind: "save", card });
+}
+
+export function saveCards(owner: string | undefined, cards: Omit<Flashcard, "addedAt">[]) {
+  const result = { saved: 0, duplicates: 0, failed: 0 };
+  if (!owner || activeOwner !== owner) return { ...result, failed: cards.length };
+  const cache = read(owner);
+  const existing = new Set(project(cache).cards.map(card => card.hanzi));
+  let at = cache.pending.reduce((latest, event) => Math.max(latest, event.at + 1), Date.now());
+  for (const card of cards) {
+    if (existing.has(card.hanzi)) {
+      result.duplicates++;
+    } else if (storeEvent(owner, { kind: "save", card }, at++)) {
+      existing.add(card.hanzi);
+      result.saved++;
+    } else {
+      result.failed++;
+    }
+  }
+  if (result.saved) window.dispatchEvent(new Event(EVENT));
+  return result;
 }
 
 export function isCardSaved(hanzi: string): boolean {

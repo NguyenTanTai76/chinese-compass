@@ -1,0 +1,19 @@
+name: Resource Link Checker
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency: resource-hub-checker
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      APP_URL: ${{ secrets.RESOURCE_HUB_APP_URL || vars.RESOURCE_HUB_APP_URL }}
+      RESOURCE_CRON_SECRET: ${{ secrets.RESOURCE_CRON_SECRET }}
+    steps:
+      - name: Recheck published resources
+        run: |
+          : "${APP_URL:?Set RESOURCE_HUB_APP_URL}" "${RESOURCE_CRON_SECRET:?Set RESOURCE_CRON_SECRET}"
+          curl --silent --show-error --fail-with-body --max-time 60 --request POST --header "Authorization: Bearer $RESOURCE_CRON_SECRET" "${APP_URL%/}/api/cron/resources"

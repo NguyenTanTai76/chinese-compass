@@ -1,0 +1,555 @@
+[
+  {
+    "id": "e4de7d99-8681-5473-aa06-74c65fe52266",
+    "provider": "mdbg",
+    "type": "reference",
+    "title": "你好 - MDBG",
+    "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdrst=0&wdqb=%E4%BD%A0%E5%A5%BD",
+    "lang": "zh",
+    "level": 1,
+    "skill": "vocabulary",
+    "topic_tags": [],
+    "duration_seconds": null,
+    "start_seconds": null,
+    "end_seconds": null,
+    "embeddable": false,
+    "license_terms": "https://www.mdbg.net/chinese/dictionary?page=about",
+    "attribution": "MDBG / CC-CEDICT",
+    "verified_at": "2026-11-27T07:58:54.093250+00:00",
+    "checked_at": "2026-11-27T07:58:54.093250+00:00",
+    "status": "active",
+    "published": true,
+    "resource_links": [
+      {
+        "target_type": "word",
+        "target_key": "你好"
+      }
+    ]
+  },
+  {
+    "id": "4071d63b-2e45-50d4-ad44-08b069d67375",
+    "provider": "mdbg",
+    "type": "reference",
+    "title": "谢谢 - MDBG",
+    "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdrst=0&wdqb=%E8%B0%A2%E8%B0%A2",
+    "lang": "zh",
+    "level": 1,
+    "skill": "vocabulary",
+    "topic_tags": [],
+    "duration_seconds": null,
+    "start_seconds": null,
+    "end_seconds": null,
+    "embeddable": false,
+    "license_terms": "https://www.mdbg.net/chinese/dictionary?page=about",
+    "attribution": "MDBG / CC-CEDICT",
+    "verified_at": "2026-11-27T07:58:54.093250+00:00",
+    "checked_at": "2026-11-27T07:58:54.093250+00:00",
+    "status": "active",
+    "published": true,
+    "resource_links": [
+      {
+        "target_type": "word",
+        "target_key": "谢谢"
+      }
+    ]
+  },
+  {
+    "id": "5237f512-816b-569f-9a2f-2e4e7b6e791d",
+    "provider": "mdbg",
+    "type": "reference",
+    "title": "学习 - MDBG",
+    "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdrst=0&wdqb=%E5%AD%A6%E4%B9%A0",
+    "lang": "zh",
+    "level": 1,
+    "skill": "vocabulary",
+    "topic_tags": [],
+    "duration_seconds": null,
+    "start_seconds": null,
+    "end_seconds": null,
+    "embeddable": false,
+    "license_terms": "https://www.mdbg.net/chinese/dictionary?page=about",
+    "attribution": "MDBG / CC-CEDICT",
+    "verified_at": "2026-11-27T07:58:54.093250+00:00",
+    "checked_at": "2026-11-27T07:58:54.093250+00:00",
+    "status": "active",
+    "published": true,
+    "resource_links": [
+      {
+        "target_type": "word",
+        "target_key": "学习"
+      }
+    ]
+  },
+  {
+    "id": "62500b15-69e5-5d44-970b-1a259e48757f",
+    "provider": "mdbg",
+    "type": "reference",
+    "title": "学校 - MDBG",
+    "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdrst=0&wdqb=%E5%AD%A6%E6%A0%A1",
+    "lang": "zh",
+    "level": 1,
+    "skill": "vocabulary",
+    "topic_tags": [],
+    "duration_seconds": null,
+    "start_seconds": null,
+    "end_seconds": null,
+    "embeddable": false,
+    "license_terms": "https://www.mdbg.net/chinese/dictionary?page=about",
+    "attribution": "MDBG / CC-CEDICT",
+    "verified_at": "2026-11-27T07:58:54.093250+00:00",
+    "checked_at": "2026-11-27T07:58:54.093250+00:00",
+    "status": "active",
+    "published": true,
+    "resource_links": [
+      {
+        "target_type": "word",
+        "target_key": "学校"
+      }
+    ]
+  },
+  {
+    "id": "e3c38d59-8820-53b2-a4b7-c50560b78dfd",
+    "provider": "mdbg",
+    "type": "reference",
+    "title": "朋友 - MDBG",
+    "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdrst=0&wdqb=%E6%9C%8B%E5%8F%8B",
+    "lang": "zh",
+    "level": 1,
+    "skill": "vocabulary",
+    "topic_tags": [],
+    "duration_seconds": null,
+    "start_seconds": null,
+    "end_seconds": null,
+    "embeddable": false,
+    "license_terms": "https://www.mdbg.net/chinese/dictionary?page=about",
+    "attribution": "MDBG / CC-CEDICT",
+    "verified_at": "2026-11-27T07:58:54.093250+00:00",
+    "checked_at": "2026-11-27T07:58:54.093250+00:00",
+    "status": "active",
+    "published": true,
+    "resource_links": [
+      {
+        "target_type": "word",
+        "target_key": "朋友"
+      }
+    ]
+  },
+  {
+    "id": "c797807e-acfe-50aa-b594-f8ec30e41ba6",
+    "provider": "youglish",
+    "type": "reference",
+    "title": "你好 - YouGlish",
+    "url": "https://youglish.com/pronounce/%E4%BD%A0%E5%A5%BD/chinese",
+    "lang": "zh",
+    "level": 1,
+    "skill": "vocabulary",
+    "topic_tags": [],
+    "duration_seconds": null,
+    "start_seconds": null,
+    "end_seconds": null,
+    "embeddable": false,
+    "license_terms": "https://youglish.com/terms",
+    "attribution": "YouGlish",
+    "verified_at": "2026-11-27T07:58:54.093250+00:00",
+    "checked_at": "2026-11-27T07:58:54.093250+00:00",
+    "status": "active",
+    "published": true,
+    "resource_links": [
+      {
+        "target_type": "word",
+        "target_key": "你好"
+      }
+    ]
+  },
+  {
+    "id": "aa2614bb-fe39-5e0d-b757-47f2b004d801",
+    "provider": "forvo",
+    "type": "reference",
+    "title": "你好 - Forvo",
+    "url": "https://forvo.com/word/%E4%BD%A0%E5%A5%BD/#zh",
+    "lang": "zh",
+    "level": 1,
+    "skill": "vocabulary",
+    "topic_tags": [],
+    "duration_seconds": null,
+    "start_seconds": null,
+    "end_seconds": null,
+    "embeddable": false,
+    "license_terms": "https://forvo.com/terms-and-conditions/",
+    "attribution": "Forvo",
+    "verified_at": "2026-11-27T07:58:54.093250+00:00",
+    "checked_at": "2026-11-27T07:58:54.093250+00:00",
+    "status": "active",
+    "published": true,
+    "resource_links": [
+      {
+        "target_type": "word",
+        "target_key": "你好"
+      }
+    ]
+  },
+  {
+    "id": "c9d12f19-5f6c-5452-a4fe-7cf3c165a3c7",
+    "provider": "youtube",
+    "type": "video",
+    "title": "An Introduction to Tones",
+    "url": "https://www.youtube.com/watch?v=PgHelJXrBzM",
+    "lang": "en",
+    "level": 1,
+    "skill": "pronunciation",
+    "topic_tags": [
+      "tones"
+    ],
+    "duration_seconds": 236,
+    "start_seconds": null,
+    "end_seconds": null,
+    "embeddable": true,
+    "license_terms": "https://www.youtube.com/t/terms",
+    "attribution": "Yoyo Chinese",
+    "verified_at": "2026-11-27T07:58:54.093250+00:00",
+    "checked_at": "2026-11-27T07:58:54.093250+00:00",
+    "status": "active",
+    "published": true,
+    "resource_links": [
+      {
+        "target_type": "sound",
+        "target_key": "tones"
+      },
+      {
+        "target_type": "grammar",
+        "target_key": "pinyin-tones"
+      },
+      {
+        "target_type": "topic",
+        "target_key": "pronunciation"
+      }
+    ]
+  },
+  {
+    "id": "e3871b6f-3108-5560-86f1-2d9900936854",
+    "provider": "bilibili",
+    "type": "video",
+    "title": "普通话四声调教学",
+    "url": "https://www.bilibili.com/video/BV1sJ411D7Xw/",
+    "lang": "zh",
+    "level": 1,
+    "skill": "pronunciation",
+    "topic_tags": [
+      "tones"
+    ],
+    "duration_seconds": 289,
+    "start_seconds": null,
+    "end_seconds": null,
+    "embeddable": false,
+    "license_terms": "https://www.bilibili.com/blackboard/protocal/licence.html",
+    "attribution": "吴迪普通话培训",
+    "verified_at": "2026-11-27T07:58:54.093250+00:00",
+    "checked_at": "2026-11-27T07:58:54.093250+00:00",
+    "status": "active",
+    "published": true,
+    "resource_links": [
+      {
+        "target_type": "sound",
+        "target_key": "tones"
+      },
+      {
+        "target_type": "grammar",
+        "target_key": "pinyin-tones"
+      },
+      {
+        "target_type": "topic",
+        "target_key": "pronunciation"
+      }
+    ]
+  },
+  {
+    "provider": "mdbg",
+    "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdrst=0&wdqb=%E4%B8%8D%E5%AE%A2%E6%B0%94",
+    "title": "不客气 - MDBG",
+    "level": 1,
+    "type": "reference",
+    "lang": "zh",
+    "skill": "vocabulary",
+    "attribution": "MDBG / CC-CEDICT",
+    "license_terms": "https://www.mdbg.net/chinese/dictionary?page=about",
+    "published": true,
+    "status": "active",
+    "verified_at": "2026-11-27T08:12:52.171Z",
+    "resource_links": [
+      {
+        "target_type": "word",
+        "target_key": "不客气"
+      }
+    ],
+    "checked_at": "2026-11-27T08:12:52.171Z",
+    "embeddable": false,
+    "id": "20706c5a-6e80-55f4-ad48-d460a02e7cf3",
+    "topic_tags": [],
+    "duration_seconds": null,
+    "start_seconds": null,
+    "end_seconds": null
+  },
+  {
+    "provider": "mdbg",
+    "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdrst=0&wdqb=%E5%AF%B9%E4%B8%8D%E8%B5%B7",
+    "title": "对不起 - MDBG",
+    "level": 1,
+    "type": "reference",
+    "lang": "zh",
+    "skill": "vocabulary",
+    "attribution": "MDBG / CC-CEDICT",
+    "license_terms": "https://www.mdbg.net/chinese/dictionary?page=about",
+    "published": true,
+    "status": "active",
+    "verified_at": "2026-11-27T08:12:58.084Z",
+    "resource_links": [
+      {
+        "target_type": "word",
+        "target_key": "对不起"
+      }
+    ],
+    "checked_at": "2026-11-27T08:12:58.084Z",
+    "embeddable": false,
+    "id": "4ec2c8a0-c4b6-5d8c-bd73-83865d8e2ace",
+    "topic_tags": [],
+    "duration_seconds": null,
+    "start_seconds": null,
+    "end_seconds": null
+  },
+  {
+    "provider": "mdbg",
+    "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdrst=0&wdqb=%E6%B2%A1%E5%85%B3%E7%B3%BB",
+    "title": "没关系 - MDBG",
+    "level": 1,
+    "type": "reference",
+    "lang": "zh",
+    "skill": "vocabulary",
+    "attribution": "MDBG / CC-CEDICT",
+    "license_terms": "https://www.mdbg.net/chinese/dictionary?page=about",
+    "published": true,
+    "status": "active",
+    "verified_at": "2026-11-27T08:13:03.926Z",
+    "resource_links": [
+      {
+        "target_type": "word",
+        "target_key": "没关系"
+      }
+    ],
+    "checked_at": "2026-11-27T08:13:03.926Z",
+    "embeddable": false,
+    "id": "7ac7e22d-ca71-518f-8278-be2c9948a54e",
+    "topic_tags": [],
+    "duration_seconds": null,
+    "start_seconds": null,
+    "end_seconds": null
+  },
+  {
+    "provider": "mdbg",
+    "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdrst=0&wdqb=%E5%86%8D%E8%A7%81",
+    "title": "再见 - MDBG",
+    "level": 1,
+    "type": "reference",
+    "lang": "zh",
+    "skill": "vocabulary",
+    "attribution": "MDBG / CC-CEDICT",
+    "license_terms": "https://www.mdbg.net/chinese/dictionary?page=about",
+    "published": true,
+    "status": "active",
+    "verified_at": "2026-11-27T08:13:09.972Z",
+    "resource_links": [
+      {
+        "target_type": "word",
+        "target_key": "再见"
+      }
+    ],
+    "checked_at": "2026-11-27T08:13:09.972Z",
+    "embeddable": false,
+    "id": "eba9fdcf-d1a7-5d63-94d6-a24a8475099c",
+    "topic_tags": [],
+    "duration_seconds": null,
+    "start_seconds": null,
+    "end_seconds": null
+  },
+  {
+    "provider": "mdbg",
+    "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdrst=0&wdqb=%E6%98%AF",
+    "title": "是 - MDBG",
+    "level": 1,
+    "type": "reference",
+    "lang": "zh",
+    "skill": "vocabulary",
+    "attribution": "MDBG / CC-CEDICT",
+    "license_terms": "https://www.mdbg.net/chinese/dictionary?page=about",
+    "published": true,
+    "status": "active",
+    "verified_at": "2026-11-27T08:13:15.798Z",
+    "resource_links": [
+      {
+        "target_type": "word",
+        "target_key": "是"
+      }
+    ],
+    "checked_at": "2026-11-27T08:13:15.798Z",
+    "embeddable": false,
+    "id": "68f7a2c8-049d-5685-be77-d58d5906444c",
+    "topic_tags": [],
+    "duration_seconds": null,
+    "start_seconds": null,
+    "end_seconds": null
+  },
+  {
+    "provider": "mdbg",
+    "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdrst=0&wdqb=%E4%B8%8D",
+    "title": "不 - MDBG",
+    "level": 1,
+    "type": "reference",
+    "lang": "zh",
+    "skill": "vocabulary",
+    "attribution": "MDBG / CC-CEDICT",
+    "license_terms": "https://www.mdbg.net/chinese/dictionary?page=about",
+    "published": true,
+    "status": "active",
+    "verified_at": "2026-11-27T08:13:21.644Z",
+    "resource_links": [
+      {
+        "target_type": "word",
+        "target_key": "不"
+      }
+    ],
+    "checked_at": "2026-11-27T08:13:21.644Z",
+    "embeddable": false,
+    "id": "cd1404e2-b5ae-5168-959b-3d599b224216",
+    "topic_tags": [],
+    "duration_seconds": null,
+    "start_seconds": null,
+    "end_seconds": null
+  },
+  {
+    "provider": "mdbg",
+    "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdrst=0&wdqb=%E6%9C%89",
+    "title": "有 - MDBG",
+    "level": 1,
+    "type": "reference",
+    "lang": "zh",
+    "skill": "vocabulary",
+    "attribution": "MDBG / CC-CEDICT",
+    "license_terms": "https://www.mdbg.net/chinese/dictionary?page=about",
+    "published": true,
+    "status": "active",
+    "verified_at": "2026-11-27T08:13:27.511Z",
+    "resource_links": [
+      {
+        "target_type": "word",
+        "target_key": "有"
+      }
+    ],
+    "checked_at": "2026-11-27T08:13:27.511Z",
+    "embeddable": false,
+    "id": "fdfda376-48fa-5929-8f26-2979c5254ab6",
+    "topic_tags": [],
+    "duration_seconds": null,
+    "start_seconds": null,
+    "end_seconds": null
+  },
+  {
+    "provider": "mdbg",
+    "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdrst=0&wdqb=%E6%B2%A1%E6%9C%89",
+    "title": "没有 - MDBG",
+    "level": 1,
+    "type": "reference",
+    "lang": "zh",
+    "skill": "vocabulary",
+    "attribution": "MDBG / CC-CEDICT",
+    "license_terms": "https://www.mdbg.net/chinese/dictionary?page=about",
+    "published": true,
+    "status": "active",
+    "verified_at": "2026-11-27T08:13:33.360Z",
+    "resource_links": [
+      {
+        "target_type": "word",
+        "target_key": "没有"
+      }
+    ],
+    "checked_at": "2026-11-27T08:13:33.360Z",
+    "embeddable": false,
+    "id": "f4944349-9acb-546c-899c-2e08fbf1a67d",
+    "topic_tags": [],
+    "duration_seconds": null,
+    "start_seconds": null,
+    "end_seconds": null
+  },
+  {
+    "id": "5bae2db1-bee1-54b7-b0cd-7acbfcef7a2d",
+    "provider": "youtube",
+    "type": "video",
+    "title": "Basic Chinese Greetings",
+    "url": "https://www.youtube.com/watch?v=2ZA6M9EsSlM",
+    "lang": "en",
+    "level": 1,
+    "skill": "speaking",
+    "topic_tags": [
+      "greetings"
+    ],
+    "duration_seconds": 61,
+    "start_seconds": null,
+    "end_seconds": null,
+    "embeddable": true,
+    "license_terms": "https://www.youtube.com/t/terms",
+    "attribution": "Yoyo Chinese",
+    "verified_at": "2026-11-27T08:14:52.342363+00:00",
+    "checked_at": "2026-11-27T08:14:52.342363+00:00",
+    "status": "active",
+    "published": true,
+    "resource_links": [
+      {
+        "target_type": "grammar",
+        "target_key": "greetings"
+      },
+      {
+        "target_type": "topic",
+        "target_key": "greetings"
+      },
+      {
+        "target_type": "word",
+        "target_key": "你好"
+      }
+    ]
+  },
+  {
+    "id": "65346345-de84-5bde-a903-151b3d76d2d5",
+    "provider": "youtube",
+    "type": "video",
+    "title": "How to Say Hello (Ni Hao) in Chinese!",
+    "url": "https://www.youtube.com/watch?v=wahr7gxE7Mo",
+    "lang": "en",
+    "level": 1,
+    "skill": "speaking",
+    "topic_tags": [
+      "greetings"
+    ],
+    "duration_seconds": 186,
+    "start_seconds": null,
+    "end_seconds": null,
+    "embeddable": true,
+    "license_terms": "https://www.youtube.com/t/terms",
+    "attribution": "GoEast Mandarin",
+    "verified_at": "2026-11-27T08:14:52.342363+00:00",
+    "checked_at": "2026-11-27T08:14:52.342363+00:00",
+    "status": "active",
+    "published": true,
+    "resource_links": [
+      {
+        "target_type": "grammar",
+        "target_key": "greetings"
+      },
+      {
+        "target_type": "topic",
+        "target_key": "greetings"
+      },
+      {
+        "target_type": "word",
+        "target_key": "你好"
+      }
+    ]
+  }
+]

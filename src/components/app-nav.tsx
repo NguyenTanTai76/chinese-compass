@@ -18,6 +18,8 @@ const NAV = [
   { href: "/intro", label: "Nhập môn" },
   { href: "/pinyin", label: "Pinyin" },
   { href: "/vocab", label: "Từ vựng" },
+  { href: "/dictionary", label: "Từ điển" },
+  { href: "/resources", label: "Resource Hub" },
   { href: "/writing", label: "Luyện viết" },
   { href: "/writing-practice", label: "Viết theo chủ đề" },
   { href: "/reflex", label: "Phản xạ" },
@@ -30,6 +32,8 @@ const NAV = [
   { href: "/shadowing", label: "Shadowing" },
   { href: "/progress-test", label: "Kiểm tra" },
   { href: "/hsk-mock", label: "Thi thử HSK" },
+  { href: "/assessment", label: "Mốc đánh giá" },
+  { href: "/leaderboard", label: "Cộng đồng" },
   { href: "/roadmap", label: "Lộ trình HSK" },
 ];
 

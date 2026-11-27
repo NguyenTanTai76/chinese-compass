@@ -42,7 +42,7 @@ function pickChineseVoice(): SpeechSynthesisVoice | null {
   return zh;
 }
 
-export function speakChinese(text: string, rate = 0.95): Promise<void> {
+export function speakChinese(text: string, rate = 0.95, voiceHint?: "female" | "male"): Promise<void> {
   return new Promise((resolve) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) {
       resolve();
@@ -54,7 +54,10 @@ export function speakChinese(text: string, rate = 0.95): Promise<void> {
     utterance.lang = "zh-CN";
     const prefs = loadSpeechPreferences();
     utterance.rate = Math.min(1.4, Math.max(0.5, rate * prefs.rate));
-    const voice = synth.getVoices().find(item => item.voiceURI === prefs.voice && item.lang.toLowerCase().startsWith("zh")) ?? pickChineseVoice();
+    const voices = synth.getVoices().filter(item => item.lang.toLowerCase().startsWith("zh"));
+    const names = voiceHint === "male" ? /Yunxi|Yunjian|Yunyang|Kangkang/i : /Xiaoxiao|Xiaoyi|Huihui|Yaoyao/i;
+    const voice = (voiceHint ? voices.find(item => names.test(item.name)) : undefined) ??
+      voices.find(item => item.voiceURI === prefs.voice) ?? pickChineseVoice();
     if (voice) utterance.voice = voice;
     utterance.onend = () => resolve();
     utterance.onerror = () => resolve();

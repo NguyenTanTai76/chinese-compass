@@ -47,6 +47,8 @@ const SKILLS: { value: Skill; label: string }[] = [
   { value: "listening", label: "Nghe" }, { value: "speaking", label: "Nói" },
   { value: "reading", label: "Đọc" }, { value: "writing", label: "Viết" },
   { value: "grammar", label: "Ngữ pháp" }, { value: "vocab", label: "Từ vựng" },
+  { value: "pinyin", label: "Phát âm" }, { value: "dictation", label: "Nghe chép" },
+  { value: "reflex", label: "Phản xạ" },
 ];
 const CONSISTENCIES: { value: Consistency; label: string; desc: string }[] = [
   { value: "daily", label: "Mỗi ngày", desc: "Học đều đặn 7 ngày/tuần" },
@@ -74,7 +76,7 @@ export default function OnboardingPage() {
   const [consistency, setConsistency] = useState<Consistency>("regular");
   const [learningStyle, setLearningStyle] = useState<LearningStyle>("balanced");
   const [preferredDays, setPreferredDays] = useState<number[]>([0, 1, 2, 3, 4, 5, 6]);
-  const [skills, setSkills] = useState<Skill[]>(["vocab", "listening", "speaking"]);
+  const [skills, setSkills] = useState<Skill[]>(["vocab", "listening", "speaking", "grammar", "reading", "writing", "pinyin", "dictation", "reflex"]);
 
   useEffect(() => {
     if (!userId) return;
@@ -188,7 +190,7 @@ export default function OnboardingPage() {
         Trả lời vài câu ngắn để Chinese Compass tạo lịch học cá nhân hóa cho bạn.
         Lịch sẽ được lưu theo tài khoản khi hệ thống đồng bộ dữ liệu.
       </p>
-      <Link href="/placement" className="text-sm font-medium text-primary underline">Làm bài xếp trình độ</Link>
+      <Link href="/adaptive-placement" className="text-sm font-medium text-primary underline">Làm bài xếp trình độ thích ứng (≤15 phút)</Link>
       <form onSubmit={(e) => { e.preventDefault(); handleSubmit(); }} className="space-y-4">
         <section className="rounded-xl border border-border bg-card p-4">
           <h3 className="mb-3 text-sm font-semibold flex items-center gap-2"><Target className="h-4 w-4" />1. Trình độ & mục tiêu</h3>

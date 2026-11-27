@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LearningProviders } from "@/components/learning-providers";
 
 export const metadata: Metadata = {
   title: "Demo — Chinese Compass",
@@ -6,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function DemoLayout({ children }: { children: React.ReactNode }) {
-  return <div className="min-h-screen flex flex-col">{children}</div>;
+  return <LearningProviders><div className="min-h-screen flex flex-col">{children}</div></LearningProviders>;
 }

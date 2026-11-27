@@ -28,15 +28,29 @@ export function weekStart(date = studyDate()) {
 
 type Lesson = Pick<StudyPlanTask, "content" | "title" | "href">;
 
-function lesson(kind: StudyContentKind, id: string, title: string, route: string = kind): Lesson {
+export function lesson(kind: StudyContentKind, id: string, title: string, route: string = kind): Lesson {
   return { content: { kind, id }, title, href: `/${route}?lesson=${encodeURIComponent(id)}` };
 }
 
-const LEVEL_NUM: Record<Level, number> = {
+export const LEVEL_NUM: Record<Level, number> = {
   beginner: 0, hsk1: 1, hsk2: 2, hsk3: 3, hsk4: 4, hsk5: 5, hsk6: 6, "hsk7-9": 7,
 };
 
-const hskForLevel = (level: Level): number => {
+export const GOAL_WEIGHTS: Record<Goal, Record<Skill, number>> = {
+  travel: { listening: 30, speaking: 30, vocab: 20, reading: 10, writing: 5, grammar: 5, pinyin: 0, dictation: 0, reflex: 0 },
+  exam:   { reading: 30, grammar: 25, listening: 20, speaking: 10, vocab: 10, writing: 5, pinyin: 0, dictation: 0, reflex: 0 },
+  daily:  { vocab: 25, speaking: 25, listening: 20, reading: 15, grammar: 10, writing: 5, pinyin: 0, dictation: 0, reflex: 0 },
+  hsk:    { vocab: 30, grammar: 25, reading: 20, listening: 15, speaking: 5, writing: 5, pinyin: 0, dictation: 0, reflex: 0 },
+  work:   { reading: 30, speaking: 25, writing: 20, listening: 15, grammar: 5, vocab: 5, pinyin: 0, dictation: 0, reflex: 0 },
+};
+
+export const STYLE_BOOST: Record<LearningStyle, Record<Skill, number>> = {
+  visual:   { reading: +10, writing: +10, listening: -5, speaking: -5, vocab: 0, grammar: 0, pinyin: 0, dictation: 0, reflex: 0 },
+  auditory: { listening: +10, speaking: +10, reading: -5, writing: -5, vocab: 0, grammar: 0, pinyin: 0, dictation: 0, reflex: 0 },
+  balanced: { listening: 0, speaking: 0, reading: 0, writing: 0, vocab: 0, grammar: 0, pinyin: 0, dictation: 0, reflex: 0 },
+};
+
+export function hskForLevel(level: Level): number {
   switch (level) {
     case "beginner": return 1;
     case "hsk1": return 1;
@@ -48,29 +62,38 @@ const hskForLevel = (level: Level): number => {
     case "hsk7-9": return 7;
     default: return 1;
   }
-};
+}
 
-const GOAL_WEIGHTS: Record<Goal, Record<Skill, number>> = {
-  travel: { listening: 30, speaking: 30, vocab: 20, reading: 10, writing: 5, grammar: 5 },
-  exam:   { reading: 30, grammar: 25, listening: 20, speaking: 10, vocab: 10, writing: 5 },
-  daily:  { vocab: 25, speaking: 25, listening: 20, reading: 15, grammar: 10, writing: 5 },
-  hsk:    { vocab: 30, grammar: 25, reading: 20, listening: 15, speaking: 5, writing: 5 },
-  work:   { reading: 30, speaking: 25, writing: 20, listening: 15, grammar: 5, vocab: 5 },
-};
+export function xpFor(minutes: number, difficulty: number): number {
+  return Math.round(minutes * 1.5 * (1 + difficulty * 0.2));
+}
 
-const STYLE_BOOST: Record<LearningStyle, Record<Skill, number>> = {
-  visual:   { reading: +10, writing: +10, listening: -5, speaking: -5, vocab: 0, grammar: 0 },
-  auditory: { listening: +10, speaking: +10, reading: -5, writing: -5, vocab: 0, grammar: 0 },
-  balanced: { listening: 0, speaking: 0, reading: 0, writing: 0, vocab: 0, grammar: 0 },
-};
+export function taskMinutes(remaining: number, index: number, count: number): number {
+  const base = Math.floor(remaining / count);
+  const extra = index < (remaining % count) ? 1 : 0;
+  return Math.max(5, base + extra);
+}
 
-function daysPerWeek(consistency: Consistency, preferredDays: number[]): number {
+export function weightedSkills(input: OnboardingInput): Skill[] {
+  const base = GOAL_WEIGHTS[input.goal];
+  const boost = STYLE_BOOST[input.learningStyle];
+  const scored = Object.entries(base).map(([skill, w]) => ({
+    skill: skill as Skill,
+    weight: Math.max(1, w + boost[skill as Skill]),
+  }));
+  return scored
+    .sort((a, b) => b.weight - a.weight)
+    .map(s => s.skill)
+    .filter(skill => input.skills.includes(skill));
+}
+
+export function daysPerWeek(consistency: Consistency, preferredDays: number[]): number {
   if (consistency === "daily") return 7;
   if (consistency === "regular") return Math.max(4, preferredDays.length);
   return Math.max(2, Math.min(3, preferredDays.length));
 }
 
-function poolsFor(level: Level, hsk: number): Record<Skill, Lesson[]> {
+export function poolsFor(level: Level, hsk: number): Record<Skill, Lesson[]> {
   return {
     listening: DICTATION_ITEMS.filter(d => d.level === hsk).map(d => lesson("dictation", d.id, `Nghe chép · ${d.id.toUpperCase()}`, "dictation")),
     speaking: PHRASES.filter(p => p.difficulty === hsk).map(p => lesson("reflex", p.id, p.vietnamese, "reflex")),
@@ -84,30 +107,10 @@ function poolsFor(level: Level, hsk: number): Record<Skill, Lesson[]> {
     ],
     vocab: VOCAB.filter(v => v.hskLevel === hsk).map(v => lesson("vocab", v.hanzi.normalize("NFC"), v.hanzi, "vocab")),
     writing: VOCAB.filter(v => v.hskLevel === hsk && [...v.hanzi].length === 1).map(v => lesson("writing", v.hanzi.normalize("NFC"), `Viết chữ ${v.hanzi}`, "writing")),
+    pinyin: VOCAB.filter(v => v.hskLevel === hsk).slice(0, 20).map(v => lesson("vocab", v.hanzi.normalize("NFC"), `Phát âm ${v.hanzi}`, "pinyin")),
+    dictation: DICTATION_ITEMS.filter(d => d.level === hsk).map(d => lesson("dictation", d.id, `Nghe chép · ${d.id.toUpperCase()}`, "dictation")),
+    reflex: PHRASES.filter(p => p.difficulty === hsk).map(p => lesson("reflex", p.id, p.vietnamese, "reflex")),
   };
-}
-
-function weightedSkills(input: OnboardingInput): Skill[] {
-  const base = GOAL_WEIGHTS[input.goal];
-  const boost = STYLE_BOOST[input.learningStyle];
-  const scored = Object.entries(base).map(([skill, w]) => ({
-    skill: skill as Skill,
-    weight: Math.max(1, w + boost[skill as Skill]),
-  }));
-  return scored
-    .sort((a, b) => b.weight - a.weight)
-    .map(s => s.skill)
-    .filter(skill => input.skills.includes(skill));
-}
-
-function taskMinutes(remaining: number, index: number, count: number): number {
-  const base = Math.floor(remaining / count);
-  const extra = index < (remaining % count) ? 1 : 0;
-  return Math.max(5, base + extra);
-}
-
-function xpFor(minutes: number, difficulty: number): number {
-  return Math.round(minutes * 1.5 * (1 + difficulty * 0.2));
 }
 
 export function generatePersonalizedWeekPlan(
@@ -239,4 +242,117 @@ export function generateWeekPlan(
 
 export function generate90DayPlan(input: OnboardingInput, start: string): StudyPlan {
   return generatePersonalized90DayPlan(input, start);
+}
+
+function getOnboardingInputFromProfile(profile: Record<string, unknown>): OnboardingInput {
+  return {
+    level: (profile.level as Level) ?? "beginner",
+    goal: (profile.goal as Goal) ?? "daily",
+    minutesPerDay: typeof profile.minutesPerDay === "number" ? profile.minutesPerDay : 20,
+    preferredDays: Array.isArray(profile.preferredDays) ? profile.preferredDays : [0, 1, 2, 3, 4, 5, 6],
+    skills: Array.isArray(profile.skills) ? profile.skills as Skill[] : ["vocab", "speaking", "grammar", "reading", "writing", "pinyin", "dictation", "reflex"],
+    consistency: (profile.consistency as Consistency) ?? "regular",
+    learningStyle: (profile.learningStyle as LearningStyle) ?? "balanced",
+    targetLevel: (profile.targetLevel as Level) ?? "hsk4",
+    startedAt: typeof profile.startedAt === "number" ? profile.startedAt : Date.now(),
+  };
+}
+
+function getOrCreatePlan(profile: Record<string, unknown>, today: string): StudyPlan {
+  if (profile.plan && typeof profile.plan === "object" && "tasks" in profile.plan) {
+    return profile.plan as StudyPlan;
+  }
+  const input = getOnboardingInputFromProfile(profile);
+  return generatePersonalizedWeekPlan(input, weekStart(today), undefined, []);
+}
+
+export function getDayPlan(userId: string, state: StudyState | undefined, profile?: Record<string, unknown>): { tasks: Array<{ skill: string; title: string; description: string; estimatedMinutes: number; xpReward: number; completed: boolean; href: string }>; totalXpEarned: number } {
+  const today = studyDate();
+  const completedToday = state?.results.filter(r => {
+    const date = studyDate(new Date(r.at));
+    return date === today;
+  }) ?? [];
+
+  const input = profile ? getOnboardingInputFromProfile(profile) : null;
+  const weekStartDate = weekStart(today);
+  let plan: StudyPlan | null = null;
+  
+  if (profile) {
+    plan = getOrCreatePlan(profile, today);
+  }
+
+  const sessionTypeToSkill: Record<string, Skill> = {
+    reflex: "reflex",
+    dictation: "dictation",
+    grammar: "grammar",
+    reading: "reading",
+    shadowing: "speaking",
+    test: "vocab",
+    speaking: "speaking",
+  };
+
+  const todayCompletedSkills = new Set(
+    completedToday
+      .map(r => sessionTypeToSkill[r.type])
+      .filter((s): s is Skill => !!s)
+  );
+
+  let tasks: Array<{ skill: string; title: string; description: string; estimatedMinutes: number; xpReward: number; completed: boolean; href: string }> = [];
+
+  if (plan && input) {
+    const todayTasks = plan.tasks.filter(t => t.date === today && !t.completedAt);
+    
+    if (todayTasks.length > 0) {
+      tasks = todayTasks.map(task => ({
+        skill: task.content.kind as Skill,
+        title: task.title,
+        description: `Luyện tập ${task.minutes} phút - ${task.type === "review" ? "Ôn tập" : task.type === "test" ? "Kiểm tra" : "Học mới"}`,
+        estimatedMinutes: task.minutes,
+        xpReward: task.xpReward,
+        completed: false,
+        href: task.href,
+      }));
+    } else {
+      const allTasks = plan.tasks.filter(t => !t.completedAt && t.date >= today);
+      if (allTasks.length > 0) {
+        const nextTask = allTasks[0];
+        tasks = [{
+          skill: nextTask.content.kind as Skill,
+          title: nextTask.title,
+          description: `Tiếp theo: ${nextTask.minutes} phút - ${nextTask.type === "review" ? "Ôn tập" : "Học mới"}`,
+          estimatedMinutes: nextTask.minutes,
+          xpReward: nextTask.xpReward,
+          completed: false,
+          href: nextTask.href,
+        }];
+      }
+    }
+  }
+
+  if (tasks.length === 0) {
+    const skills: Array<{ skill: Skill; label: string; href: string }> = [
+      { skill: "vocab", label: "Từ vựng", href: "/vocab?mode=review" },
+      { skill: "speaking", label: "Nói & Shadowing", href: "/speaking" },
+      { skill: "grammar", label: "Ngữ pháp", href: "/grammar" },
+      { skill: "reading", label: "Đọc hiểu", href: "/reading" },
+      { skill: "writing", label: "Viết chữ", href: "/writing" },
+      { skill: "pinyin", label: "Phát âm", href: "/pinyin" },
+      { skill: "dictation", label: "Nghe chép", href: "/dictation" },
+      { skill: "reflex", label: "Phản xạ Việt→Trung", href: "/reflex" },
+    ];
+
+    tasks = skills.map(s => ({
+      skill: s.skill,
+      title: s.label,
+      description: `Luyện tập ${s.label.toLowerCase()} hôm nay`,
+      estimatedMinutes: 10,
+      xpReward: 15,
+      completed: todayCompletedSkills.has(s.skill),
+      href: s.href,
+    }));
+  }
+
+  const totalXpEarned = state?.todayXp ?? 0;
+  
+  return { tasks, totalXpEarned };
 }

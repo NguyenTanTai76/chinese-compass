@@ -1,0 +1,22 @@
+﻿CC-CEDICT, published by MDBG, community maintained. Original dictionary snapshot:
+https://cc-cedict.org/editor/editor_export_cedict.php?c=gz
+License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+
+Hanzi Writer Data 2.0.1, from Make Me a Hanzi and Arphic Technology font data.
+https://github.com/chanind/hanzi-writer-data
+https://github.com/skishore/makemeahanzi
+Character outlines are grouped by Unicode range. Medians are also grouped by
+stroke count for handwriting lookup. See ARPHICPL.TXT for the license.
+
+Unicode Character Database 17.0.0, Unihan_Readings kVietnamese, Unicode, Inc.
+Simplified forms without readings inherit an unambiguous traditional reading
+from Unihan_Variants kTraditionalVariant.
+https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip
+See UNICODE-LICENSE.txt.
+
+Make Me a Hanzi dictionary.txt, Shaunak Kishore, derived from Unihan and CJKlib.
+The radical and decomposition fields are retained in character-info.json.gz.
+Source: https://raw.githubusercontent.com/skishore/makemeahanzi/master/dictionary.txt
+License: LGPL 3.0 or later. See MAKEMEAHANZI-COPYING.txt, LGPL.txt and GPL-3.0.txt.
+
+Rebuild the data files from the upstream snapshots with scripts/build-p6-data.py.

@@ -1,0 +1,3890 @@
+{
+  "assessment-hsk1-l01": {
+    "text": "你好",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk1-l02": {
+    "text": "谢谢",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk1-l03": {
+    "text": "再见",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk1-l04": {
+    "text": "对不起",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk1-l05": {
+    "text": "不客气",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk1-l06": {
+    "text": "我是学生",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk1-l07": {
+    "text": "你在哪里？",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk1-l08": {
+    "text": "多少钱？",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk1-l09": {
+    "text": "我要这个",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk1-l10": {
+    "text": "今天天气很好",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk1-l11": {
+    "text": "我很好，谢谢.",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk1-l12": {
+    "text": "你今年几岁？",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk1-l13": {
+    "text": "他去北京",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk1-l14": {
+    "text": "我喜欢喝茶",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk1-l15": {
+    "text": "这本书很贵",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk1-l16": {
+    "text": "你叫什么名字？",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk1-l17": {
+    "text": "你去哪里？",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk1-l18": {
+    "text": "这是谁的书？",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk1-l19": {
+    "text": "你会说中文吗？",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk1-l20": {
+    "text": "现在几点？",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk2-l01": {
+    "text": "超市",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk2-l02": {
+    "text": "医院",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk2-l03": {
+    "text": "电影院",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk2-l04": {
+    "text": "地铁",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk2-l05": {
+    "text": "机场",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk2-l06": {
+    "text": "我每天早上七点起床",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk2-l07": {
+    "text": "他比我高",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk2-l08": {
+    "text": "我昨天去了超市",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk2-l09": {
+    "text": "这个比那个便宜",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk2-l10": {
+    "text": "我要茶.",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk2-l11": {
+    "text": "你明天有空吗？",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk2-l12": {
+    "text": "我想学习中文",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk2-l13": {
+    "text": "这件衣服太贵了",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk2-l14": {
+    "text": "你会说英文吗？",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk2-l15": {
+    "text": "你要不要去公园？",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk3-l01": {
+    "text": "发展",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk3-l02": {
+    "text": "经济",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk3-l03": {
+    "text": "市场",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk3-l04": {
+    "text": "决策",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk3-l05": {
+    "text": "影响",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk3-l06": {
+    "text": "他每周去图书馆三次",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk3-l07": {
+    "text": "虽然下雨，但我们还是出去了",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk3-l08": {
+    "text": "如果你忙，我不打扰你",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk3-l09": {
+    "text": "除了中文，我还学英文",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk3-l10": {
+    "text": "可以，但需要修改.",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk3-l11": {
+    "text": "我们应该按时完成任务",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk3-l12": {
+    "text": "环境污染越来越严重",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk3-l13": {
+    "text": "你觉得这个计划怎么样？",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk3-l14": {
+    "text": "这个问题怎么解决？",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk3-l15": {
+    "text": "你打算什么时候去北京？",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk30-1-v1-1": {
+    "text": "我是越南人。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk30-1-v1-2": {
+    "text": "我今天不去学校。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk30-1-v1-3": {
+    "text": "现在三点。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk30-2-v1-1": {
+    "text": "我没坐公交车，是跟朋友一起走过来的。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk30-2-v1-2": {
+    "text": "店里没有牛奶了，你帮我买一瓶橙汁吧。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk30-3-v1-1": {
+    "text": "因为地铁临时停运，活动改到下午三点开始。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk30-3-v1-2": {
+    "text": "我已经把要还的书放在门边了，出门时别忘了拿。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk30-4-v1-1": {
+    "text": "原来的方案虽然成本低，但安装要停工两天。我们考虑换一个不影响营业的方案。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk30-4-v1-2": {
+    "text": "展览除了介绍旧照片，还请居民录下他们记得的街道故事。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk30-5-v1-1": {
+    "text": "先别急着把投诉数量下降解释成服务改善。新的入口太难找，也可能让顾客放弃反馈。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk30-5-v1-2": {
+    "text": "补贴延长以后，报名人数确实增加了。不过能不能稳定下来，还要看补贴结束后的情况。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk30-6-v1-1": {
+    "text": "我们并不反对在社区引入新技术，但必须让居民在使用前知道自己的数据会被怎样处理。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk30-6-v1-2": {
+    "text": "这两份统计数据看似矛盾，其实一个按家庭计算，另一个以个人为单位。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk30-7-9-v1-1": {
+    "text": "制度的正当性不单取决于结果是否有利，还取决于受影响的人能否了解规则、提出异议并得到回应。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk30-7-9-v1-2": {
+    "text": "若把短期波动当作长期趋势，政策可能在尚未辨明原因时就频繁转向。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk4-l01": {
+    "text": "战略",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk4-l02": {
+    "text": "可持续",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk4-l03": {
+    "text": "组织",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk4-l04": {
+    "text": "分析",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk4-l05": {
+    "text": "价值观",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk4-l06": {
+    "text": "不仅便宜而且好",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk4-l07": {
+    "text": "宁可不吃也不吃这个",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk4-l08": {
+    "text": "刚来就学习",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk4-l09": {
+    "text": "一边吃饭一边看电视",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk4-l10": {
+    "text": "不但可行，而且效果很好.",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk4-l11": {
+    "text": "我们应该权衡利弊后再决定",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk4-l12": {
+    "text": "可持续发展非常重要",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk4-l13": {
+    "text": "你对这个项目有什么建议？",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk4-l14": {
+    "text": "这个问题的关键在哪里？",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-hsk4-l15": {
+    "text": "你怎样看待环境保护？",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-p10-anchor-v1-1": {
+    "text": "我是越南人。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-p10-anchor-v1-3": {
+    "text": "我没坐公交车，是跟朋友一起走过来的。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-p10-anchor-v1-5": {
+    "text": "因为地铁临时停运，活动改到下午三点开始。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "assessment-tocfl-a2-v1-1": {
+    "text": "火車快到了，請先準備好車票。",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "assessment-tocfl-a2-v1-2": {
+    "text": "這家店星期一公休，我們星期二再來。",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d01": {
+    "text": "你好",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d02": {
+    "text": "谢谢你",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d03": {
+    "text": "早上好",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d04": {
+    "text": "晚上好",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d05": {
+    "text": "我叫小明",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d06": {
+    "text": "我是越南人",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d07": {
+    "text": "今天天气很好",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d08": {
+    "text": "我饿了",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d09": {
+    "text": "我渴了",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d10": {
+    "text": "我想喝水",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d101": {
+    "text": "哪里不舒服",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d102": {
+    "text": "我想看医生",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d103": {
+    "text": "开多少钱药",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d104": {
+    "text": "每天吃一次药",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d105": {
+    "text": "我想订机票",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d106": {
+    "text": "去哪个城市",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d107": {
+    "text": "明天上午起飞",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d108": {
+    "text": "我想开户",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d109": {
+    "text": "需要带身份证",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d11": {
+    "text": "这个多少钱",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d110": {
+    "text": "这间公寓多少钱",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d111": {
+    "text": "每月交租金",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d112": {
+    "text": "签租房合同",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d113": {
+    "text": "我想应聘",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d114": {
+    "text": "你有经验吗",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d115": {
+    "text": "明天来面试",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d116": {
+    "text": "每周运动三次",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d117": {
+    "text": "不要熬夜",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d118": {
+    "text": "多喝温开水",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d12": {
+    "text": "太贵了",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d13": {
+    "text": "便宜一点",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d14": {
+    "text": "我要这个",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d15": {
+    "text": "洗手间在哪里",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d16": {
+    "text": "我明白了",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d17": {
+    "text": "我不懂",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d18": {
+    "text": "请再说一遍",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d19": {
+    "text": "你说什么",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d20": {
+    "text": "我们走吧",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d201": {
+    "text": "签署合同",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d202": {
+    "text": "仔细阅读条款",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d203": {
+    "text": "确认交货日期",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d204": {
+    "text": "项目按时完成",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d205": {
+    "text": "分配工作任务",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d206": {
+    "text": "写道歉邮件",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d207": {
+    "text": "报告中的错误",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d208": {
+    "text": "承担责任",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d209": {
+    "text": "环境保护很重要",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d21": {
+    "text": "我明天上班",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d210": {
+    "text": "使用环保购物袋",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d211": {
+    "text": "垃圾分类回收",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d212": {
+    "text": "减少一次性塑料",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d213": {
+    "text": "网上购物退货",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d214": {
+    "text": "商品尺寸不合适",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d215": {
+    "text": "申请退款",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d216": {
+    "text": "学习中文多久了",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d22": {
+    "text": "今天很忙",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d23": {
+    "text": "我很累",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d24": {
+    "text": "你吃饭了吗",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d25": {
+    "text": "我吃过了",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d26": {
+    "text": "这个很好吃",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d27": {
+    "text": "我喜欢喝茶",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d28": {
+    "text": "请给我菜单",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d29": {
+    "text": "买单",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d30": {
+    "text": "坐地铁",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d301": {
+    "text": "应对供应商延误",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d302": {
+    "text": "调整项目计划",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d303": {
+    "text": "取舍两个需求",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d304": {
+    "text": "确定本周优先级",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d305": {
+    "text": "文化差异很大",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d306": {
+    "text": "尊重不同传统",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d307": {
+    "text": "平衡工作和生活",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d308": {
+    "text": "下班后锻炼身体",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d309": {
+    "text": "教育体制改革",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d31": {
+    "text": "火车站在哪里",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d310": {
+    "text": "提高教学质量",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d311": {
+    "text": "难忘的旅行经历",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d312": {
+    "text": "值得去的地方",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d313": {
+    "text": "社交媒体的影响",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d314": {
+    "text": "保护个人隐私",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d315": {
+    "text": "每周运动几次",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d316": {
+    "text": "阅读有益身心",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d32": {
+    "text": "我要去机场",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d33": {
+    "text": "现在几点",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d34": {
+    "text": "八点半",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d35": {
+    "text": "明天见",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d36": {
+    "text": "生日快乐",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d37": {
+    "text": "新年快乐",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d38": {
+    "text": "我爱你",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d39": {
+    "text": "你叫什么名字",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d40": {
+    "text": "我住在河内",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d401": {
+    "text": "学术研究方法",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d402": {
+    "text": "数据采集分析",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d403": {
+    "text": "样本选择偏差",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d404": {
+    "text": "学术论文发表",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d405": {
+    "text": "同行评议制度",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d406": {
+    "text": "社会不平等现象",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d407": {
+    "text": "贫富差距问题",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d408": {
+    "text": "区域经济发展",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d409": {
+    "text": "保护少数民族语言",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d410": {
+    "text": "文化多样性保护",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d411": {
+    "text": "城市规划方案",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d412": {
+    "text": "理想城市特征",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d413": {
+    "text": "国际合作重要性",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d414": {
+    "text": "文学作品分析",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d415": {
+    "text": "幸福是什么",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d416": {
+    "text": "媒体报道真相",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d501": {
+    "text": "人工智能披露制度",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d502": {
+    "text": "学术写作使用AI",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d503": {
+    "text": "翻译语体与可读性",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d504": {
+    "text": "跨文化传播作用",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d505": {
+    "text": "学术同行评审局限",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d506": {
+    "text": "普通话与地方方言",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d507": {
+    "text": "研究受试者保护",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d508": {
+    "text": "网络内容版权保护",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d509": {
+    "text": "网络安全与言论自由",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d510": {
+    "text": "全球化对地方文化影响",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d511": {
+    "text": "现代社会文化认同",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d512": {
+    "text": "数字平台个人数据",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d513": {
+    "text": "AI算法歧视问题",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d514": {
+    "text": "大学研究自由度",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d515": {
+    "text": "文学翻译风格保留",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d601": {
+    "text": "科研经费分配原则",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d602": {
+    "text": "学术不端行为形式",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d603": {
+    "text": "网络用语对普通话影响",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d604": {
+    "text": "研究结果向公众传达",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d605": {
+    "text": "科学研究解决现实问题",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d606": {
+    "text": "跨文化交流常见误解",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d607": {
+    "text": "学术会议角色与价值",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d608": {
+    "text": "选择研究方法标准",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d609": {
+    "text": "同行评审公正性因素",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d610": {
+    "text": "学术出版道德规范",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d611": {
+    "text": "国际合作研究优势",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d612": {
+    "text": "引用次数反映研究水平",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d613": {
+    "text": "大学学术生涯发展",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d614": {
+    "text": "人工智能发展监管原则",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d615": {
+    "text": "城乡教育资源公平分配",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d701": {
+    "text": "人工智能辅助写作伦理",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d702": {
+    "text": "学术写作AI披露条件",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d703": {
+    "text": "跨文化传播翻译者角色",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d704": {
+    "text": "学术出版评审局限性",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d705": {
+    "text": "地方方言保护政策",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d706": {
+    "text": "研究人体试验伦理原则",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d707": {
+    "text": "数字时代版权保护",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d708": {
+    "text": "网络内容审查与言论自由平衡",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d709": {
+    "text": "全球化对地方文化影响",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d710": {
+    "text": "现代社会文化认同挑战",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d711": {
+    "text": "数字平台个人数据保护",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d712": {
+    "text": "AI算法歧视示例",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "dictation-d713": {
+    "text": "大学教师研究自由条件",
+    "voice": "zh-CN-YunxiNeural"
+  },
+  "dictation-d714": {
+    "text": "文学翻译风格与可读性权衡",
+    "voice": "zh-TW-HsiaoChenNeural"
+  },
+  "dictation-d715": {
+    "text": "科研经费分配公平原则",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-ba-bei-0": {
+    "text": "请把门关上。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-ba-bei-1": {
+    "text": "门被风吹开了。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-ba-bei-2": {
+    "text": "我把书放在桌子上了。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-ba-bei-3": {
+    "text": "我的自行车被偷了。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-bi-meiyou-buru-0": {
+    "text": "今天比昨天冷。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-bi-meiyou-buru-1": {
+    "text": "我没有他高。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-bi-meiyou-buru-2": {
+    "text": "这家店不如那家店。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-bi-meiyou-buru-3": {
+    "text": "这本书比那本书便宜一点儿。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-dou-ye-0": {
+    "text": "我们都喜欢喝茶。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-dou-ye-1": {
+    "text": "她也喜欢喝茶。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-dou-ye-2": {
+    "text": "他们都来了。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-dou-ye-3": {
+    "text": "这两家店都不远。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-haishi-huozhe-0": {
+    "text": "你喝茶还是喝咖啡？",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-haishi-huozhe-1": {
+    "text": "我喝茶或者喝水都可以。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-haishi-huozhe-2": {
+    "text": "你今天去还是明天去？",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-haishi-huozhe-3": {
+    "text": "你可以坐地铁或者坐公交车。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-hui-neng-keyi-0": {
+    "text": "我会游泳。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-hui-neng-keyi-1": {
+    "text": "我今天不能游泳。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-hui-neng-keyi-2": {
+    "text": "这里可以拍照吗？",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-hui-neng-keyi-3": {
+    "text": "明天会下雨。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-le-guo-0": {
+    "text": "我昨天买了一本书。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-le-guo-1": {
+    "text": "我去过北京。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-le-guo-2": {
+    "text": "我没去过北京。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "grammar-le-guo-3": {
+    "text": "下雨了。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-airport-0": {
+    "text": "我坐飞机去北京。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-airport-1": {
+    "text": "机场很大。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-airport-2": {
+    "text": "飞机很快。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-airport-3": {
+    "text": "我很兴奋。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-arriving-in-hanoi-0": {
+    "text": "我是越南人。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-arriving-in-hanoi-1": {
+    "text": "我住在河内。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-arriving-in-hanoi-2": {
+    "text": "河内很大。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-arriving-in-hanoi-3": {
+    "text": "我喜欢河内。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-beijing-travel-0": {
+    "text": "上个月我去北京旅行。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-beijing-travel-1": {
+    "text": "坐飞机去的。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-beijing-travel-2": {
+    "text": "参观了故宫。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-beijing-travel-3": {
+    "text": "爬了长城。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-beijing-travel-4": {
+    "text": "吃了烤鸭。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-beijing-trip-0": {
+    "text": "上个月我去北京旅行。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-beijing-trip-1": {
+    "text": "坐飞机去的。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-beijing-trip-10": {
+    "text": "我想再去。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-beijing-trip-2": {
+    "text": "参观了故宫。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-beijing-trip-3": {
+    "text": "爬了长城。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-beijing-trip-4": {
+    "text": "吃了烤鸭。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-beijing-trip-5": {
+    "text": "很有名。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-beijing-trip-6": {
+    "text": "也去了天安门广场。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-beijing-trip-7": {
+    "text": "拍了很多照片。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-beijing-trip-8": {
+    "text": "北京很大。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-beijing-trip-9": {
+    "text": "很漂亮。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-booking-a-room-0": {
+    "text": "我要订酒店。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-booking-a-room-1": {
+    "text": "房间很干净。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-booking-a-room-2": {
+    "text": "一晚两百元。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-booking-a-room-3": {
+    "text": "我很满意。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-bookstore-0": {
+    "text": "这家书店很大。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-bookstore-1": {
+    "text": "书很多。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-bookstore-2": {
+    "text": "我买了三本书。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-bookstore-3": {
+    "text": "店员很热情。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-business-in-china-0": {
+    "text": "我在上海工作。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-business-in-china-1": {
+    "text": "公司很大。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-business-in-china-2": {
+    "text": "每天八点上班。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-business-in-china-3": {
+    "text": "同事很友好。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-buying-a-shirt-0": {
+    "text": "我去商场买衣服。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-buying-a-shirt-1": {
+    "text": "这件衣服很漂亮。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-buying-a-shirt-2": {
+    "text": "多少钱？",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-buying-a-shirt-3": {
+    "text": "一百元。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-buying-books-0": {
+    "text": "我去书店买书。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-buying-books-1": {
+    "text": "这本书很好。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-buying-books-2": {
+    "text": "一共五十元。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-buying-books-3": {
+    "text": "我用手机付钱。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-day-off-0": {
+    "text": "今天是星期天。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-day-off-1": {
+    "text": "我不上班。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-day-off-10": {
+    "text": "晚上看电视。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-day-off-11": {
+    "text": "很开心。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-day-off-2": {
+    "text": "早上八点起床。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-day-off-3": {
+    "text": "吃早饭。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-day-off-4": {
+    "text": "然后去公园。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-day-off-5": {
+    "text": "公园很漂亮。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-day-off-6": {
+    "text": "有很多花。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-day-off-7": {
+    "text": "我拍了很多照片。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-day-off-8": {
+    "text": "中午吃面条。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-day-off-9": {
+    "text": "下午看书。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-drinking-tea-0": {
+    "text": "我喜欢喝茶。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-drinking-tea-1": {
+    "text": "茶很香。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-drinking-tea-2": {
+    "text": "每天早上我喝一杯茶。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-drinking-tea-3": {
+    "text": "我觉得很好。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-going-to-work-0": {
+    "text": "我每天去公司。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-going-to-work-1": {
+    "text": "坐地铁去公司。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-going-to-work-2": {
+    "text": "公司很远。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-going-to-work-3": {
+    "text": "我很忙。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-good-morning-0": {
+    "text": "早上好！",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-good-morning-1": {
+    "text": "我叫小明。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-good-morning-2": {
+    "text": "我是中国人。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-good-morning-3": {
+    "text": "我今年二十岁。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-good-morning-4": {
+    "text": "我是学生。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-good-morning-5": {
+    "text": "我喜欢学习中文。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hometown-0": {
+    "text": "周末我回老家。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hometown-1": {
+    "text": "老家很安静。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hometown-2": {
+    "text": "我见到爸爸妈妈。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hometown-3": {
+    "text": "我们一起吃饭。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hospital-appointment-0": {
+    "text": "昨天我生病了。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hospital-appointment-1": {
+    "text": "头疼，嗓子疼。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hospital-appointment-2": {
+    "text": "医生给我开药。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hospital-appointment-3": {
+    "text": "今天好多了。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hospital-visit-0": {
+    "text": "昨天我生病了。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hospital-visit-1": {
+    "text": "头疼，嗓子疼。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hospital-visit-2": {
+    "text": "妈妈带我去医院。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hospital-visit-3": {
+    "text": "医生看了看。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hospital-visit-4": {
+    "text": "说是感冒。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hospital-visit-5": {
+    "text": "给我开药。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hospital-visit-6": {
+    "text": "让我多喝水。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hospital-visit-7": {
+    "text": "多休息。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hospital-visit-8": {
+    "text": "今天好多了。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-housework-0": {
+    "text": "每周日我做家务。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-housework-1": {
+    "text": "打扫房间，洗衣服。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-housework-2": {
+    "text": "虽然累，但很有意思。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-housework-3": {
+    "text": "妈妈很高兴。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk2-bus-change-0": {
+    "text": "小安星期六想去图书馆。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk2-bus-change-1": {
+    "text": "他平时坐公交车，可是今天车来得很晚。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk2-bus-change-2": {
+    "text": "他和朋友一起走过去，二十分钟就到了。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-birthday-party-0": {
+    "text": "昨天是姐姐的生日，我们在家办了一个小派对。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-birthday-party-1": {
+    "text": "我买了一个蛋糕，妈妈做了好多菜。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-birthday-party-2": {
+    "text": "姐姐吹灯蜡烛，许了一个愿望。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-birthday-party-3": {
+    "text": "大家一起唱生日歌，气氛很热闹。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-birthday-party-4": {
+    "text": "姐姐很高兴，说这是最难忘的生日。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-buy-clothes-0": {
+    "text": "我去商场买一件外套。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-buy-clothes-1": {
+    "text": "这件蓝色外套很合适，价格不贵。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-buy-clothes-2": {
+    "text": "售货员说可以试穿一下。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-buy-clothes-3": {
+    "text": "我试穿后觉得很舒服，就买了。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-buy-clothes-4": {
+    "text": "付款时用了手机支付。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-chinese-food-0": {
+    "text": "中国菜很有名，种类很多。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-chinese-food-1": {
+    "text": "北京烤鸭和四川火锅很受欢迎。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-chinese-food-2": {
+    "text": "我喜欢吃饺子，尤其是冬天。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-chinese-food-3": {
+    "text": "做饺子不难，面粉、肉和菜就可以。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-chinese-food-4": {
+    "text": "全家一起包饺子，很热闹。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-city-life-0": {
+    "text": "大城市生活便利，交通发达，购物也方便。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-city-life-1": {
+    "text": "但是，生活压力大，房租贵，交通拥堵也是常见问题。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-city-life-2": {
+    "text": "很多人为了工作选择住在大城市，但也渴望安静的环境。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-city-life-3": {
+    "text": "周末，有些人会到公园散步，或者到郊外呼吸新鲜空气。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-city-life-4": {
+    "text": "如何在便利与安静之间找到平衡，是许多城市居民的思考。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-family-dinner-0": {
+    "text": "周末全家人一起吃晚饭。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-family-dinner-1": {
+    "text": "爸爸做了很多菜，妈妈摆好碗筷。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-family-dinner-2": {
+    "text": "弟弟倒水，姐姐端菜。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-family-dinner-3": {
+    "text": "大家聊天，气氛很温暖。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-family-dinner-4": {
+    "text": "饭后一起看电视，很开心。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-healthy-life-0": {
+    "text": "健康的生活习惯很重要。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-healthy-life-1": {
+    "text": "每天早起，吃一顿好的早餐，有助于全天精力充沛。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-healthy-life-2": {
+    "text": "每周坚持运动三次，可以增强体质。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-healthy-life-3": {
+    "text": "晚上不要熬夜，保证充足的睡眠。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-healthy-life-4": {
+    "text": "多喝水，少吃油腻食物，身体会更好。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-job-interview-0": {
+    "text": "下周一我有面试。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-job-interview-1": {
+    "text": "公司在市中心，我要坐地铁去。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-job-interview-2": {
+    "text": "我准备好了简历，也穿了正式衣服。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-job-interview-3": {
+    "text": "希望面试顺利，能找到好工作。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-job-interview-4": {
+    "text": "如果录取，下个月就可以开始工作。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-learn-cook-0": {
+    "text": "我想学习做中国菜。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-learn-cook-1": {
+    "text": "老师先教怎么切菜，再教怎么炒菜。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-learn-cook-2": {
+    "text": "第一次做菜，我把盐放多了，菜太咸。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-learn-cook-3": {
+    "text": "老师说不要急，慢慢来就会好。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-learn-cook-4": {
+    "text": "现在我可以做两道菜了，很有成就感。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-learning-chinese-0": {
+    "text": "学习中文不容易，但很有趣。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-learning-chinese-1": {
+    "text": "汉字很多，拼音也要花时间记。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-learning-chinese-2": {
+    "text": "每天练习听说读写，进步很快。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-learning-chinese-3": {
+    "text": "看中国电影，听中文歌曲，可以学得更好。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-learning-chinese-4": {
+    "text": "坚持下去，一定能说好中文。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-library-card-0": {
+    "text": "我想在图书馆借书。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-library-card-1": {
+    "text": "办借书证需要身份证和一张照片。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-library-card-2": {
+    "text": "每人最多可以借五本书，借期一个月。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-library-card-3": {
+    "text": "逾期归还需要交罚款。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-library-card-4": {
+    "text": "图书馆周一到周日开放。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-library-study-0": {
+    "text": "图书馆是学生学习的好地方。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-library-study-1": {
+    "text": "这里安静，书很多，还可以免费上网。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-library-study-2": {
+    "text": "小王每周六都来图书馆，通常待到下午四点。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-library-study-3": {
+    "text": "他说在这里学习效率更高，不容易分心。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-library-study-4": {
+    "text": "借书需要办证，每人最多可借五本书，借期一个月。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-library-volunteers-0": {
+    "text": "周六，图书馆请几位学生帮忙整理旧书。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-library-volunteers-1": {
+    "text": "小林原来想下午去，但是管理员说上午人手更少。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-library-volunteers-2": {
+    "text": "她和同学商量以后，把见面的时间改到了九点。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-library-volunteers-3": {
+    "text": "工作结束时，她们还选了两本书带回家。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-meet-friend-0": {
+    "text": "昨天我在公园见到了老朋友。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-meet-friend-1": {
+    "text": "他现在在一家公司做经理。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-meet-friend-2": {
+    "text": "我们聊了很多，谈工作和生活。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-meet-friend-3": {
+    "text": "他请我喝咖啡，聊了两个小时。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-meet-friend-4": {
+    "text": "告别时我们约好下个月再见。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-phone-call-0": {
+    "text": "昨天下午我给朋友打电话。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-phone-call-1": {
+    "text": "他问我周末有没有空。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-phone-call-2": {
+    "text": "我说周六下午可以去公园。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-phone-call-3": {
+    "text": "他同意了，我们两点钟见。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-phone-call-4": {
+    "text": "挂断电话后我很开心。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-post-office-0": {
+    "text": "我想寄一个包裹给朋友。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-post-office-1": {
+    "text": "在填单时需要写清楚地址和电话。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-post-office-2": {
+    "text": "工作人员称重后说费用是二十元。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-post-office-3": {
+    "text": "我买了邮票，把包裹交给他。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-post-office-4": {
+    "text": "他说三天可以送到。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-rent-apartment-0": {
+    "text": "我想租一套公寓。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-rent-apartment-1": {
+    "text": "公寓要靠近地铁站，方便上班。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-rent-apartment-2": {
+    "text": "一个月租金三千元，不包括水电费。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-rent-apartment-3": {
+    "text": "房东说可以签一年的合同。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-rent-apartment-4": {
+    "text": "我下周六去看房子。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-see-doctor-0": {
+    "text": "昨天我感冒了，头疼嗓子疼。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-see-doctor-1": {
+    "text": "妈妈带我去医院看医生。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-see-doctor-2": {
+    "text": "医生说我需要吃药，多喝水。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-see-doctor-3": {
+    "text": "我今天吃了药，感觉好多了。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-see-doctor-4": {
+    "text": "明天我就可以去上班了。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-subway-trip-0": {
+    "text": "我每天坐地铁上班。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-subway-trip-1": {
+    "text": "地铁很快，也不堵车。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-subway-trip-2": {
+    "text": "一张票四元，乘坐一个小时以内。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-subway-trip-3": {
+    "text": "车厢里很安静，大家都在看手机。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-subway-trip-4": {
+    "text": "坐地铁比打车便宜很多。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-supermarket-0": {
+    "text": "周末我去超市买东西。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-supermarket-1": {
+    "text": "超市里有蔬菜、水果、肉类和饮料。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-supermarket-2": {
+    "text": "苹果很甜，一斤五元。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-supermarket-3": {
+    "text": "我买了两公斤苹果和一瓶牛奶。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-supermarket-4": {
+    "text": "在收银台用手机付款，很快。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-taxi-0": {
+    "text": "昨天下雨，我打了一辆车。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-taxi-1": {
+    "text": "司机开得很快，十分钟就到了。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-taxi-2": {
+    "text": "车费是二十五元，我给他三十元。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-taxi-3": {
+    "text": "他找给我五元钱。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-taxi-4": {
+    "text": "下次下雨我也想打车。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-technology-life-0": {
+    "text": "现在很多人都用手机支付。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-technology-life-1": {
+    "text": "坐出租车、买咖啡、订机票都可以用手机。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-technology-life-2": {
+    "text": "但是，老年人不会用手机，生活不方便。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-technology-life-3": {
+    "text": "我们应该教他们用，让生活更轻松。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-technology-life-4": {
+    "text": "科技改变生活，也需要关心每一个人。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-travel-shanghai-0": {
+    "text": "上个月我去了上海旅行。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-travel-shanghai-1": {
+    "text": "外滩的夜景很美，很多游客拍照。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-travel-shanghai-2": {
+    "text": "我坐地铁去南京路步行街买东西。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-travel-shanghai-3": {
+    "text": "那里的小笼包很好吃，我买了很多。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-travel-shanghai-4": {
+    "text": "上海很现代，我也很喜欢。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-watch-movie-0": {
+    "text": "周五晚上我和朋友去看电影。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-watch-movie-1": {
+    "text": "这部电影是爱情片，很感人。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-watch-movie-2": {
+    "text": "电影院里人很多，座位都坐满了。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-watch-movie-3": {
+    "text": "看完后我们讨论剧情，觉得很好看。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-watch-movie-4": {
+    "text": "出电影院时已经晚上十点了。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-weekend-plan-0": {
+    "text": "这个周末我想回老家看看。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-weekend-plan-1": {
+    "text": "坐火车去需要六个小时。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-weekend-plan-2": {
+    "text": "爸爸妈妈很高兴，说会在车站接我。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-weekend-plan-3": {
+    "text": "我打算带一些水果给他们。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-weekend-plan-4": {
+    "text": "很久没有回家，想他们了。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-work-office-0": {
+    "text": "小王每天早上八点到公司。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-work-office-1": {
+    "text": "他先打开电脑，然后查看电子邮件。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-work-office-2": {
+    "text": "上午十点有个会议，大家讨论新项目。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-work-office-3": {
+    "text": "中午和同事一起去食堂吃饭。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk3-work-office-4": {
+    "text": "下午他写报告，直到五点下班。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-apology-0": {
+    "text": "在人际交往中，难免会有冒犯他人的时候。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-apology-1": {
+    "text": "真诚地说“对不起”，是化解矛盾的第一步。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-apology-2": {
+    "text": "除了道歉，还应该弥补自己的错误。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-apology-3": {
+    "text": "原谅他人也是一种善良，能让关系更和谐。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-apology-4": {
+    "text": "学会道歉和原谅，才能维护良好的人际关系。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-business-email-0": {
+    "text": "尊敬的经理，",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-business-email-1": {
+    "text": "我写这封信是为了提出一个建议。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-business-email-2": {
+    "text": "我们公司的办公时间可以更灵活一些。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-business-email-3": {
+    "text": "这样员工可以更好地平衡工作和生活。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-business-email-4": {
+    "text": "希望您能考虑这个建议。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-business-email-5": {
+    "text": "祝工作顺利。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-city-comparison-0": {
+    "text": "北京和上海都是中国的大城市。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-city-comparison-1": {
+    "text": "北京有很多历史景点，比如故宫和长城。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-city-comparison-2": {
+    "text": "上海更现代，有很多高楼大厦。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-city-comparison-3": {
+    "text": "两个城市的人口都很多，交通也很发达。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-city-comparison-4": {
+    "text": "但北京的冬天比上海冷。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-city-life-0": {
+    "text": "大城市生活节奏快，交通拥堵是常见现象。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-city-life-1": {
+    "text": "很多人选择乘坐地铁上班，可以避开堵车。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-city-life-2": {
+    "text": "城市里有很多购物中心和娱乐场所，生活很方便。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-city-life-3": {
+    "text": "但是，生活压力大，人与人之间的交流变少了。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-city-life-4": {
+    "text": "越来越多的人渴望回到安静的乡村生活。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-daily-routine-0": {
+    "text": "每个人都有自己的作息时间，良好的作息有助于健康。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-daily-routine-1": {
+    "text": "我通常七点起床，先喝一杯温水，然后吃早餐。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-daily-routine-2": {
+    "text": "上午工作或学习，中午休息一小时。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-daily-routine-3": {
+    "text": "下午继续完成任务，晚上六点左右下班或放学。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-daily-routine-4": {
+    "text": "睡前阅读半小时，十点半左右入睡，保证充足睡眠。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-education-online-0": {
+    "text": "随着互联网的发展，网上教育越来越普及。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-education-online-1": {
+    "text": "学生可以在家里上课，不需要去学校。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-education-online-2": {
+    "text": "这样节省了时间，也更方便。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-education-online-3": {
+    "text": "但是，网上学习缺乏面对面的交流。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-education-online-4": {
+    "text": "老师和学生要更努力地沟通。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-environment-0": {
+    "text": "随着城市化发展，环境污染问题日益严重。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-environment-1": {
+    "text": "塑料废弃物难以降解，给海洋生态带来巨大威胁。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-environment-2": {
+    "text": "越来越多的人开始使用环保袋，拒绝一次性塑料制品。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-environment-3": {
+    "text": "政府也在推行垃圾分类，鼓励市民参与环保行动。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-environment-4": {
+    "text": "保护环境需要每个人的参与，从一点一滴做起。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-environment-everyday-0": {
+    "text": "环境保护是每个人的责任。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-environment-everyday-1": {
+    "text": "我们可以从减少使用一次性塑料制品开始。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-environment-everyday-2": {
+    "text": "出门随身带购物袋，不使用塑料袋。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-environment-everyday-3": {
+    "text": "不用的时候记得关灯，节约用水。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-environment-everyday-4": {
+    "text": "只要大家都行动起来，地球会变得更美好。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-family-0": {
+    "text": "家是最温暖的地方，无论在哪里工作，都想回家。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-family-1": {
+    "text": "父母一直支持孩子的梦想，鼓励他们勇敢追求。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-family-2": {
+    "text": "周末全家人一起吃饭，分享一周的趣事。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-family-3": {
+    "text": "虽然有时候会有意见分歧，但家人总是互相理解。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-family-4": {
+    "text": "家庭的爱让人感到安心和幸福。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-food-culture-0": {
+    "text": "中国饮食文化源远流长，各地区特色鲜明。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-food-culture-1": {
+    "text": "北方人喜欢吃面食，南方人则偏爱米饭。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-food-culture-2": {
+    "text": "茶文化也是中国人生活中不可或缺的一部分。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-food-culture-3": {
+    "text": "在餐桌上，尊重长辈是重要的礼仪。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-food-culture-4": {
+    "text": "通过美食，可以更好地了解一个地方的风俗习惯。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-friendship-0": {
+    "text": "朋友在人生中扮演着重要的角色。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-friendship-1": {
+    "text": "真正的朋友会在你困难时伸出援手。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-friendship-2": {
+    "text": "平时多联系，多聊聊，感情会更深。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-friendship-3": {
+    "text": "虽然大家都很忙，但抽出时间见面仍然很有意义。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-friendship-4": {
+    "text": "友谊需要经营，才能长久。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-gift-0": {
+    "text": "送礼是中国人重要的社交礼仪之一。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-gift-1": {
+    "text": "选择礼物时要考虑对方的喜好和文化禁忌。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-gift-2": {
+    "text": "例如，不宜送钟，因为“钟”与“终”谐音，寓意不吉。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-gift-3": {
+    "text": "精美的茶叶、水果或地方特产都是不错的选择。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-gift-4": {
+    "text": "用心挑选的礼物，能表达真诚的祝福。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-health-exercise-0": {
+    "text": "健康是我们最重要的财富。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-health-exercise-1": {
+    "text": "每天运动半小时，可以增强体质。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-health-exercise-2": {
+    "text": "多吃蔬菜水果，少吃油腻食物。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-health-exercise-3": {
+    "text": "保证充足的睡眠，不要熬夜。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-health-exercise-4": {
+    "text": "良好的生活习惯能让我们更有精力。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-healthy-living-0": {
+    "text": "为了保持健康，很多人开始注重饮食和运动。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-healthy-living-1": {
+    "text": "每天吃蔬菜和水果，少吃油腻的食物，对身体有好处。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-healthy-living-2": {
+    "text": "坚持每天走一万步，可以增强体质。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-healthy-living-3": {
+    "text": "充足的睡眠也非常重要，建议每天睡七到八个小时。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-healthy-living-4": {
+    "text": "只有生活规律，才能精力充沛。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-hobby-0": {
+    "text": "每个人都有自己的爱好，爱好能让生活更丰富。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-hobby-1": {
+    "text": "有人喜欢读书，有人喜欢运动，也有人喜欢旅行。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-hobby-2": {
+    "text": "培养一个爱好不仅能消磨时间，还能结识新朋友。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-hobby-3": {
+    "text": "无论喜欢什么，只要能让自己快乐就好。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-hobby-4": {
+    "text": "不要因为他人的目光而放弃自己的兴趣。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-internet-life-0": {
+    "text": "互联网已经深入我们生活的方方面面。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-internet-life-1": {
+    "text": "我们可以在网上阅读新闻、购物、社交。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-internet-life-2": {
+    "text": "网络信息传播速度快，但真伪难以辨别。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-internet-life-3": {
+    "text": "要学会分辨真假信息，不轻易相信谣言。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-internet-life-4": {
+    "text": "健康地使用互联网，才能受益匪浅。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-job-search-0": {
+    "text": "小王最近在找工作，他每天投递很多简历。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-job-search-1": {
+    "text": "上周末他参加了一家公司的面试，表现得很好。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-job-search-2": {
+    "text": "面试官询问他的工作经验和技能。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-job-search-3": {
+    "text": "小王自信地回答，最后拿到了录用通知。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-job-search-4": {
+    "text": "他很快就要开始新工作了。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-learning-chinese-0": {
+    "text": "学习汉语不是一件容易的事，尤其是汉字。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-learning-chinese-1": {
+    "text": "很多外国人觉得汉字难写，也难记。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-learning-chinese-2": {
+    "text": "但是，只要每天坚持练习，进步就会很明显。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-learning-chinese-3": {
+    "text": "可以通过看电影、听歌曲和和中国人交流来提高。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-learning-chinese-4": {
+    "text": "兴趣是最好的老师，喜欢汉语就能学好。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-online-shopping-0": {
+    "text": "现在很多人喜欢在网上购物。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-online-shopping-1": {
+    "text": "网上购物方便，价格也便宜。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-online-shopping-2": {
+    "text": "但是，有时候网上的东西和照片不一样。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-online-shopping-3": {
+    "text": "买东西前要看评价，选信誉好的卖家。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-online-shopping-4": {
+    "text": "网购要理性，不要买不需要的东西。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-shopping-habits-0": {
+    "text": "现在很多人喜欢网上购物，不再跑商场了。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-shopping-habits-1": {
+    "text": "网上购物不仅种类多，价格也往往更便宜。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-shopping-habits-2": {
+    "text": "但是，不能实物查看，有时候买到的东西不符合预期。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-shopping-habits-3": {
+    "text": "退货流程也比较麻烦，浪费时间。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-shopping-habits-4": {
+    "text": "理性消费，根据实际需求购买，才是明智之举。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-study-abroad-0": {
+    "text": "越来越多的年轻人选择出国留学。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-study-abroad-1": {
+    "text": "留学可以接触不同的文化，提高语言能力。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-study-abroad-2": {
+    "text": "但是，在异国他乡生活，也会面临思乡和语言障碍。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-study-abroad-3": {
+    "text": "提前做好准备，学习当地语言和风俗习惯。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-study-abroad-4": {
+    "text": "留学经历将成为人生宝贵的财富。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-technology-0": {
+    "text": "科技的发展改变了我们的生活方式。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-technology-1": {
+    "text": "智能手机让人们随时随地都能上网。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-technology-2": {
+    "text": "网上购物、外卖配送让生活变得更加便利。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-technology-3": {
+    "text": "但是，过度使用电子产品会影响视力和睡眠。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-technology-4": {
+    "text": "我们应该合理使用科技，享受它带来的便利。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-time-management-0": {
+    "text": "时间是宝贵的，合理安排时间非常重要。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-time-management-1": {
+    "text": "制定每日计划，把重要的事情放在前面。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-time-management-2": {
+    "text": "拖延会导致任务堆积，压力增大。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-time-management-3": {
+    "text": "学会拒绝不必要的社交，专注于自己的目标。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-time-management-4": {
+    "text": "高效利用时间，才能实现人生价值。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-transportation-0": {
+    "text": "共享单车在城市里非常普遍，方便人们短途出行。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-transportation-1": {
+    "text": "只需要用手机扫码，就可以解锁使用。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-transportation-2": {
+    "text": "骑行不仅环保，还能锻炼身体。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-transportation-3": {
+    "text": "但是，乱停放的单车也给城市管理带来麻烦。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-transportation-4": {
+    "text": "希望大家遵守规则，文明骑行。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-travel-experience-0": {
+    "text": "暑假到了，很多人计划去旅游。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-travel-experience-1": {
+    "text": "出发前要提前预订机票和酒店，这样更省钱。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-travel-experience-2": {
+    "text": "旅游时要注意安全，保管好护照和财物。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-travel-experience-3": {
+    "text": "尝试当地美食是旅行的一大乐趣。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-travel-experience-4": {
+    "text": "旅行不仅能放松身心，还能开阔眼界。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-travel-plan-0": {
+    "text": "暑假快到了，小李开始计划暑假旅行。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-travel-plan-1": {
+    "text": "他想去西安，因为那里有很多历史景点，比如兵马俑和大雁塔。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-travel-plan-2": {
+    "text": "机票和酒店需要提前预订，否则价格会更高。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-travel-plan-3": {
+    "text": "小李还打算学一些当地方言，以便与当地人交流。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-travel-plan-4": {
+    "text": "他希望此行不仅能放松，还能了解更多中华文化。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-weather-0": {
+    "text": "春天天气温暖，万物复苏，适合出游。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-weather-1": {
+    "text": "夏天炎热，很多人喜欢去海边避暑。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-weather-2": {
+    "text": "秋天天气凉爽，是收获的季节。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-weather-3": {
+    "text": "冬天寒冷，下雪的地方景色很美。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-weather-4": {
+    "text": "每个季节都有自己的美丽，关键在于如何欣赏。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-weekend-0": {
+    "text": "周末是人们放松自己的时间。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-weekend-1": {
+    "text": "有人选择睡懒觉，有人喜欢外出运动。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-weekend-2": {
+    "text": "和家人朋友一起聚餐，也是不错的选择。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-weekend-3": {
+    "text": "阅读一本书，或者看一部电影，都能让心情放松。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-weekend-4": {
+    "text": "充实的周末，让新一周的工作更有动力。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-work-commute-0": {
+    "text": "吴明刚换了工作，正在考虑要不要搬家。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-work-commute-1": {
+    "text": "现在的房租比较低，但是每天来回要花两个小时。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-work-commute-2": {
+    "text": "公司附近的房子虽然贵一些，却能让他每天多出一个小时学习。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-work-commute-3": {
+    "text": "他决定先记录一个月的交通费和通勤时间，再和家人讨论。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-work-life-balance-0": {
+    "text": "现代职场压力大，许多人加班已成为常态。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-work-life-balance-1": {
+    "text": "长期加班不仅影响身体健康，也降低工作效率。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-work-life-balance-2": {
+    "text": "有些公司开始倡导弹性工作制，让员工自主安排时间。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-work-life-balance-3": {
+    "text": "下班后适当休息和运动，有助于恢复精力。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-work-life-balance-4": {
+    "text": "工作与生活的平衡，对个人成长同样重要。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-work-pressure-0": {
+    "text": "现代职场竞争激烈，很多年轻人感到压力很大。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-work-pressure-1": {
+    "text": "加班已经成为很多公司的常态。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-work-pressure-2": {
+    "text": "长期处于高压状态下，容易产生焦虑情绪。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-work-pressure-3": {
+    "text": "适当的休息和运动可以帮助缓解压力。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk4-work-pressure-4": {
+    "text": "找到工作与生活的平衡，才能更长久地发展。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-city-reading-0": {
+    "text": "越来越多的人喜欢住在大城市，因为那里有更多工作机会。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-city-reading-1": {
+    "text": "大城市的生活便利，有医院、学校和购物中心。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-city-reading-2": {
+    "text": "但是，生活成本高，空气污染和噪音也是问题。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-city-reading-3": {
+    "text": "有些人选择住在郊区，每天通勤上班。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-city-reading-4": {
+    "text": "选择住在哪里，取决于个人的需求和生活方式。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-education-reading-0": {
+    "text": "教育是个人发展的基础，也是社会进步的动力。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-education-reading-1": {
+    "text": "随着科技的发展，在线教育越来越受欢迎。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-education-reading-2": {
+    "text": "学生可以随时随地通过网络学习新知识。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-education-reading-3": {
+    "text": "但是，传统课堂教学仍然有其不可替代的作用。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-education-reading-4": {
+    "text": "如何结合线上和线下教育，是未来教育发展的方向。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-employment-reading-0": {
+    "text": "大学毕业生在找工作时常常遇到困难。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-employment-reading-1": {
+    "text": "一些大公司要求应聘者有工作经验，但应届生通常没有。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-employment-reading-2": {
+    "text": "因此，很多学生在上学期间就参加实习积累经验。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-employment-reading-3": {
+    "text": "实习不仅可以了解行业，还能增加就业机会。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-employment-reading-4": {
+    "text": "找工作需要耐心，也要不断提升自己的能力。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-environment-reading-0": {
+    "text": "随着城市化发展，环境污染问题日益严重。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-environment-reading-1": {
+    "text": "塑料废弃物难以降解，给海洋生态带来巨大威胁。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-environment-reading-2": {
+    "text": "越来越多的人开始使用环保袋，拒绝一次性塑料制品。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-environment-reading-3": {
+    "text": "政府也在推行垃圾分类，鼓励市民参与环保行动。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-environment-reading-4": {
+    "text": "保护环境需要每个人的参与，从一点一滴做起。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-family-reading-0": {
+    "text": "在中国文化中，孝顺父母是一种重要的美德。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-family-reading-1": {
+    "text": "很多年轻人工作后会常常回家陪伴父母。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-family-reading-2": {
+    "text": "节假日，全家人团聚吃饭，气氛非常热闹。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-family-reading-3": {
+    "text": "即使工作很忙，也要抽出时间打电话给父母。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-family-reading-4": {
+    "text": "家庭的温暖是人生最大的力量。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-festival-reading-0": {
+    "text": "中秋节是中国传统的重要节日，每年农历八月十五。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-festival-reading-1": {
+    "text": "家人会团聚在一起，吃月饼，赏月，讲古老的故事。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-festival-reading-2": {
+    "text": "月饼象征团圆，有很多种馅料，比如豆沙和莲蓉。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-festival-reading-3": {
+    "text": "除了中国，一些东南亚国家也过中秋节。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-festival-reading-4": {
+    "text": "这个节日让人们感受到家庭的温暖和文化的魅力。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-health-reading-0": {
+    "text": "健康的生活习惯对每个人都很重要。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-health-reading-1": {
+    "text": "每天早起，吃一顿好的早餐，有助于全天精力充沛。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-health-reading-2": {
+    "text": "每周坚持运动三次，可以增强体质。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-health-reading-3": {
+    "text": "晚上不要熬夜，保证充足的睡眠。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-health-reading-4": {
+    "text": "多喝水，少吃油腻食物，身体会更好。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-internet-reading-0": {
+    "text": "互联网改变了人们获取信息的方式。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-internet-reading-1": {
+    "text": "现在很多人通过网络新闻了解时事，而不是看报纸。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-internet-reading-2": {
+    "text": "网络信息传播速度快，但也有假消息。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-internet-reading-3": {
+    "text": "我们要学会分辨真假信息，不要轻易相信谣言。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-internet-reading-4": {
+    "text": "合理使用互联网，才能真正受益。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-language-reading-0": {
+    "text": "学习一门外国语言需要时间和耐心。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-language-reading-1": {
+    "text": "除了上课，还要多听、多说、多读、多写。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-language-reading-2": {
+    "text": "可以通过看电影、听歌曲和与外国人交流来提高。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-language-reading-3": {
+    "text": "不要害怕犯错，错误是学习进步的机会。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-language-reading-4": {
+    "text": "坚持每天练习，语言能力会逐渐提高。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-meeting-notes-0": {
+    "text": "部门过去把会议内容逐句记下来，但同事很少翻阅这些记录。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-meeting-notes-1": {
+    "text": "新负责人要求每次只写清楚三个问题：作出了什么决定、由谁负责、何时完成。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-meeting-notes-2": {
+    "text": "如果某个问题还没有结论，应当注明下次讨论之前需要补充哪些信息。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-meeting-notes-3": {
+    "text": "几周以后，大家发现会议时间没有变短，重复讨论的次数却明显减少了。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-shopping-reading-0": {
+    "text": "双十一购物节是中国最大的网上购物活动之一。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-shopping-reading-1": {
+    "text": "很多商家会提前准备商品，吸引顾客下单。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-shopping-reading-2": {
+    "text": "消费者应该理性购物，不要盲目跟风消费。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-shopping-reading-3": {
+    "text": "买之前要比较价格，看清商品质量和售后服务。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-shopping-reading-4": {
+    "text": "适度消费才能避免不必要的经济压力。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-study-reading-0": {
+    "text": "高效的学习方法可以让人事半功倍。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-study-reading-1": {
+    "text": "制定计划，把大任务分解成小步骤，更容易完成。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-study-reading-2": {
+    "text": "学习时要专注，减少手机和其他干扰。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-study-reading-3": {
+    "text": "定期复习所学内容，可以加深记忆。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-study-reading-4": {
+    "text": "保持良好的作息，才能有充足的精力学习。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-technology-reading-0": {
+    "text": "智能手机已经成为现代人不可或缺的工具。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-technology-reading-1": {
+    "text": "人们可以用手机购物、付款、约车和社交。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-technology-reading-2": {
+    "text": "但是，过度使用手机会影响注意力和睡眠质量。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-technology-reading-3": {
+    "text": "专家建议每天限制屏幕使用时间，多与家人朋友交流。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-technology-reading-4": {
+    "text": "科学使用科技产品，才能让生活更便利更健康。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-transport-reading-0": {
+    "text": "大城市的交通问题越来越严重，早晚高峰道路非常拥堵。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-transport-reading-1": {
+    "text": "为了缓解交通压力，很多城市建设了地铁和轻轨。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-transport-reading-2": {
+    "text": "乘坐公共交通不仅环保，还能节省时间。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-transport-reading-3": {
+    "text": "政府鼓励市民绿色出行，减少私家车使用。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-transport-reading-4": {
+    "text": "共享单车也为市民短途出行提供了便利。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-travel-reading-0": {
+    "text": "暑假快到了，小李开始计划暑假旅行。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-travel-reading-1": {
+    "text": "他想去西安，因为那里有很多历史景点，比如兵马俑和大雁塔。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-travel-reading-2": {
+    "text": "机票和酒店需要提前预订，否则价格会更高。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-travel-reading-3": {
+    "text": "小李还打算学一些当地方言，以便与当地人交流。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-travel-reading-4": {
+    "text": "他希望此行不仅能放松，还能了解更多中华文化。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-work-life-balance-reading-0": {
+    "text": "现代职场压力大，许多人加班已成为常态。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-work-life-balance-reading-1": {
+    "text": "长期加班不仅影响身体健康，也降低工作效率。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-work-life-balance-reading-2": {
+    "text": "有些公司开始倡导弹性工作制，让员工自主安排时间。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-work-life-balance-reading-3": {
+    "text": "下班后适当休息和运动，有助于恢复精力。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk5-work-life-balance-reading-4": {
+    "text": "工作与生活的平衡，对个人成长同样重要。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-academic-reading-0": {
+    "text": "为了了解学生的课外阅读习惯，研究组在图书馆门口发放了问卷。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-academic-reading-1": {
+    "text": "结果显示，大部分受访者每周至少借一次书。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-academic-reading-2": {
+    "text": "然而，这一比例并不能代表全校学生，因为几乎不去图书馆的人本来就不容易被抽到。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-academic-reading-3": {
+    "text": "研究组随后改用随机抽取的学号邀请学生填写，并比较两次调查的结果。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-aging-reading-0": {
+    "text": "中国的人口老龄化问题越来越严重。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-aging-reading-1": {
+    "text": "很多年轻人到大城市工作，留下老年人独自生活在农村。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-aging-reading-2": {
+    "text": "政府需要加强农村医疗和养老服务建设。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-aging-reading-3": {
+    "text": "子女也应该尽可能多陪伴年迈的父母。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-aging-reading-4": {
+    "text": "构建老年友好型社会需要全社会共同努力。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-art-reading-0": {
+    "text": "中国传统艺术包括书法、国画、京剧和剪纸等。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-art-reading-1": {
+    "text": "这些艺术形式承载着丰富的历史文化内涵。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-art-reading-2": {
+    "text": "现代年轻人对传统艺术的兴趣有所下降。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-art-reading-3": {
+    "text": "学校和社会应加强传统艺术的教育和推广。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-art-reading-4": {
+    "text": "保护非物质文化遗产，需要一代又一代人的传承。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-culture-reading-0": {
+    "text": "中国的传统节日有春节、中秋节、端午节等。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-culture-reading-1": {
+    "text": "春节是中国人最重要的节日，全家人会团聚在一起。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-culture-reading-2": {
+    "text": "中秋节人们吃月饼，赏月，象征团圆。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-culture-reading-3": {
+    "text": "这些传统节日承载着丰富的文化内涵。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-economy-reading-0": {
+    "text": "全球化促进了国家之间的贸易和交流。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-economy-reading-1": {
+    "text": "跨国公司在发展中国家设立工厂，创造了就业机会。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-economy-reading-2": {
+    "text": "但是，全球化也可能导致本地产业受到冲击。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-economy-reading-3": {
+    "text": "政府需要制定政策，保护本地企业和劳动者。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-economy-reading-4": {
+    "text": "在开放与保护之间找到平衡，是经济发展的关键。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-education-reform-reading-0": {
+    "text": "近年来，中国教育改革注重培养学生的创新能力。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-education-reform-reading-1": {
+    "text": "传统的应试教育越来越受到批评。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-education-reform-reading-2": {
+    "text": "新的课程标准鼓励学生参与实践和探究。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-education-reform-reading-3": {
+    "text": "教师的角色也从知识传授者变成学习引导者。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-education-reform-reading-4": {
+    "text": "教育改革的目标是让学生更好地适应未来社会。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-environment-reading-0": {
+    "text": "气候变化已成为全球面临的严峻挑战。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-environment-reading-1": {
+    "text": "极端天气现象，如洪涝和干旱，发生频率增加。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-environment-reading-2": {
+    "text": "减少碳排放是应对气候变化的重要措施。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-environment-reading-3": {
+    "text": "发展可再生能源，如太阳能和风能，可以降低对化石燃料的依赖。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-environment-reading-4": {
+    "text": "每个人都可以从节能减排的小事做起。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-international-reading-0": {
+    "text": "国际合作在应对全球性挑战中显得尤为重要。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-international-reading-1": {
+    "text": "气候变化、流行病和网络安全等问题，没有一个国家能独自解决。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-international-reading-2": {
+    "text": "各国应加强对话与合作，寻求共同利益。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-international-reading-3": {
+    "text": "多边机构在协调国际事务中发挥重要作用。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-international-reading-4": {
+    "text": "在相互尊重的基础上合作，才能实现共赢。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-medical-reading-0": {
+    "text": "公共卫生事件对社会产生深远影响。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-medical-reading-1": {
+    "text": "疫情期间，人们要佩戴口罩，保持社交距离。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-medical-reading-2": {
+    "text": "疫苗是预防传染病的有效手段。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-medical-reading-3": {
+    "text": "政府应加强公共卫生体系建设，提高应急能力。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-medical-reading-4": {
+    "text": "个人卫生习惯也是防控疾病的重要一环。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-psychology-reading-0": {
+    "text": "现代生活节奏快，很多人感到压力和焦虑。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-psychology-reading-1": {
+    "text": "适度的压力可以激励人们进步，但过大的压力有害健康。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-psychology-reading-2": {
+    "text": "运动、冥想和与朋友交流可以帮助缓解压力。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-psychology-reading-3": {
+    "text": "必要时，应该寻求专业心理咨询师的帮助。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-psychology-reading-4": {
+    "text": "关注心理健康，才能拥有更高质量的生活。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-research-reading-0": {
+    "text": "科学研究需要严谨的态度和精确的数据。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-research-reading-1": {
+    "text": "研究者在得出结论之前，必须进行多次实验验证。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-research-reading-2": {
+    "text": "同行评审是保证学术质量的重要环节。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-research-reading-3": {
+    "text": "研究结果应该公开透明，方便其他学者复核。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-research-reading-4": {
+    "text": "科研诚信是学者应当遵守的基本原则。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-society-reading-0": {
+    "text": "随着经济的发展，城乡差距仍然是一个重要问题。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-society-reading-1": {
+    "text": "大城市的生活机会多，但生活成本也高。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-society-reading-2": {
+    "text": "农村地区虽然生活节奏慢，但就业机会较少。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-society-reading-3": {
+    "text": "政府正在努力缩小城乡差距，促进区域协调发展。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-survey-bias-0": {
+    "text": "为了了解学生的课外阅读习惯，研究组在图书馆门口发放了问卷。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-survey-bias-1": {
+    "text": "结果显示，大部分受访者每周至少借一次书。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-survey-bias-2": {
+    "text": "然而，这一比例并不能代表全校学生，因为几乎不去图书馆的人本来就不容易被抽到。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-survey-bias-3": {
+    "text": "研究组随后改用随机抽取的学号邀请学生填写，并比较两次调查的结果。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-urban-reading-0": {
+    "text": "可持续城市发展需要兼顾经济、社会和环境。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-urban-reading-1": {
+    "text": "绿色建筑和公共交通可以减少能源消耗。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-urban-reading-2": {
+    "text": "城市规划应保留足够的绿地和公共空间。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-urban-reading-3": {
+    "text": "居民参与是城市治理的重要组成部分。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk6-urban-reading-4": {
+    "text": "只有各方共同努力，城市才能宜居且有活力。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-academic-integrity-reading-0": {
+    "text": "学术不端行为包括抄袭、伪造数据和重复发表。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-academic-integrity-reading-1": {
+    "text": "这些行为不仅损害个人声誉，也破坏学术界的信任。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-academic-integrity-reading-2": {
+    "text": "大学应建立完善的学术诚信教育体系。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-academic-integrity-reading-3": {
+    "text": "期刊和出版社应加强论文的查重和审稿。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-academic-integrity-reading-4": {
+    "text": "维护学术诚信，需要每个研究者自觉遵守规范。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-academic-reading-0": {
+    "text": "学术写作要求严谨的逻辑和准确的引用。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-academic-reading-1": {
+    "text": "每个观点都需要有充分的证据支持。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-academic-reading-2": {
+    "text": "抄袭是学术不端行为，必须严格避免。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-academic-reading-3": {
+    "text": "良好的学术规范是科研诚信的基础。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-ai-reading-0": {
+    "text": "人工智能技术正在深刻改变教育领域。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-ai-reading-1": {
+    "text": "智能辅导系统可以根据学生的进度提供个性化内容。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-ai-reading-2": {
+    "text": "但是，AI无法完全取代教师的情感支持和引导作用。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-ai-reading-3": {
+    "text": "未来的课堂应该是技术与教师协作的模式。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-ai-reading-4": {
+    "text": "教育公平是技术应用需要特别关注的问题。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-cross-culture-reading-0": {
+    "text": "跨文化交流中，语言只是沟通的一部分。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-cross-culture-reading-1": {
+    "text": "肢体语言、社交距离和礼仪习惯在不同文化中差异很大。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-cross-culture-reading-2": {
+    "text": "缺乏文化意识容易导致误解甚至冲突。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-cross-culture-reading-3": {
+    "text": "了解目标文化的价值观和禁忌，有助于建立良好关系。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-cross-culture-reading-4": {
+    "text": "尊重和包容是成功跨文化交流的基础。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-digital-privacy-reading-0": {
+    "text": "数字时代，个人数据的收集和使用变得前所未有地普遍。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-digital-privacy-reading-1": {
+    "text": "社交媒体、购物平台和移动应用都会收集用户信息。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-digital-privacy-reading-2": {
+    "text": "数据泄露和滥用可能导致严重的隐私风险。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-digital-privacy-reading-3": {
+    "text": "立法应平衡技术创新与个人隐私保护。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-digital-privacy-reading-4": {
+    "text": "用户也应提高自我保护意识，谨慎分享个人信息。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-globalization-reading-0": {
+    "text": "全球化使不同国家和地区之间的联系更加紧密。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-globalization-reading-1": {
+    "text": "文化交流促进了相互理解，但也带来了文化同质化的担忧。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-globalization-reading-2": {
+    "text": "一些地方传统文化面临消失的风险。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-globalization-reading-3": {
+    "text": "保护文化多样性，需要在全球化框架下寻找平衡点。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-globalization-reading-4": {
+    "text": "尊重不同文化的独特性，是构建和谐世界的前提。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-healthcare-reading-0": {
+    "text": "远程医疗利用互联网技术，让患者可以在线咨询医生。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-healthcare-reading-1": {
+    "text": "这项技术对偏远地区和行动不便的患者尤其有帮助。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-healthcare-reading-2": {
+    "text": "但是，远程诊断的准确性仍有待提高。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-healthcare-reading-3": {
+    "text": "医生和患者需要建立信任关系，才能保证诊疗效果。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-healthcare-reading-4": {
+    "text": "远程医疗是传统医疗的重要补充，而非替代。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-research-ethics-reading-0": {
+    "text": "涉及人体或动物的实验，必须经过伦理委员会审批。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-research-ethics-reading-1": {
+    "text": "实验对象的自愿参与和知情同意是基本前提。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-research-ethics-reading-2": {
+    "text": "研究者应最大限度减少实验对实验对象的伤害。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-research-ethics-reading-3": {
+    "text": "实验数据应如实记录，不得随意修改。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-research-ethics-reading-4": {
+    "text": "遵循伦理规范，是科学研究的底线。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-society-reading-0": {
+    "text": "社会公平正义是每个人都追求的目标。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-society-reading-1": {
+    "text": "教育资源的分配应该更加公平。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-society-reading-2": {
+    "text": "城乡差距、收入差距等问题需要逐步解决。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk7-society-reading-3": {
+    "text": "只有每个人都有平等的机会，社会才能和谐发展。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk79-disclosure-0": {
+    "text": "围绕写作工具的争论，常常把工具的存在与作者是否尽责混为一谈。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk79-disclosure-1": {
+    "text": "一种更可操作的规则是要求作者披露工具介入的环节，并解释自己为何接受或拒绝关键建议。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk79-disclosure-2": {
+    "text": "不过，披露本身不能替代核实；如果教师没有时间核对材料，冗长的说明反而可能成为形式负担。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk79-disclosure-3": {
+    "text": "因此，制度设计应当把有限的核查资源集中到对结论影响最大的环节。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-academic-publishing-reading-0": {
+    "text": "学术出版是研究成果传播的重要渠道。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-academic-publishing-reading-1": {
+    "text": "开放获取使更多读者可以免费阅读学术文章。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-academic-publishing-reading-2": {
+    "text": "但是，出版费用和审稿周期仍是挑战。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-academic-publishing-reading-3": {
+    "text": "同行评审的公正性直接影响研究质量。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-academic-publishing-reading-4": {
+    "text": "学术出版需要在传播速度与质量之间取得平衡。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-ai-ethics-reading-0": {
+    "text": "人工智能算法在招聘、贷款和司法领域得到广泛应用。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-ai-ethics-reading-1": {
+    "text": "但是，算法可能存在偏见，导致不公平的结果。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-ai-ethics-reading-2": {
+    "text": "透明度和可解释性是算法伦理的重要要求。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-ai-ethics-reading-3": {
+    "text": "开发者应对算法的决策过程负责。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-ai-ethics-reading-4": {
+    "text": "建立算法监管机制，保护公民的合法权益。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-civil-society-reading-0": {
+    "text": "公民社会的发展需要法治保障和公民参与。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-civil-society-reading-1": {
+    "text": "非政府组织在环境保护、教育和扶贫方面发挥重要作用。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-civil-society-reading-2": {
+    "text": "政府与社会组织之间应建立合作伙伴关系。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-civil-society-reading-3": {
+    "text": "透明的决策过程，能够增强公众的信任。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-civil-society-reading-4": {
+    "text": "公民社会的成熟度，是衡量一个国家治理水平的重要指标。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-digital-divide-reading-0": {
+    "text": "数字鸿沟是指不同群体在获取信息技术方面的差距。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-digital-divide-reading-1": {
+    "text": "老年人、低收入群体和农村居民更容易受到影响。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-digital-divide-reading-2": {
+    "text": "政府应提供数字技能培训和公共接入设施。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-digital-divide-reading-3": {
+    "text": "企业也应设计更易于使用的产品和服务。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-digital-divide-reading-4": {
+    "text": "缩小数字鸿沟，有助于促进社会包容和公平。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-policy-reading-0": {
+    "text": "政府应该加强对环境污染的监管。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-policy-reading-1": {
+    "text": "企业在发展经济的同时，也要承担社会责任。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-policy-reading-2": {
+    "text": "可持续发展是未来的重要方向。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-policy-reading-3": {
+    "text": "公众参与是环境治理的重要组成部分。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-tech-reading-0": {
+    "text": "人工智能正在深刻改变我们的生活方式。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-tech-reading-1": {
+    "text": "从智能家居到自动驾驶，技术无处不在。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-tech-reading-2": {
+    "text": "但是，技术发展也带来了一些伦理问题。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-tech-reading-3": {
+    "text": "我们需要在享受便利的同时，警惕潜在风险。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-urban-rural-reading-0": {
+    "text": "乡村振兴是中国当前的重要发展战略。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-urban-rural-reading-1": {
+    "text": "改善农村基础设施，包括交通和网络，是首要任务。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-urban-rural-reading-2": {
+    "text": "发展特色农业和乡村旅游，可以增加农民收入。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-urban-rural-reading-3": {
+    "text": "吸引年轻人返乡创业，需要提供更多机会和平台。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk8-urban-rural-reading-4": {
+    "text": "城乡融合发展，是实现共同富裕的重要途径。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-academic-freedom-reading-0": {
+    "text": "学术自由是高校的核心价值观之一。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-academic-freedom-reading-1": {
+    "text": "研究者应当能够独立选择研究课题和方法。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-academic-freedom-reading-2": {
+    "text": "但是，学术自由不等于可以忽视伦理规范。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-academic-freedom-reading-3": {
+    "text": "外部压力，无论来自政治还是商业，都不应影响研究独立性。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-academic-freedom-reading-4": {
+    "text": "保护学术自由，需要制度保障和学者的自觉。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-academic-reading-0": {
+    "text": "跨学科研究正在成为学术发展的重要趋势。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-academic-reading-1": {
+    "text": "单一学科的方法往往难以解决复杂的现实问题。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-academic-reading-2": {
+    "text": "整合不同领域的知识和方法，可以产生新的洞察。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-academic-reading-3": {
+    "text": "未来的学术研究需要更加开放和合作。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-ai-society-reading-0": {
+    "text": "人工智能对就业市场产生深远影响。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-ai-society-reading-1": {
+    "text": "一些常规工作可能被自动化系统取代。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-ai-society-reading-2": {
+    "text": "同时，AI也创造了新的职业和机会。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-ai-society-reading-3": {
+    "text": "劳动者需要终身学习，不断更新技能。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-ai-society-reading-4": {
+    "text": "政府应制定政策，支持劳动力转型和再就业。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-cultural-identity-reading-0": {
+    "text": "在全球化背景下，文化认同变得更加复杂。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-cultural-identity-reading-1": {
+    "text": "移民和 diaspora 群体常常在多种文化之间寻找平衡。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-cultural-identity-reading-2": {
+    "text": "语言是文化认同的重要标志之一。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-cultural-identity-reading-3": {
+    "text": "保护少数民族语言和传统，有助于维护文化多样性。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-cultural-identity-reading-4": {
+    "text": "在变化的世界中，保持文化根基，是每个人的责任。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-global-governance-reading-0": {
+    "text": "全球治理面临着越来越多的非传统安全挑战。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-global-governance-reading-1": {
+    "text": "网络安全、大流行病和跨国犯罪，都需要国际合作。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-global-governance-reading-2": {
+    "text": "多边主义是应对全球挑战的重要途径。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-global-governance-reading-3": {
+    "text": "改革国际组织，使其更具代表性和有效性，刻不容缓。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-global-governance-reading-4": {
+    "text": "各国应摒弃零和思维，寻求共同安全。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-interdisciplinary-reading-0": {
+    "text": "跨学科研究正在成为解决复杂问题的重要方法。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-interdisciplinary-reading-1": {
+    "text": "气候变化、公共卫生和人工智能等议题，需要多个学科共同参与。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-interdisciplinary-reading-2": {
+    "text": "不同学科的理论框架和研究方法，可以相互补充。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-interdisciplinary-reading-3": {
+    "text": "跨学科合作需要打破学术壁垒，建立共同语言。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-interdisciplinary-reading-4": {
+    "text": "未来的科研人员，应当具备多元的知识背景。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-philosophy-reading-0": {
+    "text": "幸福的定义因人而异。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-philosophy-reading-1": {
+    "text": "有人认为幸福是物质富足，有人则认为是精神满足。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-philosophy-reading-2": {
+    "text": "哲学思考帮助我们理解生活的意义。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-philosophy-reading-3": {
+    "text": "找到属于自己的幸福之路，才是人生的目标。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-society-reading-0": {
+    "text": "全球化对地方文化产生了深远的影响。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-society-reading-1": {
+    "text": "一方面，文化交流促进了相互理解。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-society-reading-2": {
+    "text": "另一方面，一些地方传统文化面临消失的风险。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-society-reading-3": {
+    "text": "如何在全球化中保护文化多样性，是一个重要课题。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-sustainable-development-reading-0": {
+    "text": "可持续发展目标涵盖经济、社会和环境三个维度。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-sustainable-development-reading-1": {
+    "text": "消除贫困、促进教育平等和应对气候变化，是核心任务。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-sustainable-development-reading-2": {
+    "text": "政府、企业和个人都需要参与其中。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-sustainable-development-reading-3": {
+    "text": "发展不应以牺牲环境为代价。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-hsk9-sustainable-development-reading-4": {
+    "text": "只有实现人与自然的和谐共生，发展才能长久。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-last-week-0": {
+    "text": "星期六我去公园。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-last-week-1": {
+    "text": "公园很漂亮。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-last-week-2": {
+    "text": "我看到了很多花。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-last-week-3": {
+    "text": "我很开心。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-learning-chinese-0": {
+    "text": "我学中文。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-learning-chinese-1": {
+    "text": "中文很难。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-learning-chinese-2": {
+    "text": "但我很喜欢。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-learning-chinese-3": {
+    "text": "每天我练习说话。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-meeting-a-friend-0": {
+    "text": "昨天我见到朋友。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-meeting-a-friend-1": {
+    "text": "我们一起喝茶。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-meeting-a-friend-2": {
+    "text": "聊了很多。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-meeting-a-friend-3": {
+    "text": "很开心。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-my-book-0": {
+    "text": "这是我的书。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-my-book-1": {
+    "text": "书很新。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-my-book-2": {
+    "text": "我每天看书。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-my-book-3": {
+    "text": "我很喜欢读书。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-my-family-0": {
+    "text": "我家有四口人。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-my-family-1": {
+    "text": "爸爸、妈妈、哥哥和我。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-my-family-2": {
+    "text": "爸爸是医生。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-my-family-3": {
+    "text": "妈妈是老师。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-my-family-4": {
+    "text": "哥哥是学生。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-my-family-5": {
+    "text": "我们都很忙。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-my-friend-0": {
+    "text": "她是我的朋友。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-my-friend-1": {
+    "text": "她是中国人。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-my-friend-2": {
+    "text": "她在上海工作。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-my-friend-3": {
+    "text": "我们很要好。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-p9-hsk1-family-0": {
+    "text": "我家有三口人。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-p9-hsk1-family-1": {
+    "text": "我爸爸是老师。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-p9-hsk1-family-2": {
+    "text": "我妈妈喜欢喝茶。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-p9-hsk2-school-0": {
+    "text": "我早上八点去学校。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-p9-hsk2-school-1": {
+    "text": "今天我和朋友一起去。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-p9-hsk2-school-2": {
+    "text": "下午我们一起看书。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-p9-hsk3-weekend-0": {
+    "text": "周末我们打算去公园。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-p9-hsk3-weekend-1": {
+    "text": "如果下雨，我们就去图书馆。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-p9-hsk3-weekend-2": {
+    "text": "你想和我们一起去吗？",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-shopping-0": {
+    "text": "我去超市买东西。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-shopping-1": {
+    "text": "买苹果、香蕉、面包、牛奶。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-shopping-2": {
+    "text": "苹果很甜。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-shopping-3": {
+    "text": "香蕉很便宜。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-shopping-4": {
+    "text": "面包很好吃。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-shopping-5": {
+    "text": "牛奶很新鲜。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-shopping-6": {
+    "text": "一共五十元。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-shopping-7": {
+    "text": "我用手机付钱。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-shopping-8": {
+    "text": "很方便。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-small-family-0": {
+    "text": "我家有三口人。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-small-family-1": {
+    "text": "爸爸、妈妈和我。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-small-family-2": {
+    "text": "爸爸是医生。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-small-family-3": {
+    "text": "妈妈是老师。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-student-0": {
+    "text": "我是学生。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-student-1": {
+    "text": "我在北京学习。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-student-2": {
+    "text": "我喜欢中文。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-student-3": {
+    "text": "中文很有趣。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-supermarket-0": {
+    "text": "我去超市买东西。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-supermarket-1": {
+    "text": "买苹果、香蕉和牛奶。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-supermarket-2": {
+    "text": "苹果很甜。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-supermarket-3": {
+    "text": "一共三十元。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-thanh-hoa-trip-0": {
+    "text": "上个月我去了清化。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-thanh-hoa-trip-1": {
+    "text": "那里风景很美。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-thanh-hoa-trip-2": {
+    "text": "我拍了很多照片。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-thanh-hoa-trip-3": {
+    "text": "想再去一次。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-today-0": {
+    "text": "今天是星期一。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-today-1": {
+    "text": "天气很好。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-today-2": {
+    "text": "我不上班。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-today-3": {
+    "text": "我去公园。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-watching-a-film-0": {
+    "text": "昨晚我看电影。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-watching-a-film-1": {
+    "text": "电影很好看。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-watching-a-film-2": {
+    "text": "我和朋友一起去。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-watching-a-film-3": {
+    "text": "结束得很晚。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-writing-a-letter-0": {
+    "text": "我给朋友写信。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-writing-a-letter-1": {
+    "text": "信里讲了我的生活。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-writing-a-letter-2": {
+    "text": "寄给她。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "reading-writing-a-letter-3": {
+    "text": "希望她收到。",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  }
+}

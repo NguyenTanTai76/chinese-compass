@@ -2,10 +2,13 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Download, LogOut, ShieldAlert, Sparkles, User, Wifi, WifiOff } from "lucide-react";
+import { ArrowRight, Download, LogOut, ShieldAlert, Sparkles, User, Wifi, WifiOff, AlertTriangle, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/auth/context";
+import { StudyReminders } from "@/components/study-reminders";
 import { loadOnboarding, saveOnboarding } from "@/lib/plan/storage";
 import { useStudyState } from "@/lib/progress";
 import { levelFromXp } from "@/lib/progress";
@@ -15,6 +18,19 @@ const STORAGE_PREFIXES = [
   "cc_progress_v2:", "cc_progress_outbox_v2:", "cc_onboarding_v2:",
   "cc_week_plan_v2:", "cc_tutor_threads_v1:", "cc_speech_v1:", "cc_state_v1",
 ];
+
+type ExamStandard = "hsk2" | "hsk3";
+
+function loadExamStandard(userId: string): ExamStandard {
+  if (typeof window === "undefined") return "hsk3";
+  const raw = window.localStorage.getItem(`cc_exam_standard:${userId}`);
+  return (raw as ExamStandard) ?? "hsk3";
+}
+
+function saveExamStandard(userId: string, standard: ExamStandard) {
+  if (typeof window === "undefined") return;
+  window.localStorage.setItem(`cc_exam_standard:${userId}`, standard);
+}
 
 function clearAccountData(userId: string) {
   for (const prefix of STORAGE_PREFIXES) {
@@ -35,9 +51,11 @@ export default function SettingsPage() {
   const [exporting, setExporting] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [confirmText, setConfirmText] = useState("");
   const [notice, setNotice] = useState("");
   const [aiProviders, setAiProviders] = useState<{ name: string; configured: boolean; model?: string }[]>([]);
   const [aiLoading, setAiLoading] = useState(false);
+  const [examStandard, setExamStandard] = useState<ExamStandard>(() => loadExamStandard(userId ?? ""));
 
   useEffect(() => {
     setAiLoading(true);
@@ -115,11 +133,20 @@ export default function SettingsPage() {
     if (!userId) return;
     setDeleting(true);
     try {
+      const res = await fetch("/api/auth/delete-account", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ confirmation: "DELETE_MY_ACCOUNT" }),
+      });
+      if (!res.ok) {
+        const data = await res.json();
+        throw new Error(data.error || "Không thể xóa tài khoản");
+      }
       clearAccountData(userId);
       await signOut();
-    } catch {
+    } catch (err: unknown) {
       setDeleting(false);
-      setNotice("Chưa xóa được tài khoản. Vui lòng thử lại.");
+      setNotice(err instanceof Error ? err.message : "Chưa xóa được tài khoản. Vui lòng thử lại.");
     }
   };
 
@@ -187,17 +214,29 @@ export default function SettingsPage() {
 
       <section className="rounded-xl border border-border bg-card p-5">
         <h2 className="text-sm font-semibold flex items-center gap-2 text-destructive"><ShieldAlert className="h-4 w-4 text-destructive" />Xóa tài khoản</h2>
-        <p className="text-sm text-muted-foreground">Hành động này xóa vĩnh viễn tiến độ học, flashcard đã lưu, lịch sử bài làm và cài đặt của tài khoản này trên thiết bị này (localStorage), rồi đăng xuất. Tài khoản Supabase vẫn tồn tại và dữ liệu trên máy chủ không bị xóa tự động. Dữ liệu của tài khoản khác không bị ảnh hưởng.</p>
+        <p className="text-sm text-muted-foreground">Hành động này xóa vĩnh viễn tài khoản, tiến độ học, flashcard đã lưu, lịch sử bài làm và cài đặt trên máy chủ (Supabase) và thiết bị này (localStorage), rồi đăng xuất. Dữ liệu của tài khoản khác không bị ảnh hưởng.</p>
         {!confirmDelete ? (
           <div className="mt-4">
-            <Button variant="danger" onClick={() => setConfirmDelete(true)} disabled={deleting} size="sm">{deleting ? "Đang xử lý…" : "Xóa tài khoản của tôi"}</Button>
+            <Button variant="danger" onClick={() => { setConfirmDelete(true); setConfirmText(""); }} disabled={deleting} size="sm">{deleting ? "Đang xử lý…" : "Xóa tài khoản của tôi"}</Button>
           </div>
         ) : (
           <div className="mt-4 space-y-3">
-            <p className="text-sm text-destructive font-medium">Bạn chắc chắn muốn xóa dữ liệu học trên thiết bị này và đăng xuất?</p>
+            <p className="text-sm text-destructive font-medium">Bạn chắc chắn muốn xóa tài khoản và toàn bộ dữ liệu? Hành động này không thể hoàn tác.</p>
+            <div className="space-y-2">
+              <Label htmlFor="confirmText" className="text-xs font-medium">Gõ <code className="px-1 bg-muted rounded">DELETE_MY_ACCOUNT</code> để xác nhận</Label>
+              <Input
+                id="confirmText"
+                type="text"
+                value={confirmText}
+                onChange={(e) => setConfirmText(e.target.value)}
+                placeholder="DELETE_MY_ACCOUNT"
+                disabled={deleting}
+                className="font-mono text-sm"
+              />
+            </div>
             <div className="flex gap-2">
-              <Button variant="outline" onClick={() => setConfirmDelete(false)} size="sm">Hủy</Button>
-              <Button variant="danger" onClick={handleDelete} disabled={deleting} size="sm">{deleting ? "Đang xử lý…" : "Xác nhận xóa"}</Button>
+              <Button variant="outline" onClick={() => { setConfirmDelete(false); setConfirmText(""); }} size="sm" disabled={deleting}>Hủy</Button>
+              <Button variant="danger" onClick={handleDelete} disabled={deleting || confirmText !== "DELETE_MY_ACCOUNT"} size="sm">{deleting ? "Đang xử lý…" : "Xác nhận xóa vĩnh viễn"}</Button>
             </div>
           </div>
         )}
@@ -239,6 +278,43 @@ export default function SettingsPage() {
         )}
       </section>
 
+      <section className="rounded-xl border border-border bg-card p-5">
+        <h2 className="text-sm font-semibold flex items-center gap-2">
+          <Info className="h-4 w-4 text-blue-600" />Chuẩn thi HSK
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          Chọn chuẩn thi để app hiển thị lộ trình, từ vựng, ngữ pháp và đề thi phù hợp.
+        </p>
+        <div className="mt-4">
+          <div className="flex gap-3 mb-2">
+            <Button
+              variant={examStandard === "hsk3" ? "primary" : "outline"}
+              size="sm"
+              onClick={() => { setExamStandard("hsk3"); saveExamStandard(userId ?? "", "hsk3"); }}
+            >
+              HSK 3.0 (Mặc định) — 9 cấp, 3 giai đoạn
+            </Button>
+            <Button
+              variant={examStandard === "hsk2" ? "primary" : "outline"}
+              size="sm"
+              onClick={() => { setExamStandard("hsk2"); saveExamStandard(userId ?? "", "hsk2"); }}
+            >
+              HSK 2.0 — 6 cấp
+            </Button>
+          </div>
+        </div>
+        <div className="mt-3 p-3 rounded-lg bg-amber-50 border border-amber-200 flex gap-2">
+          <AlertTriangle className="h-4 w-4 text-amber-700 flex-shrink-0 mt-0.5" />
+          <p className="text-xs text-amber-800">
+            <strong>Lưu ý quan trọng:</strong> Tình trạng triển khai HSK 3.0 chưa thống nhất giữa các nguồn.
+            Có đợt thi thử 31/01/2026 và 20/09/2026; một số nguồn cho biết thi chính thức chuyển sang 3.0 từ ~12/2026 nhưng <strong>chưa xác minh</strong>.
+            Hãy <strong>kiểm tra ngày thi + trung tâm thi</strong> để biết bạn thi bản nào.
+            <a href="https://www.chinesetest.cn/HSK?lang=en" target="_blank" rel="noopener noreferrer" className="underline ml-1">Xem trang chính thức chinesetest.cn</a>
+          </p>
+        </div>
+      </section>
+
+      <StudyReminders />
       {notice && <p role="status" className="text-sm">{notice}</p>}
       <div className="mt-8">
         <Link href="/dashboard"><Button variant="outline" size="sm"><ArrowRight className="h-4 w-4 mr-2" />Về trang chủ</Button></Link>

@@ -23,8 +23,8 @@
   --color-border: var(--border);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
-  --font-chinese: var(--font-noto-sc), "Noto Sans SC", sans-serif;
+  --font-sans: var(--font-be-vietnam, system-ui), system-ui, sans-serif;
+  --font-chinese: var(--font-noto-sc, "Noto Sans SC"), sans-serif;
   --radius: var(--radius);
 }
 

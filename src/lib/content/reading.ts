@@ -1,4 +1,5 @@
 import { GRADED_READING } from "./graded-reading";
+import { P9_READING } from "./p9-reading";
 
 export type ReadingPassage = {
   id: string;
@@ -1135,8 +1136,8 @@ export const READING_PASSAGES: ReadingPassage[] = [
     },
   },
   {
-    "id": "hsk4-environment",
-    "title": "Bảo vệ môi trường",
+    "id": "hsk4-environment-everyday",
+    "title": "Bảo vệ môi trường hằng ngày",
     "level": 4,
     "sentences": [
       "环境保护是每个人的责任。",
@@ -1495,6 +1496,7 @@ export const READING_PASSAGES: ReadingPassage[] = [
     },
   },
   ...GRADED_READING,
+  ...P9_READING,
   {
     "id": "hsk5-work-life-balance-reading",
     "title": "Cân bằng công việc và cuộc sống",
@@ -2545,5 +2547,4 @@ export const READING_PASSAGES: ReadingPassage[] = [
       "explanation": "多边主义是应对全球挑战的重要途径 xác định đaendu đã nhiều bên là cách tiếp cận quan trọng."
     },
   },
-];
 ];

@@ -1,4 +1,4 @@
-﻿export type Skill = "listening" | "speaking" | "reading" | "writing" | "grammar" | "vocab";
+﻿export type Skill = "listening" | "speaking" | "reading" | "writing" | "grammar" | "vocab" | "pinyin" | "dictation" | "reflex";
 export type Goal = "travel" | "exam" | "daily" | "hsk" | "work";
 export type Level = "beginner" | "hsk1" | "hsk2" | "hsk3" | "hsk4" | "hsk5" | "hsk6" | "hsk7-9";
 export type Consistency = "daily" | "regular" | "casual";

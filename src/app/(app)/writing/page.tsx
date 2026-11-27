@@ -1,55 +1,47 @@
 "use client";
 
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Eraser, Loader2, PencilLine, Play, Search, Volume2 } from "lucide-react";
+import { pinyin } from "pinyin-pro";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { ResourceMenu } from "@/components/resources/resource-tools";
 import { VOCAB } from "@/lib/content/vocab";
-import { addXp } from "@/lib/progress";
+import { addXp, isCardSaved, recordReview, saveCard } from "@/lib/progress";
 import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
-
-type Writer = {
-  animateCharacter: (options?: Record<string, unknown>) => Promise<void>;
-  quiz: (options: {
-    onComplete?: (data: { success: boolean; totalMistakes: number }) => void;
-    onMistake?: () => void;
-  }) => void;
-  cancelQuiz: () => void;
-  hideCharacter: (options?: Record<string, unknown>) => void;
-  showCharacter: (options?: Record<string, unknown>) => void;
-  setCharacter: (char: string) => Promise<void>;
-};
-
-type WriterFactory = {
-  create: (
-    element: HTMLElement,
-    character: string,
-    options?: Record<string, unknown>,
-  ) => Writer;
-};
+import { hanVietFor, loadP6Data } from "@/lib/vocab-dictionary";
+import type HanziWriter from "hanzi-writer";
+import type { CharacterJson } from "hanzi-writer";
 
 export default function WritingPage() {
+  const lesson = useSearchParams().get("lesson");
+  return <WritingLesson key={lesson ?? ""} lesson={lesson} />;
+}
+
+function WritingLesson({ lesson }: { lesson: string | null }) {
   const singleChars = useMemo(
     () => VOCAB.filter((word) => Array.from(word.hanzi).length === 1),
     [],
   );
   const [query, setQuery] = useState("");
-  const [selected, setSelected] = useState(singleChars[0]?.hanzi ?? "我");
-  const lesson = useSearchParams().get("lesson");
-  useEffect(() => {
-    const index = singleChars.findIndex(item => item.hanzi === lesson);
-    if (index >= 0) setSelected(singleChars[index].hanzi);
-  }, [lesson, singleChars]);
+  const initial = lesson && /^\p{Script=Han}$/u.test(lesson) ? lesson : singleChars[0]?.hanzi ?? "我";
+  const [choice, setChoice] = useState<{ initial: string; char: string }>();
+  const selected = choice?.initial === initial ? choice.char : initial;
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [isAnimating, setIsAnimating] = useState(false);
   const [isQuizzing, setIsQuizzing] = useState(false);
+  const [version, setVersion] = useState(0);
+  const [feedback, setFeedback] = useState("");
+  const [mistakes, setMistakes] = useState<number | null>(null);
+  const [outline, setOutline] = useState(true);
+  const [hanViet, setHanViet] = useState("");
 
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const writerRef = useRef<Writer | null>(null);
-  const factoryRef = useRef<WriterFactory | null>(null);
+  const writerRef = useRef<HanziWriter | null>(null);
 
   const filtered = useMemo(() => {
     const term = query.trim();
@@ -69,79 +61,118 @@ export default function WritingPage() {
     [selected],
   );
 
-  const createWriter = useCallback(async (character: string) => {
+  useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
+    let active = true;
+    let writer: HanziWriter | undefined;
+    void loadP6Data<Record<string, string>>("han-viet.json")
+      .then(readings => { if (active) setHanViet(hanVietFor(selected, readings)); }).catch(() => {});
 
-    setStatus("loading");
-    try {
-      if (!factoryRef.current) {
-        const mod = await import("hanzi-writer");
-        factoryRef.current = (mod.default ??
-          (mod as unknown as { default: unknown }).default) as WriterFactory;
+    async function setup() {
+      try {
+        const { default: Writer } = await import("hanzi-writer");
+        if (!active || !container) return;
+        const size = Math.min(320, Math.floor(container.clientWidth) || 280);
+        writer = Writer.create(container, selected, {
+          width: size, height: size, padding: 12,
+          showOutline: true, strokeAnimationSpeed: 1.2, delayBetweenStrokes: 120,
+          strokeColor: "#8b0000", outlineColor: "#e5e5e5", highlightColor: "#c2410c",
+          charDataLoader: async char => {
+            const block = Math.floor(char.codePointAt(0)! / 512);
+            const local = await loadP6Data<Record<string, CharacterJson>>(`write-${block}.json`)
+              .catch(() => null);
+            if (local?.[char]) return local[char];
+            const response = await fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${encodeURIComponent(char)}.json`);
+            if (!response.ok) throw new Error("Không có dữ liệu nét chữ.");
+            return response.json() as Promise<CharacterJson>;
+          },
+          onLoadCharDataSuccess: () => { if (active) setStatus("ready"); },
+          onLoadCharDataError: () => { if (active) setStatus("error"); },
+        });
+        writerRef.current = writer;
+      } catch {
+        if (active) setStatus("error");
       }
-      const factory = factoryRef.current;
-      writerRef.current?.cancelQuiz();
-      container.innerHTML = "";
-      const isMobile = window.innerWidth < 640;
-      const canvasSize = isMobile ? 280 : 320;
-      writerRef.current = factory.create(container, character, {
-        width: canvasSize,
-        height: canvasSize,
-        padding: 12,
-        showOutline: true,
-        strokeAnimationSpeed: 1.2,
-        delayBetweenStrokes: 120,
-        strokeColor: "#8b0000",
-        outlineColor: "#e5e5e5",
-        highlightColor: "#c2410c",
-      });
-      setStatus("ready");
-      setSelected(character);
-    } catch {
-      setStatus("error");
     }
-  }, []);
-
-  useEffect(() => {
-    void createWriter(selected);
-  }, [createWriter, selected]);
+    void setup();
+    return () => {
+      active = false;
+      writer?.cancelQuiz();
+      writerRef.current = null;
+      container.replaceChildren();
+    };
+  }, [selected, version]);
 
   const animate = useCallback(async () => {
-    if (!writerRef.current) return;
+    const writer = writerRef.current;
+    if (!writer) return;
     setIsAnimating(true);
-    await writerRef.current.animateCharacter();
-    setIsAnimating(false);
+    try {
+      await writer.animateCharacter();
+    } finally {
+      if (writerRef.current === writer) setIsAnimating(false);
+    }
   }, []);
 
   const startQuiz = useCallback(() => {
     const writer = writerRef.current;
     if (!writer) return;
     setIsQuizzing(true);
-    writer.cancelQuiz();
+    setMistakes(null);
+    setFeedback("Bắt đầu từ nét thứ nhất.");
     writer.quiz({
-      onComplete: (data) => {
+      acceptBackwardsStrokes: false,
+      onCorrectStroke: ({ strokeNum, strokesRemaining }) => {
+        setFeedback(`Đúng nét ${strokeNum + 1}. Còn ${strokesRemaining} nét.`);
+      },
+      onMistake: ({ strokeNum, isBackwards }) => {
+        setFeedback(isBackwards ? `Nét ${strokeNum + 1} ngược hướng. Hãy viết lại.` :
+          `Nét ${strokeNum + 1} chưa khớp. Hãy viết lại.`);
+      },
+      onComplete: ({ totalMistakes }) => {
         setIsQuizzing(false);
-        if (data.success) {
+        setMistakes(totalMistakes);
+        const message = `Hoàn thành chữ ${selected}. ${totalMistakes} lần sai nét.`;
+        setFeedback(message);
+        if (totalMistakes === 0) {
           toast.success(`Viết đúng ${selected}! +6 XP`);
           addXp(6);
-        } else {
-          toast.error(`Còn ${data.totalMistakes} nét chưa đúng, thử lại nhé`);
         }
       },
     });
   }, [selected]);
 
-  const reset = useCallback(() => {
-    writerRef.current?.cancelQuiz();
+  function saveWritingReview() {
+    if (mistakes === null) return;
+    const saved = isCardSaved(selected) || saveCard(entry ?? {
+      hanzi: selected, pinyin: pinyin(selected), meaningVi: hanViet, hskLevel: 1,
+    });
+    if (!saved || !recordReview(selected, mistakes === 0 ? "good" : mistakes <= 2 ? "hard" : "again")) {
+      setFeedback("Chưa lưu được lượt ôn chữ. Hãy thử lại.");
+      return;
+    }
+    setMistakes(null);
+    setFeedback(`Đã lưu lượt ôn chữ ${selected} vào flashcard.`);
+  }
+
+  function reset() {
+    setStatus("loading");
     setIsQuizzing(false);
-    void createWriter(selected);
-  }, [createWriter, selected]);
+    setIsAnimating(false);
+    setFeedback("");
+    setMistakes(null);
+    setOutline(true);
+    setVersion(previous => previous + 1);
+  }
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <header className="space-y-1">
-        <h1 className="text-2xl font-bold text-primary">Luyện viết Hán tự</h1>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h1 className="text-2xl font-bold text-primary">Luyện viết Hán tự</h1>
+          <Link className="text-sm underline" href="/dictionary?draw=1">Vẽ tra chữ</Link>
+        </div>
         <p className="text-sm text-muted-foreground">
           Xem thứ tự nét chuẩn rồi tự viết lại. Sai nét sẽ được nhắc ngay.
         </p>
@@ -152,8 +183,9 @@ export default function WritingPage() {
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="hanzi text-3xl font-semibold text-primary">{selected}</p>
+              <ResourceMenu key={selected} word={selected} />
               <p className="text-sm text-muted-foreground">
-                {entry?.pinyin} · {entry?.meaningVi}
+                {[entry?.pinyin, entry?.meaningVi, hanViet].filter(Boolean).join(" · ")}
               </p>
             </div>
             <Button
@@ -178,13 +210,12 @@ export default function WritingPage() {
 
           {status === "error" && (
             <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
-              Không tải được dữ liệu nét chữ (cần internet). Bạn có thể luyện viết
-              trên giấy theo hình mẫu.
+              Chưa tải được mẫu nét cho chữ này. Thử lại hoặc chọn chữ khác.
             </p>
           )}
 
           <div className="mt-4 flex flex-wrap gap-2">
-            <Button onClick={animate} disabled={status !== "ready" || isAnimating}>
+            <Button onClick={animate} disabled={status !== "ready" || isAnimating || isQuizzing}>
               {isAnimating ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
@@ -195,14 +226,22 @@ export default function WritingPage() {
             <Button
               variant="success"
               onClick={startQuiz}
-              disabled={status !== "ready"}
+              disabled={status !== "ready" || isAnimating || isQuizzing}
             >
               <PencilLine className="h-4 w-4" /> {isQuizzing ? "Đang luyện..." : "Luyện viết"}
             </Button>
             <Button variant="secondary" onClick={reset}>
               <Eraser className="h-4 w-4" /> Xoá bảng
             </Button>
+            <Button variant="outline" disabled={status !== "ready" || isAnimating || isQuizzing}
+              onClick={() => {
+                if (outline) writerRef.current?.hideOutline();
+                else writerRef.current?.showOutline();
+                setOutline(!outline);
+              }}>{outline ? "Ẩn nét mẫu" : "Hiện nét mẫu"}</Button>
+            {mistakes !== null && <Button variant="outline" onClick={saveWritingReview}>Lưu lượt ôn chữ</Button>}
           </div>
+          {feedback && <p role="status" className="mt-3 text-sm">{feedback}</p>}
           <p className="mt-3 text-xs text-muted-foreground">
             Mẹo: bấm “Luyện viết” rồi vẽ theo đúng thứ tự nét. Sai nét, chữ sẽ
             nhấp nháy nhắc lại.
@@ -226,8 +265,9 @@ export default function WritingPage() {
                 key={word.hanzi}
                 type="button"
                 onClick={() => {
-                  setSelected(word.hanzi);
-                  void createWriter(word.hanzi);
+                  setChoice({ initial, char: word.hanzi });
+                  setHanViet("");
+                  reset();
                 }}
                 className={cn(
                   "hanzi flex h-12 items-center justify-center rounded-lg border text-xl transition",

@@ -18,7 +18,7 @@ export function ContinueLearning({ state }: ContinueLearningProps) {
   const completedMinutes = completed.reduce((minutes, task) => minutes + task.minutes, 0);
   const [today] = useState(() => Date.now());
   const due = new Set([
-    ...Object.entries(state.reviews).filter(([, review]) => review.dueAt <= today).map(([word]) => word),
+    ...Object.entries(state.reviews).filter(([, review]) => new Date(review.due).getTime() <= today).map(([word]) => word),
     ...state.cards.filter(card => !state.reviews[card.hanzi]).map(card => card.hanzi),
   ]).size;
   return (
